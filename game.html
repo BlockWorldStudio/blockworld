@@ -1,1101 +1,403 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>BlockWorld Online</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockWorld v1.3</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;font-family:Arial,sans-serif}
+body{margin:0;overflow:hidden;background:#87ceeb;font-family:Arial,sans-serif}
 canvas{display:block}
-#ui{position:fixed;inset:0;color:#fff;pointer-events:none;text-shadow:0 2px 3px #000}
-#top{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:7px}
-.pill{background:rgba(0,0,0,.68);border:1px solid rgba(255,255,255,.15);border-radius:9px;padding:8px 10px}
-#status{position:absolute;top:62px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);padding:7px 12px;border-radius:8px;font-size:13px;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#toast{position:absolute;top:100px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.78);padding:7px 12px;border-radius:8px;opacity:0;transition:opacity .15s}
-#crosshair{position:absolute;width:18px;height:18px;left:50%;top:50%;transform:translate(-50%,-50%)}
-#crosshair:before,#crosshair:after{content:"";position:absolute;background:#fff;box-shadow:0 0 3px #000}
-#crosshair:before{width:2px;height:18px;left:8px}
-#crosshair:after{width:18px;height:2px;top:8px}
-#hotbar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:4px;pointer-events:auto}
-.slot{position:relative;width:48px;height:48px;border:2px solid #666;border-radius:8px;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.slot.selected{border-color:#fff;box-shadow:0 0 0 2px #53c451}
-.swatch{width:26px;height:26px;border:1px solid rgba(0,0,0,.55)}
-.slotNumber{position:absolute;left:4px;top:2px;font-size:10px}
-.slotCount{position:absolute;right:4px;bottom:2px;font-size:11px}
-#help{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.58);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:9px 11px;font-size:12px;line-height:1.45}
-#startScreen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(8,30,45,.25),rgba(0,0,0,.72));pointer-events:auto}
-.card{width:min(600px,calc(100vw - 28px));background:rgba(10,15,21,.94);border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:26px;text-align:center}
-.card h1{margin:0 0 8px;font-size:44px;letter-spacing:2px}
-.card p{color:#d9e3e7;line-height:1.5}
-.card input{width:min(290px,90%);padding:11px;border:1px solid #777;border-radius:9px;background:#111820;color:#fff;font-size:16px}
-.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
-button{border:0;border-radius:9px;background:#4ca548;color:#fff;padding:11px 16px;font-size:15px;font-weight:bold;cursor:pointer}
-button.secondary{background:#364047}
-#roomBox{display:none;margin-top:14px}
-#roomCode{margin:9px 0;padding:10px;background:#050709;border-radius:8px;word-break:break-all;user-select:all;font-weight:bold}
-#touchControls{display:none;position:absolute;left:12px;bottom:80px;pointer-events:auto;flex-direction:column;gap:7px}
-.touchGrid{display:grid;grid-template-columns:46px 46px 46px;gap:5px}
-.touchButton{width:46px;height:46px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.58);color:#fff;font-size:18px;padding:0}
-.touchUp{grid-column:2}.touchLeft{grid-column:1}.touchDown{grid-column:2}.touchRight{grid-column:3}
-@media(max-width:760px){
-#help{display:none}
-#touchControls{display:flex}
-.slot{width:43px;height:43px}.swatch{width:23px;height:23px}
-}
+#hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:1px 2px 3px #000}
+#top{position:absolute;top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#101820bb;padding:9px 12px;border-radius:9px}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:25px}
+#hotbar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto}
+.slot{width:52px;height:52px;background:#101820dd;border:2px solid #777;border-radius:7px;color:white;display:grid;place-items:center;position:relative;cursor:pointer;font-size:23px}
+.slot.selected{border:3px solid #fff;box-shadow:0 0 0 2px #55d65b}
+.count{position:absolute;right:4px;bottom:2px;font-size:11px}
+#help{position:absolute;right:12px;bottom:90px;background:#101820bb;padding:12px;border-radius:8px;font-size:12px;line-height:1.6}
+#toast{position:absolute;top:65px;left:50%;transform:translateX(-50%);background:#111c;padding:9px 15px;border-radius:8px;opacity:0;transition:.2s}
+#menu{position:fixed;inset:0;background:#061522bb;display:grid;place-items:center;z-index:5;color:white}
+.panel{background:#101820f2;border:1px solid #ffffff33;border-radius:18px;padding:28px;width:min(520px,92vw);text-align:center}
+h1{font-size:42px;margin:0 0 8px;letter-spacing:2px}
+button,input{padding:11px 15px;border:0;border-radius:8px;margin:5px;font-size:15px}
+button{background:#4ca548;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#40505c}
+input{background:#263541;color:white;border:1px solid #71808a}
+#inventory{display:none;position:fixed;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,94vw);background:#101820f2;color:white;padding:20px;border:1px solid #fff5;border-radius:14px;pointer-events:auto}
+#inventory h2{margin-top:0}
+#items{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.item{background:#263541;padding:12px;border-radius:7px;text-align:center}
+#craft{margin-top:12px}
+@media(max-width:650px){#help{display:none}.slot{width:42px;height:42px;font-size:18px}}
 </style>
-<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 </head>
 <body>
-<div id="ui">
-  <div id="top">
-    <div class="pill"><b>🌍 BlockWorld Online</b></div>
-    <div class="pill">Players: <span id="playerCount">1</span></div>
-    <div class="pill">Day: <span id="day">1</span></div>
-    <div class="pill">Mode: <span id="mode">Solo</span></div>
-  </div>
-  <div id="status">Ready</div>
-  <div id="toast"></div>
-  <div id="crosshair"></div>
-  <div id="hotbar"></div>
-  <div id="help">
-    W/A/S/D = move<br>
-    Mouse = look<br>
-    Space = jump<br>
-    Shift = sprint<br>
-    Left click = mine<br>
-    Right click = place<br>
-    Mouse wheel = block<br>
-    1-7 = block<br>
-    R = undo last change
-  </div>
-  <div id="touchControls">
-    <div class="touchGrid">
-      <button class="touchButton touchUp" data-key="KeyW">▲</button>
-      <button class="touchButton touchLeft" data-key="KeyA">◀</button>
-      <button class="touchButton touchDown" data-key="KeyS">▼</button>
-      <button class="touchButton touchRight" data-key="KeyD">▶</button>
-    </div>
-    <button class="touchButton" data-key="Space">⤒</button>
-  </div>
-  <div id="startScreen">
-    <div class="card">
-      <h1>BLOCKWORLD</h1>
-      <p>Build without the annoying parts.</p>
-      <p style="font-size:13px">Undo block changes, preview placement, use the scroll wheel, and play online.</p>
-      <input id="playerName" maxlength="16" placeholder="Your player name">
-      <div class="buttons">
-        <button id="soloButton">PLAY SOLO</button>
-        <button id="createButton">CREATE ONLINE WORLD</button>
-        <button id="showJoinButton" class="secondary">JOIN FRIEND</button>
-      </div>
-      <div id="roomBox">
-        <p>Your room code:</p>
-        <div id="roomCode">Connecting...</div>
-        <p style="font-size:13px">Send this code to your friend.</p>
-        <input id="joinCode" maxlength="100" placeholder="Friend's room code">
-        <div class="buttons">
-          <button id="joinButton">JOIN WORLD</button>
-          <button id="hideJoinButton" class="secondary">BACK</button>
-        </div>
-      </div>
-    </div>
-  </div>
+<div id="hud">
+ <div id="top">
+  <div class="pill"><b>🌍 BLOCKWORLD v1.3</b></div>
+  <div class="pill">Day <span id="day">1</span></div>
+  <div class="pill">Time <span id="clock">Day</span></div>
+  <div class="pill">World <span id="worldName">My World</span></div>
+ </div>
+ <div id="crosshair">+</div>
+ <div id="toast"></div>
+ <div id="hotbar"></div>
+ <div id="help">
+  WASD — Move<br>
+  Mouse — Look<br>
+  Space — Jump<br>
+  Shift — Sprint<br>
+  Left click — Mine<br>
+  Right click — Place<br>
+  1–8 — Select block<br>
+  E — Inventory / Craft<br>
+  Esc — Pause
+ </div>
+</div>
+
+<div id="menu">
+ <div class="panel">
+  <h1>BLOCKWORLD</h1>
+  <p>Explore, mine, craft and build your own world.</p>
+  <input id="name" maxlength="20" placeholder="World name" value="My World">
+  <p><button id="play">PLAY WORLD</button></p>
+  <button class="secondary" id="load">LOAD SAVED WORLD</button>
+  <button class="secondary" id="new">NEW WORLD</button>
+  <p style="font-size:12px;color:#bdcbd4">Click Play, then click the game to capture your mouse.</p>
+ </div>
+</div>
+
+<div id="inventory">
+ <h2>Inventory & Crafting</h2>
+ <div id="items"></div>
+ <div id="craft">
+  <button id="craftPlanks">Craft 4 planks (1 wood)</button>
+  <button id="craftBricks">Craft 4 stone bricks (4 stone)</button>
+  <button class="secondary" id="closeInventory">Close (E)</button>
+ </div>
 </div>
 
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js";
 
-/* ---------------- SCENE ---------------- */
 const scene = new THREE.Scene();
-const daySky = new THREE.Color(0x8ed1f3);
-const nightSky = new THREE.Color(0x07111e);
-const currentSky = new THREE.Color();
-scene.background = daySky;
-scene.fog = new THREE.Fog(0x8ed1f3,35,110);
+scene.background = new THREE.Color(0x8bcdf0);
+scene.fog = new THREE.Fog(0x8bcdf0, 35, 105);
 
-const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,220);
-const renderer = new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
+const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,180);
+const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 
-const skyLight = new THREE.HemisphereLight(0xccecff,0x46583d,1.5);
-scene.add(skyLight);
-
-const sun = new THREE.DirectionalLight(0xffffff,2.2);
-sun.position.set(30,50,20);
+scene.add(new THREE.HemisphereLight(0xcceaff,0x536044,1.35));
+const sun = new THREE.DirectionalLight(0xfff2d1,2);
+sun.position.set(35,55,20);
 sun.castShadow = true;
 sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-45;
+sun.shadow.camera.right=45;
+sun.shadow.camera.top=45;
+sun.shadow.camera.bottom=-45;
 scene.add(sun);
 
-/* ---------------- UI ---------------- */
-const $ = id => document.getElementById(id);
-const statusEl = $("status");
-const modeEl = $("mode");
-const playerCountEl = $("playerCount");
-const dayEl = $("day");
-const hotbarEl = $("hotbar");
-const toastEl = $("toast");
-
-function setStatus(text){ statusEl.textContent = text; }
-function setMode(text){ modeEl.textContent = text; }
-function toast(text){
-  toastEl.textContent = text;
-  toastEl.style.opacity = "1";
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(()=>toastEl.style.opacity="0",1400);
-}
-
-/* ---------------- WORLD ---------------- */
-const WORLD_RADIUS = 25;
-const world = new Map();
-const worldMeshes = new Map();
-const cubeGeometry = new THREE.BoxGeometry(1,1,1);
-
-const materials = {
-  grass: new THREE.MeshLambertMaterial({color:0x5aa440}),
-  dirt: new THREE.MeshLambertMaterial({color:0x76502e}),
-  stone: new THREE.MeshLambertMaterial({color:0x74787c}),
-  wood: new THREE.MeshLambertMaterial({color:0x7d512b}),
-  leaves: new THREE.MeshLambertMaterial({color:0x2e863d,transparent:true,opacity:.94}),
-  sand: new THREE.MeshLambertMaterial({color:0xd7bd77}),
-  snow: new THREE.MeshLambertMaterial({color:0xeef7f8}),
-  bedrock: new THREE.MeshLambertMaterial({color:0x30343a})
+const cube = new THREE.BoxGeometry(1,1,1);
+const mats = {
+ grass:new THREE.MeshStandardMaterial({color:0x5caa42,roughness:1}),
+ dirt:new THREE.MeshStandardMaterial({color:0x79502f,roughness:1}),
+ stone:new THREE.MeshStandardMaterial({color:0x85898c,roughness:1}),
+ sand:new THREE.MeshStandardMaterial({color:0xd8c17e,roughness:1}),
+ wood:new THREE.MeshStandardMaterial({color:0x87552d,roughness:1}),
+ leaves:new THREE.MeshStandardMaterial({color:0x328744,roughness:1}),
+ snow:new THREE.MeshStandardMaterial({color:0xe9f3f5,roughness:1}),
+ water:new THREE.MeshStandardMaterial({color:0x328bc4,transparent:true,opacity:.65}),
+ coal:new THREE.MeshStandardMaterial({color:0x34383b,roughness:1}),
+ iron:new THREE.MeshStandardMaterial({color:0xb4a99a,roughness:1}),
+ planks:new THREE.MeshStandardMaterial({color:0xb27b43,roughness:1}),
+ brick:new THREE.MeshStandardMaterial({color:0x999b9d,roughness:1})
 };
 
-const blockTypes = [
-  {name:"grass", color:"#5aa440"},
-  {name:"dirt", color:"#76502e"},
-  {name:"stone", color:"#74787c"},
-  {name:"wood", color:"#7d512b"},
-  {name:"leaves", color:"#2e863d"},
-  {name:"sand", color:"#d7bd77"},
-  {name:"snow", color:"#eef7f8"}
-];
-
-function key(x,y,z){ return `${x}|${y}|${z}`; }
-function getBlock(x,y,z){ return world.get(key(x,y,z)); }
-function setBlock(x,y,z,type,fixed=false){ world.set(key(x,y,z),{x,y,z,type,fixed}); }
-function removeBlock(x,y,z){
-  const b = getBlock(x,y,z);
-  if(!b || b.fixed) return null;
-  world.delete(key(x,y,z));
-  return b.type;
-}
-
-function terrainHeight(x,z){
-  const v = Math.sin(x*.19)+Math.cos(z*.22)*.8+Math.sin((x+z)*.11)*1.15+Math.cos((x-z)*.15)*.45;
-  if(v>2.15) return 9;
-  if(v>1.25) return 7;
-  if(v>.05) return 5;
-  if(v>-.9) return 3;
-  return 2;
-}
-
-function createTree(x,z){
-  const ground = terrainHeight(x,z);
-  if(ground<3) return;
-  for(let y=1;y<=3;y++) setBlock(x,ground+y,z,"wood");
-  for(let dx=-2;dx<=2;dx++){
-    for(let dz=-2;dz<=2;dz++){
-      for(let dy=2;dy<=4;dy++){
-        const d=Math.abs(dx)+Math.abs(dz)+(dy===4?1:0);
-        if(d<=3 && !getBlock(x+dx,ground+dy,z+dz)) setBlock(x+dx,ground+dy,z+dz,"leaves");
-      }
-    }
-  }
-}
-
-function generateWorld(){
-  world.clear();
-  for(let x=-WORLD_RADIUS;x<=WORLD_RADIUS;x++){
-    for(let z=-WORLD_RADIUS;z<=WORLD_RADIUS;z++){
-      const height=terrainHeight(x,z);
-      for(let y=0;y<=height;y++){
-        let type="dirt";
-        if(y===0) type="bedrock";
-        else if(y===height) type=height===2?"sand":"grass";
-        else if(y<height-2) type="stone";
-        setBlock(x,y,z,type,y===0);
-      }
-    }
-  }
-  let seed=12345;
-  const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
-  for(let x=-21;x<=21;x+=5){
-    for(let z=-21;z<=21;z+=6){
-      if(rand()<.5) createTree(x+Math.floor(rand()*2),z+Math.floor(rand()*2));
-    }
-  }
-}
-
-function exposed(b){
-  return !getBlock(b.x+1,b.y,b.z)||!getBlock(b.x-1,b.y,b.z)||
-         !getBlock(b.x,b.y+1,b.z)||!getBlock(b.x,b.y-1,b.z)||
-         !getBlock(b.x,b.y,b.z+1)||!getBlock(b.x,b.y,b.z-1);
-}
-
-function rebuildWorld(){
-  for(const mesh of worldMeshes.values()) scene.remove(mesh);
-  worldMeshes.clear();
-
-  const groups=new Map();
-  for(const b of world.values()){
-    if(b.type==="bedrock" || !exposed(b)) continue;
-    if(!groups.has(b.type)) groups.set(b.type,[]);
-    groups.get(b.type).push(b);
-  }
-
-  const matrix=new THREE.Matrix4();
-  for(const [type,list] of groups){
-    const mesh=new THREE.InstancedMesh(cubeGeometry,materials[type],list.length);
-    mesh.userData.blocks=list;
-    mesh.castShadow=type!=="leaves";
-    mesh.receiveShadow=true;
-    for(let i=0;i<list.length;i++){
-      const b=list[i];
-      matrix.makeTranslation(b.x+.5,b.y+.5,b.z+.5);
-      mesh.setMatrixAt(i,matrix);
-    }
-    mesh.instanceMatrix.needsUpdate=true;
-    worldMeshes.set(type,mesh);
-    scene.add(mesh);
-  }
-}
-
-generateWorld();
-rebuildWorld();
-
-const water = new THREE.Mesh(
-  new THREE.PlaneGeometry(110,110),
-  new THREE.MeshLambertMaterial({color:0x4da8d8,transparent:true,opacity:.56})
-);
-water.rotation.x=-Math.PI/2;
-water.position.y=2.72;
-scene.add(water);
-
-/* ---------------- PLAYER ---------------- */
-const player=new THREE.Object3D();
-scene.add(player);
-
-const PLAYER_HEIGHT=1.8;
-const PLAYER_RADIUS=.28;
-const EYE_HEIGHT=1.62;
-
-player.position.set(0,terrainHeight(0,8)+1.01,8);
-player.add(camera);
-camera.position.set(0,EYE_HEIGHT,0);
-
-let yaw=0;
-let pitch=0;
+const blockTypes=["grass","dirt","stone","wood","leaves","sand","planks","brick"];
+const icons={grass:"🟩",dirt:"🟫",stone:"⬜",wood:"🪵",leaves:"🌿",sand:"🟨",planks:"🟧",brick:"🧱"};
+const inventory={grass:0,dirt:0,stone:12,wood:0,leaves:0,sand:0,planks:0,brick:0,coal:0,iron:0};
+const blocks=new Map();
+const meshes=new Map();
+let selected=0;
+let worldSeed=Math.random()*999999|0;
+let worldTime=.22;
+let dayNumber=1;
+let playing=false;
+let inventoryOpen=false;
 let velocityY=0;
-let grounded=false;
-let jumpPressed=false;
-let gameStarted=false;
-
+let onGround=false;
 const keys={};
+const raycaster=new THREE.Raycaster();
+const center=new THREE.Vector2(0,0);
+const player={x:0,y:8,z:0,yaw:0,pitch:0};
+const toastEl=document.getElementById("toast");
 
-addEventListener("keydown",e=>{
-  keys[e.code]=true;
+function key(x,y,z){return `${x},${y},${z}`}
+function hash(x,z){let n=Math.sin((x+worldSeed)*127.1+(z-worldSeed)*311.7)*43758.5453;return n-Math.floor(n)}
+function heightAt(x,z){return Math.floor(5+Math.sin(x*.22)*2+Math.cos(z*.19)*2+Math.sin((x+z)*.12)*1.5)}
+function say(t){toastEl.textContent=t;toastEl.style.opacity=1;clearTimeout(say.timer);say.timer=setTimeout(()=>toastEl.style.opacity=0,1700)}
 
-  if(e.code==="KeyR"&&!e.repeat&&document.activeElement?.tagName!=="INPUT"){
-    undoLastEdit();
-  }
-
-  if(e.code==="Space") jumpPressed=true;
-
-  if(e.code.startsWith("Digit")){
-    const i=Number(e.code.slice(5))-1;
-    if(i>=0&&i<inventory.length){
-      selectedBlock=i;
-      renderHotbar();
+function addBlock(x,y,z,type,save=true){
+ const k=key(x,y,z);
+ if(blocks.has(k))return;
+ const mesh=new THREE.Mesh(cube,mats[type]||mats.stone);
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ mesh.userData={x,y,z,type};
+ scene.add(mesh);
+ blocks.set(k,mesh);
+ if(save) scheduleSave();
+}
+function removeBlock(x,y,z,collect=true){
+ const k=key(x,y,z),mesh=blocks.get(k);
+ if(!mesh)return;
+ scene.remove(mesh);
+ blocks.delete(k);
+ if(collect && mesh.userData.type in inventory){
+  inventory[mesh.userData.type]++;
+  updateInventory();
+ }
+ scheduleSave();
+}
+function clearWorld(){
+ for(const mesh of blocks.values())scene.remove(mesh);
+ blocks.clear();
+}
+function generateWorld(){
+ clearWorld();
+ for(let x=-18;x<=18;x++){
+  for(let z=-18;z<=18;z++){
+   const h=heightAt(x,z);
+   const biome=hash(Math.floor(x/5),Math.floor(z/5));
+   const top=biome>.83?"snow":biome<.18?"sand":"grass";
+   for(let y=0;y<=h;y++){
+    if(y<h-2 && hash(x*3+y,z*3)>.84)continue;
+    let type=y===h?top:(y>h-3?"dirt":"stone");
+    if(type==="stone" && y<h-2){
+     const ore=hash(x*7+y*2,z*9-y);
+     if(ore>.965)type="iron";
+     else if(ore>.925)type="coal";
     }
+    addBlock(x,y,z,type,false);
+   }
+   if(top==="grass" && hash(x+91,z+13)>.965){
+    for(let y=1;y<=3;y++)addBlock(x,h+y,z,"wood",false);
+    for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=2;dy<=4;dy++){
+     if(Math.abs(dx)+Math.abs(dz)+Math.abs(dy-3)<5 && !blocks.has(key(x+dx,h+dy,z+dz)))
+      addBlock(x+dx,h+dy,z+dz,"leaves",false);
+    }
+   }
   }
-});
+ }
+ // Water in low areas
+ for(let x=-18;x<=18;x++)for(let z=-18;z<=18;z++){
+  if(heightAt(x,z)<=3){
+   const water=new THREE.Mesh(new THREE.BoxGeometry(1,.12,1),mats.water);
+   water.position.set(x,3.45,z);scene.add(water);
+  }
+ }
+ player.x=0;player.z=0;player.y=heightAt(0,0)+2;
+ scheduleSave();
+}
 
-addEventListener("keyup",e=>{
-  keys[e.code]=false;
-  if(e.code==="Space") jumpPressed=false;
-});
+function updateHotbar(){
+ const bar=document.getElementById("hotbar");bar.innerHTML="";
+ blockTypes.forEach((type,i)=>{
+  const el=document.createElement("div");
+  el.className="slot"+(i===selected?" selected":"");
+  el.innerHTML=`<span>${icons[type]}</span><small class="count">${inventory[type]||0}</small>`;
+  el.title=`${i+1}: ${type}`;
+  el.onclick=()=>{selected=i;updateHotbar()};
+  bar.appendChild(el);
+ });
+}
+function updateInventory(){
+ const el=document.getElementById("items");el.innerHTML="";
+ Object.entries(inventory).forEach(([type,count])=>{
+  const item=document.createElement("div");item.className="item";
+  item.textContent=`${icons[type]||"⛏️"} ${type}: ${count}`;
+  el.appendChild(item);
+ });
+ updateHotbar();
+}
+function toggleInventory(){
+ inventoryOpen=!inventoryOpen;
+ document.getElementById("inventory").style.display=inventoryOpen?"block":"none";
+ if(inventoryOpen)updateInventory();
+ if(document.pointerLockElement)document.exitPointerLock();
+}
+document.getElementById("closeInventory").onclick=toggleInventory;
+document.getElementById("craftPlanks").onclick=()=>{
+ if(inventory.wood<1){say("You need 1 wood.");return}
+ inventory.wood--;inventory.planks+=4;updateInventory();scheduleSave();say("Crafted 4 planks!");
+};
+document.getElementById("craftBricks").onclick=()=>{
+ if(inventory.stone<4){say("You need 4 stone.");return}
+ inventory.stone-=4;inventory.brick+=4;updateInventory();scheduleSave();say("Crafted 4 stone bricks!");
+};
 
-/* ---------------- CAMERA ---------------- */
-renderer.domElement.style.touchAction="none";
+let saveTimer;
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveWorld,400)}
+function saveWorld(){
+ const data={
+  seed:worldSeed,time:worldTime,day:dayNumber,
+  player:{x:player.x,y:player.y,z:player.z},
+  inventory,
+  blocks:[...blocks.values()].map(m=>[m.userData.x,m.userData.y,m.userData.z,m.userData.type])
+ };
+ try{localStorage.setItem("blockworld_v13",JSON.stringify(data));}
+ catch(e){say("Could not save world in this browser.");}
+}
+function loadWorld(){
+ try{
+  const raw=localStorage.getItem("blockworld_v13");
+  if(!raw){say("No saved world found.");return false}
+  const data=JSON.parse(raw);
+  clearWorld();worldSeed=data.seed||worldSeed;
+  worldTime=data.time??.22;dayNumber=data.day||1;
+  Object.assign(inventory,data.inventory||{});
+  for(const b of data.blocks||[])addBlock(b[0],b[1],b[2],b[3],false);
+  if(data.player)Object.assign(player,data.player);
+  updateInventory();say("Saved world loaded!");return true;
+ }catch(e){say("Save could not be loaded.");return false}
+}
+
+function start(){
+ document.getElementById("menu").style.display="none";
+ playing=true;
+ document.getElementById("worldName").textContent=document.getElementById("name").value||"My World";
+ renderer.domElement.requestPointerLock?.();
+}
+document.getElementById("play").onclick=()=>{
+ worldSeed=Math.random()*999999|0;
+ Object.keys(inventory).forEach(k=>inventory[k]=0);
+ inventory.stone=12;
+ generateWorld();start();
+};
+document.getElementById("new").onclick=()=>{
+ worldSeed=Math.random()*999999|0;
+ Object.keys(inventory).forEach(k=>inventory[k]=0);
+ inventory.stone=12;
+ generateWorld();start();
+};
+document.getElementById("load").onclick=()=>{if(loadWorld())start()};
 
 renderer.domElement.addEventListener("click",()=>{
-  if(!gameStarted) return;
-  if(document.pointerLockElement!==renderer.domElement){
-    try{renderer.domElement.requestPointerLock()}catch{}
-  }
+ if(playing&&!inventoryOpen)renderer.domElement.requestPointerLock?.();
 });
-
-addEventListener("mousemove",e=>{
-  if(!gameStarted||document.pointerLockElement!==renderer.domElement) return;
-  yaw-=e.movementX*.0022;
-  pitch-=e.movementY*.0022;
-  pitch=Math.max(-1.5,Math.min(1.5,pitch));
-  player.rotation.y=yaw;
-  camera.rotation.x=pitch;
+document.addEventListener("mousemove",e=>{
+ if(document.pointerLockElement!==renderer.domElement)return;
+ player.yaw-=e.movementX*.002;
+ player.pitch-=e.movementY*.002;
+ player.pitch=Math.max(-1.5,Math.min(1.5,player.pitch));
+ camera.rotation.order="YXZ";
+ camera.rotation.y=player.yaw;
+ camera.rotation.x=player.pitch;
 });
-
-let touchLookId=null,touchLookX=0,touchLookY=0;
-renderer.domElement.addEventListener("pointerdown",e=>{
-  if(!gameStarted||e.pointerType!=="touch") return;
-  touchLookId=e.pointerId;
-  touchLookX=e.clientX;
-  touchLookY=e.clientY;
-  try{renderer.domElement.setPointerCapture(e.pointerId)}catch{}
+document.addEventListener("keydown",e=>{
+ keys[e.code]=true;
+ if(e.code==="KeyE"&&playing)toggleInventory();
+ if(e.code==="Escape"&&playing&&!inventoryOpen){
+  document.getElementById("menu").style.display="grid";
+  playing=false;
+ }
+ if(e.code.startsWith("Digit")){
+  const n=Number(e.code.slice(5))-1;
+  if(n>=0&&n<8){selected=n;updateHotbar()}
+ }
 });
-renderer.domElement.addEventListener("pointermove",e=>{
-  if(!gameStarted||e.pointerId!==touchLookId) return;
-  const dx=e.clientX-touchLookX;
-  const dy=e.clientY-touchLookY;
-  touchLookX=e.clientX;
-  touchLookY=e.clientY;
-  yaw-=dx*.006;
-  pitch-=dy*.006;
-  pitch=Math.max(-1.5,Math.min(1.5,pitch));
-  player.rotation.y=yaw;
-  camera.rotation.x=pitch;
-});
-function clearTouchLook(e){if(e.pointerId===touchLookId)touchLookId=null}
-renderer.domElement.addEventListener("pointerup",clearTouchLook);
-renderer.domElement.addEventListener("pointercancel",clearTouchLook);
-
-/* ---------------- INVENTORY + UNDO ---------------- */
-const inventory=blockTypes.map((b,i)=>({...b,count:[25,35,45,20,20,20,12][i]}));
-let selectedBlock=0;
-const editHistory=[];
-const MAX_EDIT_HISTORY=40;
-
-function recordEdit(edit){
-  editHistory.push(edit);
-  if(editHistory.length>MAX_EDIT_HISTORY) editHistory.shift();
-}
-
-function adjustInventory(type,delta){
-  const item=inventory.find(i=>i.name===type);
-  if(item) item.count=Math.max(0,item.count+delta);
-}
-
-function undoLastEdit(){
-  if(!gameStarted)return;
-  const edit=editHistory.pop();
-  if(!edit){toast("Nothing to undo.");return;}
-
-  const current=getBlock(edit.x,edit.y,edit.z);
-  const currentType=current?current.type:null;
-  if(currentType!==edit.afterType){
-    toast("Can't undo: that block changed.");
-    return;
-  }
-
-  if(edit.action==="remove"){
-    const item=inventory.find(i=>i.name===edit.type);
-    if(!item||item.count<=0){
-      toast("Can't undo: block unavailable.");
-      return;
-    }
-    setBlock(edit.x,edit.y,edit.z,edit.type);
-    item.count--;
-    sendBlockChange({
-      kind:"block",
-      action:"add",
-      x:edit.x,y:edit.y,z:edit.z,
-      blockType:edit.type
-    });
-  }else if(edit.action==="add"){
-    if(!removeBlock(edit.x,edit.y,edit.z)){
-      toast("Can't undo that placement.");
-      return;
-    }
-    adjustInventory(edit.type,1);
-    sendBlockChange({
-      kind:"block",
-      action:"remove",
-      x:edit.x,y:edit.y,z:edit.z
-    });
-  }
-
-  rebuildWorld();
-  renderHotbar();
-  toast("Undid last block change.");
-}
-
-function renderHotbar(){
-  hotbarEl.innerHTML="";
-  inventory.forEach((item,i)=>{
-    const slot=document.createElement("div");
-    slot.className="slot"+(i===selectedBlock?" selected":"");
-    slot.innerHTML=`<span class="slotNumber">${i+1}</span><span class="swatch" style="background:${item.color}"></span><span class="slotCount">${item.count}</span>`;
-    slot.onclick=()=>{selectedBlock=i;renderHotbar()};
-    hotbarEl.appendChild(slot);
-  });
-}
-renderHotbar();
-
-addEventListener("wheel",e=>{
-  if(!gameStarted||!inventory.length)return;
-  if(document.pointerLockElement!==renderer.domElement)return;
-  e.preventDefault();
-  selectedBlock=(selectedBlock+(e.deltaY>0?1:-1)+inventory.length)%inventory.length;
-  renderHotbar();
-},{passive:false});
-
-/* ---------------- MOVEMENT ---------------- */
-function collidesAt(px,feetY,pz){
-  const minX=Math.floor(px-PLAYER_RADIUS),maxX=Math.floor(px+PLAYER_RADIUS);
-  const minZ=Math.floor(pz-PLAYER_RADIUS),maxZ=Math.floor(pz+PLAYER_RADIUS);
-  const minY=Math.floor(feetY+.02),maxY=Math.floor(feetY+PLAYER_HEIGHT-.02);
-
-  for(let x=minX;x<=maxX;x++){
-    for(let z=minZ;z<=maxZ;z++){
-      for(let y=minY;y<=maxY;y++){
-        if(getBlock(x,y,z))return true;
-      }
-    }
-  }
-  return false;
-}
-
-function findGroundY(px,pz,currentFeetY){
-  const minX=Math.floor(px-PLAYER_RADIUS),maxX=Math.floor(px+PLAYER_RADIUS);
-  const minZ=Math.floor(pz-PLAYER_RADIUS),maxZ=Math.floor(pz+PLAYER_RADIUS);
-  let best=-Infinity;
-  for(let x=minX;x<=maxX;x++){
-    for(let z=minZ;z<=maxZ;z++){
-      for(let y=Math.floor(currentFeetY)+1;y>=0;y--){
-        const b=getBlock(x,y,z);
-        if(b){
-          const top=y+1;
-          if(top<=currentFeetY+.18&&top>best)best=top;
-          break;
-        }
-      }
-    }
-  }
-  return best;
-}
-
-function findCeilingY(px,pz,feetY,targetFeetY){
-  const minX=Math.floor(px-PLAYER_RADIUS),maxX=Math.floor(px+PLAYER_RADIUS);
-  const minZ=Math.floor(pz-PLAYER_RADIUS),maxZ=Math.floor(pz+PLAYER_RADIUS);
-  let ceiling=Infinity;
-  const start=Math.floor(feetY+PLAYER_HEIGHT);
-  const end=Math.floor(targetFeetY+PLAYER_HEIGHT);
-  for(let x=minX;x<=maxX;x++){
-    for(let z=minZ;z<=maxZ;z++){
-      for(let y=start;y<=end+1;y++){
-        if(getBlock(x,y,z)){
-          const possibleFeet=y-PLAYER_HEIGHT;
-          if(possibleFeet>feetY)ceiling=Math.min(ceiling,possibleFeet);
-          break;
-        }
-      }
-    }
-  }
-  return ceiling;
-}
-
-function updateMovement(dt){
-  let forward=0,strafe=0;
-  if(keys.KeyW||keys.ArrowUp)forward+=1;
-  if(keys.KeyS||keys.ArrowDown)forward-=1;
-  if(keys.KeyA||keys.ArrowLeft)strafe-=1;
-  if(keys.KeyD||keys.ArrowRight)strafe+=1;
-
-  const len=Math.hypot(forward,strafe);
-  if(len>0){forward/=len;strafe/=len}
-
-  const speed=(keys.ShiftLeft||keys.ShiftRight)?7:4.4;
-  const sx=Math.sin(yaw),cx=Math.cos(yaw);
-  const moveX=forward*(-sx)+strafe*cx;
-  const moveZ=forward*(-cx)+strafe*(-sx);
-  const dx=moveX*speed*dt;
-  const dz=moveZ*speed*dt;
-
-  const newX=player.position.x+dx;
-  if(!collidesAt(newX,player.position.y,player.position.z))player.position.x=newX;
-
-  const newZ=player.position.z+dz;
-  if(!collidesAt(player.position.x,player.position.y,newZ))player.position.z=newZ;
-
-  if(jumpPressed&&grounded){
-    velocityY=7.2;
-    grounded=false;
-    jumpPressed=false;
-  }
-
-  velocityY-=18*dt;
-  const oldY=player.position.y;
-  const targetY=oldY+velocityY*dt;
-
-  if(velocityY<=0){
-    const groundY=findGroundY(player.position.x,player.position.z,oldY);
-    if(groundY!==-Infinity&&targetY<=groundY&&oldY>=groundY-.3){
-      player.position.y=groundY;
-      velocityY=0;
-      grounded=true;
-    }else{
-      player.position.y=targetY;
-      grounded=false;
-    }
-  }else{
-    const ceilingY=findCeilingY(player.position.x,player.position.z,oldY,targetY);
-    if(ceilingY!==Infinity&&targetY>=ceilingY){
-      player.position.y=ceilingY;
-      velocityY=0;
-    }else{
-      player.position.y=targetY;
-    }
-    grounded=false;
-  }
-
-  if(player.position.y<-15){
-    player.position.set(0,terrainHeight(0,8)+1.01,8);
-    velocityY=0;
-    grounded=false;
-    toast("Respawned safely.");
-  }
-}
-
-/* ---------------- BUILDING ---------------- */
-const raycaster=new THREE.Raycaster();
-
-const placementPreview=new THREE.LineSegments(
-  new THREE.EdgesGeometry(new THREE.BoxGeometry(1.02,1.02,1.02)),
-  new THREE.LineBasicMaterial({color:0x66ff66,transparent:true,opacity:.8})
-);
-placementPreview.visible=false;
-scene.add(placementPreview);
+document.addEventListener("keyup",e=>keys[e.code]=false);
+document.addEventListener("contextmenu",e=>e.preventDefault());
 
 function targetBlock(){
-  raycaster.setFromCamera(new THREE.Vector2(0,0),camera);
-  let closest=null;
-  for(const mesh of worldMeshes.values()){
-    const hits=raycaster.intersectObject(mesh,false);
-    if(hits.length&&(!closest||hits[0].distance<closest.distance))closest=hits[0];
-  }
-  if(!closest||closest.distance>7)return null;
-  const block=closest.object.userData.blocks[closest.instanceId];
-  return block?{hit:closest,block}:null;
+ raycaster.setFromCamera(center,camera);
+ const hits=raycaster.intersectObjects([...blocks.values()],false);
+ return hits.find(h=>h.distance<6);
 }
-
-function updatePlacementPreview(){
-  if(!gameStarted){placementPreview.visible=false;return;}
-  const item=inventory[selectedBlock];
-  if(!item||item.count<=0){placementPreview.visible=false;return;}
-
-  const target=targetBlock();
-  if(!target){placementPreview.visible=false;return;}
-
-  const n=target.hit.face.normal;
-  const x=target.block.x+Math.round(n.x);
-  const y=target.block.y+Math.round(n.y);
-  const z=target.block.z+Math.round(n.z);
-
-  if(getBlock(x,y,z)){
-    placementPreview.visible=false;
-    return;
-  }
-
-  if(Math.abs(x+.5-player.position.x)<.75&&
-     Math.abs(z+.5-player.position.z)<.75&&
-     Math.abs(y+.5-(player.position.y+.9))<1.4){
-    placementPreview.visible=false;
-    return;
-  }
-
-  placementPreview.position.set(x+.5,y+.5,z+.5);
-  placementPreview.visible=true;
-}
-
-renderer.domElement.addEventListener("contextmenu",e=>e.preventDefault());
 renderer.domElement.addEventListener("mousedown",e=>{
-  if(!gameStarted)return;
-  const target=targetBlock();
-  if(!target)return;
-
-  const b=target.block;
-
-  if(e.button===0){
-    const type=removeBlock(b.x,b.y,b.z);
-    if(!type)return;
-
-    const item=inventory.find(i=>i.name===type);
-    if(item)item.count++;
-
-    recordEdit({
-      action:"remove",
-      x:b.x,y:b.y,z:b.z,
-      type,
-      afterType:null
-    });
-
-    rebuildWorld();
-    renderHotbar();
-
-    sendBlockChange({
-      kind:"block",
-      action:"remove",
-      x:b.x,y:b.y,z:b.z
-    });
-    return;
-  }
-
-  if(e.button===2){
-    const n=target.hit.face.normal;
-    const x=b.x+Math.round(n.x);
-    const y=b.y+Math.round(n.y);
-    const z=b.z+Math.round(n.z);
-    const item=inventory[selectedBlock];
-
-    if(!item||item.count<=0)return;
-    if(getBlock(x,y,z))return;
-
-    if(Math.abs(x+.5-player.position.x)<.75&&
-       Math.abs(z+.5-player.position.z)<.75&&
-       Math.abs(y+.5-(player.position.y+.9))<1.4){
-      toast("Can't place a block inside yourself.");
-      return;
-    }
-
-    setBlock(x,y,z,item.name);
-    item.count--;
-
-    recordEdit({
-      action:"add",
-      x,y,z,
-      type:item.name,
-      afterType:item.name
-    });
-
-    rebuildWorld();
-    renderHotbar();
-
-    sendBlockChange({
-      kind:"block",
-      action:"add",
-      x,y,z,
-      blockType:item.name
-    });
-  }
+ if(!playing||inventoryOpen||document.pointerLockElement!==renderer.domElement)return;
+ const hit=targetBlock();if(!hit)return;
+ const p=hit.object.userData;
+ if(e.button===0){
+  if(p.y<=0){say("The bottom layer cannot be mined.");return}
+  removeBlock(p.x,p.y,p.z,true);
+ }else if(e.button===2){
+  const normal=hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+  const x=p.x+Math.round(normal.x),y=p.y+Math.round(normal.y),z=p.z+Math.round(normal.z);
+  const type=blockTypes[selected];
+  if((inventory[type]||0)<1){say("You don't have that block.");return}
+  if(Math.abs(x-player.x)<1&&Math.abs(z-player.z)<1&&Math.abs(y-player.y)<2)return;
+  inventory[type]--;addBlock(x,y,z,type);updateInventory();
+ }
 });
+document.addEventListener("wheel",e=>{
+ if(!playing)return;
+ selected=(selected+(e.deltaY>0?1:7))%8;updateHotbar();
+},{passive:true});
 
-/* ---------------- TOUCH CONTROLS ---------------- */
-document.querySelectorAll(".touchButton").forEach(button=>{
-  const keyCode=button.dataset.key;
-
-  const down=e=>{
-    e.preventDefault();
-    keys[keyCode]=true;
-    if(keyCode==="Space")jumpPressed=true;
-    try{button.setPointerCapture(e.pointerId)}catch{}
-  };
-
-  const up=e=>{
-    e.preventDefault();
-    keys[keyCode]=false;
-    if(keyCode==="Space")jumpPressed=false;
-  };
-
-  button.addEventListener("pointerdown",down);
-  button.addEventListener("pointerup",up);
-  button.addEventListener("pointercancel",up);
-  button.addEventListener("pointerleave",e=>{
-    if(e.buttons===0)up(e);
-  });
-});
-
-/* ---------------- MULTIPLAYER ---------------- */
-let peer=null;
-let myPeerId=null;
-let isHost=false;
-let hostConnection=null;
-const connections=new Map();
-const remotePlayers=new Map();
-
-function playerData(){
-  return {
-    id:myPeerId||"local",
-    name:($("playerName").value||"Player").trim().slice(0,16),
-    x:player.position.x,
-    y:player.position.y,
-    z:player.position.z,
-    yaw,
-    pitch
-  };
+function updatePlayer(dt){
+ if(!playing||inventoryOpen)return;
+ const speed=keys.ShiftLeft?9:5;
+ const forward=new THREE.Vector3(-Math.sin(player.yaw),0,-Math.cos(player.yaw));
+ const right=new THREE.Vector3(Math.cos(player.yaw),0,-Math.sin(player.yaw));
+ const move=new THREE.Vector3();
+ if(keys.KeyW)move.add(forward);
+ if(keys.KeyS)move.sub(forward);
+ if(keys.KeyD)move.add(right);
+ if(keys.KeyA)move.sub(right);
+ if(move.lengthSq())move.normalize().multiplyScalar(speed*dt);
+ const nx=player.x+move.x,nz=player.z+move.z;
+ const ground=heightAt(Math.round(nx),Math.round(nz))+1.75;
+ if(nx>-19&&nx<19)player.x=nx;
+ if(nz>-19&&nz<19)player.z=nz;
+ if(keys.Space&&onGround){velocityY=7;onGround=false}
+ velocityY-=19*dt;
+ player.y+=velocityY*dt;
+ if(player.y<ground){player.y=ground;velocityY=0;onGround=true}
+ camera.position.set(player.x,player.y,player.z);
 }
-
-function worldSnapshot(){
-  return [...world.values()]
-    .filter(b=>b.type!=="bedrock")
-    .map(b=>({x:b.x,y:b.y,z:b.z,type:b.type}));
-}
-
-function connectPeer(){
-  return new Promise((resolve,reject)=>{
-    if(typeof window.Peer!=="function"){
-              reject(new Error("PeerJS did not load."));
-      return;
-    }
-
-    let done=false;
-    const p=new window.Peer(undefined,{
-      host:"0.peerjs.com",
-      port:443,
-      secure:true,
-      debug:0
-    });
-
-    p.on("open",id=>{
-      if(done)return;
-      done=true;
-      myPeerId=id;
-      resolve(p);
-    });
-
-    p.on("error",err=>{
-      if(!done){
-        done=true;
-        reject(err);
-      }else{
-        console.log("PeerJS:",err);
-      }
-    });
-
-    setTimeout(()=>{
-      if(!done){
-        done=true;
-        reject(new Error("Multiplayer timed out."));
-      }
-    },10000);
-  });
-}
-
-function updatePlayerCount(){
-  playerCountEl.textContent=String(remotePlayers.size+1);
-}
-
-function createRemotePlayer(id){
-  const group=new THREE.Group();
-  let value=0;
-  for(const ch of id)value+=ch.charCodeAt(0);
-  const color=new THREE.Color().setHSL((value%360)/360,.65,.5);
-
-  const body=new THREE.Mesh(
-    new THREE.BoxGeometry(.55,.9,.35),
-    new THREE.MeshLambertMaterial({color})
-  );
-  const head=new THREE.Mesh(
-    new THREE.BoxGeometry(.46,.46,.46),
-    new THREE.MeshLambertMaterial({color:0xf2c39e})
-  );
-
-  body.position.y=.45;
-  head.position.y=1.02;
-  group.add(body,head);
-  scene.add(group);
-  return group;
-}
-
-function addRemotePlayer(data){
-  if(!data||!data.id||data.id===myPeerId)return;
-
-  let remote=remotePlayers.get(data.id);
-  if(!remote){
-    remote={object:createRemotePlayer(data.id),data:{...data}};
-    remotePlayers.set(data.id,remote);
-  }else{
-    remote.data={...remote.data,...data};
-  }
-
-  updatePlayerCount();
-}
-
-function removeRemotePlayer(id){
-  const remote=remotePlayers.get(id);
-  if(!remote)return;
-  scene.remove(remote.object);
-  remotePlayers.delete(id);
-  updatePlayerCount();
-}
-
-function updateRemotePlayers(dt){
-  for(const remote of remotePlayers.values()){
-    const d=remote.data;
-    remote.object.position.lerp(
-      new THREE.Vector3(Number(d.x)||0,Number(d.y)||0,Number(d.z)||0),
-      Math.min(1,dt*14)
-    );
-    remote.object.rotation.y=Number(d.yaw)||0;
-  }
-}
-
-function sendToConnections(message){
-  for(const c of connections.values()){
-    if(c.open){
-      try{c.send(message)}catch{}
-    }
-  }
-}
-
-function sendBlockChange(message){
-  const payload={...message,sender:myPeerId};
-  if(isHost){
-    sendToConnections(payload);
-  }else if(hostConnection?.open){
-    try{hostConnection.send(payload)}catch{}
-  }
-}
-
-function applyWorldSnapshot(snapshot){
-  world.clear();
-  for(const b of snapshot||[])setBlock(b.x,b.y,b.z,b.type);
-  rebuildWorld();
-}
-
-function handleMessage(data,connection){
-  if(!data||typeof data.kind!=="string")return;
-
-  if(data.kind==="world"){
-    applyWorldSnapshot(data.world||[]);
-    if(data.host)addRemotePlayer(data.host);
-    if(Array.isArray(data.players)){
-      for(const p of data.players)addRemotePlayer(p);
-    }
-    setStatus("ONLINE");
-    return;
-  }
-
-  if(data.kind==="playerJoined"){
-    addRemotePlayer(data.player);
-    if(isHost){
-      sendToConnections({
-        kind:"playerJoined",
-        player:playerData()
-      });
-    }
-    return;
-  }
-
-  if(data.kind==="player"){
-    addRemotePlayer(data.player);
-    if(isHost){
-      sendToConnections(data);
-    }
-    return;
-  }
-
-  if(data.kind==="playerLeft"){
-    removeRemotePlayer(data.id);
-    return;
-  }
-
-  if(data.kind==="block"){
-    if(data.sender===myPeerId)return;
-
-    if(data.action==="add"&&data.blockType){
-      setBlock(data.x,data.y,data.z,data.blockType);
-    }else if(data.action==="remove"){
-      removeBlock(data.x,data.y,data.z);
-    }
-
-    rebuildWorld();
-
-    if(isHost){
-      sendToConnections(data);
-    }
-  }
-}
-
-function setupConnection(connection,hostSide){
-  connection.on("open",()=>{
-    connections.set(connection.peer,connection);
-
-    if(hostSide){
-      connection.send({
-        kind:"world",
-        world:worldSnapshot(),
-        host:playerData(),
-        players:[...remotePlayers.values()].map(r=>r.data)
-      });
-      sendToConnections({
-        kind:"playerJoined",
-        player:playerData()
-      });
-    }
-  });
-
-  connection.on("data",data=>handleMessage(data,connection));
-
-  connection.on("close",()=>{
-    connections.delete(connection.peer);
-    removeRemotePlayer(connection.peer);
-
-    if(isHost){
-      sendToConnections({
-        kind:"playerLeft",
-        id:connection.peer
-      });
-    }else if(hostConnection===connection){
-      hostConnection=null;
-      setMode("Solo");
-      setStatus("SOLO MODE · Host disconnected");
-      toast("The host left the world.");
-    }
-  });
-
-  connection.on("error",err=>console.log("Connection:",err));
-}
-
-function broadcastPlayer(){
-  const message={kind:"player",player:playerData()};
-
-  if(isHost){
-    sendToConnections(message);
-  }else if(hostConnection?.open){
-    try{hostConnection.send(message)}catch{}
-  }
-}
-
-/* ---------------- GAME START ---------------- */
-function startGame(message){
-  gameStarted=true;
-  editHistory.length=0;
-  $("startScreen").style.display="none";
-  setStatus(message);
-  try{renderer.domElement.requestPointerLock()}catch{}
-}
-
-$("soloButton").onclick=()=>{
-  isHost=false;
-  setMode("Solo");
-  startGame("SOLO MODE");
-  toast("WASD is ready!");
-};
-
-$("createButton").onclick=async()=>{
-  startGame("Starting online world...");
-
-  try{
-    peer=await connectPeer();
-    isHost=true;
-    setMode("Online Host");
-    setStatus("ONLINE · Room: "+myPeerId);
-    $("roomBox").style.display="block";
-    $("roomCode").textContent=myPeerId;
-
-    peer.on("connection",c=>setupConnection(c,true));
-    toast("Send the room code to your friend!");
-  }catch(err){
-    isHost=false;
-    setMode("Solo");
-    setStatus("SOLO MODE");
-    toast("Multiplayer unavailable. Solo still works.");
-    console.log(err);
-  }
-};
-
-$("showJoinButton").onclick=()=>{
-  $("roomBox").style.display="block";
-};
-
-$("hideJoinButton").onclick=()=>{
-  $("roomBox").style.display="none";
-};
-
-$("joinButton").onclick=async()=>{
-  const roomCode=$("joinCode").value.trim();
-
-  if(!roomCode){
-    setStatus("Enter a room code.");
-    return;
-  }
-
-  startGame("Connecting...");
-
-  try{
-    peer=await connectPeer();
-    isHost=false;
-    setMode("Joining");
-
-    const connection=peer.connect(roomCode,{
-      reliable:true,
-      serialization:"json"
-    });
-
-    hostConnection=connection;
-    setupConnection(connection,false);
-
-    setStatus("CONNECTING TO ROOM...");
-  }catch(err){
-    setMode("Solo");
-    setStatus("SOLO MODE");
-    toast("Couldn't connect. You can still play solo.");
-    console.log(err);
-  }
-};
-
-/* ---------------- DAY/NIGHT ---------------- */
-let worldTime=.16;
-let worldDay=1;
 
 function updateDayNight(dt){
-  const nextWorldTime=worldTime+dt/120;
-  if(nextWorldTime>=1) worldDay++;
-  worldTime=nextWorldTime%1;
-
-  const angle=worldTime*Math.PI*2;
-  const daylight=Math.max(.08,Math.sin(angle)*.5+.5);
-
-  currentSky.lerpColors(nightSky,daySky,daylight);
-  scene.background.copy(currentSky);
-  scene.fog.color.copy(currentSky);
-
-  sun.intensity=.35+daylight*1.85;
-  skyLight.intensity=.55+daylight*1.05;
-  sun.position.set(Math.cos(angle)*40,Math.sin(angle)*50+30,20);
-
-  dayEl.textContent=String(worldDay);
+ worldTime+=dt/240;
+ if(worldTime>=1){worldTime=0;dayNumber++}
+ const angle=worldTime*Math.PI*2;
+ const daylight=Math.max(0,Math.sin(angle));
+ sun.position.set(Math.cos(angle)*45,Math.sin(angle)*55,20);
+ sun.intensity=.12+daylight*2.0;
+ scene.background.setRGB(.025+daylight*.5,.04+daylight*.72,.1+daylight*.85);
+ scene.fog.color.copy(scene.background);
+ document.getElementById("day").textContent=dayNumber;
+ document.getElementById("clock").textContent=daylight>.35?"Day":"Night";
 }
 
-/* ---------------- RESIZE ---------------- */
-addEventListener("resize",()=>{
-  camera.aspect=innerWidth/innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-  renderer.setSize(innerWidth,innerHeight);
-});
-
-/* ---------------- LOOP ---------------- */
 let last=performance.now();
-let networkTimer=0;
-
 function animate(now){
-  const dt=Math.min(.05,(now-last)/1000);
-  last=now;
-
-  if(gameStarted){
-    updateMovement(dt);
-    updatePlacementPreview();
-    updateRemotePlayers(dt);
-
-    networkTimer+=dt;
-    if(networkTimer>.05){
-      networkTimer=0;
-      broadcastPlayer();
-    }
-  }
-
-  updateDayNight(dt);
-  renderer.render(scene,camera);
-  requestAnimationFrame(animate);
+ requestAnimationFrame(animate);
+ const dt=Math.min((now-last)/1000,.04);last=now;
+ updatePlayer(dt);
+ updateDayNight(dt);
+ renderer.render(scene,camera);
 }
-
 requestAnimationFrame(animate);
+
+addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+updateHotbar();
+updateInventory();
 </script>
 </body>
 </html>
