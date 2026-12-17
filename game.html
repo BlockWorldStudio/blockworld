@@ -400,4 +400,166 @@ updateHotbar();
 updateInventory();
 </script>
 </body>
+ 
+<!-- BLOCKWORLD FIREBASE LOGIN -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<style>
+#bw-auth {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #101827;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+#bw-auth-card {
+  background: #202d40;
+  padding: 28px;
+  border-radius: 16px;
+  width: min(360px, 88vw);
+  text-align: center;
+  box-shadow: 0 10px 40px #0008;
+}
+#bw-auth input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #52647c;
+  border-radius: 8px;
+  background: #111c2c;
+  color: white;
+}
+#bw-auth button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: #42a66b;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+#bw-auth button.google {
+  background: white;
+  color: #222;
+}
+#bw-auth-message {
+  min-height: 20px;
+  font-size: 13px;
+  color: #ffd27a;
+  margin-top: 12px;
+}
+#bw-user {
+  position: fixed;
+  z-index: 10000;
+  top: 10px;
+  right: 10px;
+  background: #202d40;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  font: 14px Arial;
+}
+#bw-user button {
+  margin-left: 8px;
+}
+</style>
+
+<div id="bw-auth">
+  <div id="bw-auth-card">
+    <h1>🌍 BlockWorld</h1>
+    <p>Sign in or create your player account</p>
+
+    <input id="bw-username" placeholder="Username (for new accounts)">
+    <input id="bw-email" type="email" placeholder="Email address">
+    <input id="bw-password" type="password" placeholder="Password">
+
+    <button onclick="bwSignup()">Create account</button>
+    <button onclick="bwLogin()">Log in</button>
+    <button class="google" onclick="bwGoogle()">Continue with Google</button>
+
+    <div id="bw-auth-message"></div>
+  </div>
+</div>
+
+<div id="bw-user" style="display:none">
+  <span id="bw-user-name"></span>
+  <button onclick="bwLogout()">Log out</button>
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyD0Vgf1ISO5QU5akpySOLsMLCfkvUsP3gc",
+  authDomain: "blockworld-51948.firebaseapp.com",
+  projectId: "blockworld-51948",
+  storageBucket: "blockworld-51948.firebasestorage.app",
+  messagingSenderId: "443938208492",
+  appId: "1:443938208492:web:db76a8b6b51add902d43c9",
+  measurementId: "G-W338E9HFL3"
+};
+
+firebase.initializeApp(firebaseConfig);
+const bwAuth = firebase.auth();
+
+function bwMessage(message) {
+  document.getElementById("bw-auth-message").textContent = message;
+}
+
+function bwSignup() {
+  const username = document.getElementById("bw-username").value.trim();
+  const email = document.getElementById("bw-email").value.trim();
+  const password = document.getElementById("bw-password").value;
+
+  if (!username) return bwMessage("Please enter a username.");
+  if (username.length > 20) return bwMessage("Username must be 20 characters or fewer.");
+
+  bwAuth.createUserWithEmailAndPassword(email, password)
+    .then(result => result.user.updateProfile({displayName: username}))
+    .then(() => bwMessage("Account created!"))
+    .catch(error => bwMessage(error.message));
+}
+
+function bwLogin() {
+  const email = document.getElementById("bw-email").value.trim();
+  const password = document.getElementById("bw-password").value;
+
+  bwAuth.signInWithEmailAndPassword(email, password)
+    .catch(error => bwMessage(error.message));
+}
+
+function bwGoogle() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+
+  bwAuth.signInWithPopup(provider)
+    .catch(error => bwMessage(error.message));
+}
+
+function bwLogout() {
+  bwAuth.signOut();
+}
+
+bwAuth.onAuthStateChanged(user => {
+  const screen = document.getElementById("bw-auth");
+  const userBox = document.getElementById("bw-user");
+
+  if (user) {
+    screen.style.display = "none";
+    userBox.style.display = "block";
+    document.getElementById("bw-user-name").textContent =
+      "Player: " + (user.displayName || user.email);
+  } else {
+    screen.style.display = "flex";
+    userBox.style.display = "none";
+  }
+});
+</script>
+<!-- END BLOCKWORLD FIREBASE LOGIN -->
+
 </html>
