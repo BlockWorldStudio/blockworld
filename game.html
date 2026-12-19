@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#102638">
-<title>BlockWorld Studio — v1.4</title>
+<title>BlockWorld Studio — v1.5</title>
 <style>
 :root{color-scheme:dark;--glass:rgba(9,22,34,.76);--line:rgba(255,255,255,.16);--mint:#76f0ae;--blue:#6bd4ff;--text:#f4fbff}
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#83c9e9;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text)}
@@ -23,7 +23,8 @@ input{width:100%;padding:12px 14px;margin:7px 0;border:1px solid rgba(255,255,25
 #inventory{display:none;position:fixed;z-index:8;top:50%;left:50%;transform:translate(-50%,-50%);width:min(510px,94vw);max-height:82vh;overflow:auto;padding:22px;border:1px solid #ffffff30;border-radius:20px;background:linear-gradient(145deg,rgba(17,39,54,.98),rgba(5,18,29,.98));box-shadow:0 24px 90px #0009;pointer-events:auto}#inventory h2{margin:0 0 6px}#inventory .sub{font-size:12px;color:#a9c0cf;margin:0 0 15px}#items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.item{min-height:62px;display:grid;align-content:center;gap:4px;padding:9px 5px;border:1px solid #ffffff17;border-radius:11px;text-align:center;background:linear-gradient(145deg,#ffffff13,#ffffff06);font-size:12px}.item b{font-size:14px;color:#fff}.item span{font-size:10px;color:#b8cfdb;text-transform:capitalize}#craft{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}#craft button{flex:1;min-width:145px;font-size:12px;padding:10px}
 #bw-auth{z-index:30}#bw-auth-card{width:min(390px,94vw)}#bw-auth-card h2{font-size:26px;margin:8px 0}#bw-auth-card p{color:#b9cad7;font-size:13px}#bw-auth button{width:100%;margin-top:8px}#bw-auth button.google{background:linear-gradient(135deg,#fff,#dce9f1);color:#1d2b37}#bw-auth-message{min-height:20px;margin-top:12px;color:#ffd27a;font-size:12px;overflow-wrap:anywhere}
 #bw-user{position:fixed;z-index:5;top:14px;right:14px;display:flex;align-items:center;gap:9px;pointer-events:auto;padding:7px 9px 7px 12px;border:1px solid #ffffff28;border-radius:14px;background:rgba(7,22,35,.7);backdrop-filter:blur(12px);box-shadow:0 8px 25px #0003;font-size:12px}#bw-user button{padding:7px 10px;font-size:11px;border-radius:9px}
-#touch-controls{display:none;position:fixed;z-index:4;inset:auto 10px 80px 10px;pointer-events:none;justify-content:space-between;align-items:end;text-shadow:none}#move-pad{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px;gap:4px;pointer-events:auto}#move-pad button,#action-pad button{min-width:0;width:46px;height:46px;padding:0;border-radius:14px;background:rgba(7,23,36,.72);border:1px solid #ffffff4a;backdrop-filter:blur(8px);font-size:16px;touch-action:none;user-select:none}#move-pad button:nth-child(1){grid-column:2}#move-pad button:nth-child(2){grid-column:1;grid-row:2}#move-pad button:nth-child(3){grid-column:2;grid-row:2}#move-pad button:nth-child(4){grid-column:3;grid-row:2}#action-pad{display:grid;grid-template-columns:repeat(2,48px);gap:5px;pointer-events:auto}#action-pad button{font-size:11px;font-weight:900}#welcome{z-index:25}#welcome .panel{width:min(470px,94vw)}.welcome-mark{width:76px;height:76px;margin:0 auto 16px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#7df2b2,#16875d);font-size:38px;box-shadow:0 14px 40px #39d78a44}.welcome-note{font-size:15px;color:#c8dce7;line-height:1.6}
+#touch-controls{display:none;position:fixed;z-index:4;inset:auto 10px 80px 10px;pointer-events:none;justify-content:space-between;align-items:end;text-shadow:none}#move-pad{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px;gap:4px;pointer-events:auto}#move-pad button,#action-pad button{min-width:0;width:46px;height:46px;padding:0;border-radius:14px;background:rgba(7,23,36,.72);border:1px solid #ffffff4a;backdrop-filter:blur(8px);font-size:16px;touch-action:none;user-select:none}#move-pad button:nth-child(1){grid-column:2}#move-pad button:nth-child(2){grid-column:1;grid-row:2}#move-pad button:nth-child(3){grid-column:2;grid-row:2}#move-pad button:nth-child(4){grid-column:3;grid-row:2}#action-pad{display:grid;grid-template-columns:repeat(2,48px);gap:5px}#action-pad button{font-size:11px;font-weight:900}
+#welcome{z-index:25}#welcome .panel{width:min(470px,94vw)}.welcome-mark{width:76px;height:76px;margin:0 auto 16px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#7df2b2,#16875d);font-size:38px;box-shadow:0 14px 40px #39d78a44}.welcome-note{font-size:15px;color:#c8dce7;line-height:1.6}
 #multiplayer-menu .subtitle{margin-bottom:12px}
 #mp-lobby-status{min-height:22px;margin:12px 0;color:#bde8d2;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
 #mp-room-code{display:block;padding:11px 12px;margin:10px 0;border:1px dashed #8adbb5;border-radius:10px;background:#061722;color:#c9ffe0;font:700 13px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
@@ -31,54 +32,7 @@ input{width:100%;padding:12px 14px;margin:7px 0;border:1px solid rgba(255,255,25
 #mp-hud-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #mp-hud button{padding:6px 9px;border-radius:8px;font-size:10px}
 #mp-hud-room{display:block;margin-top:5px;color:#b8d8ca;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
-#mp-hud-note{display:block;margin-top:4px;color:#a8c0cf;font-size:10px}
-@media(max-width:700px){#mp-hud{top:62px;left:8px;padding:7px 9px;max-width:calc(100vw - 16px)}#mp-hud-room{max-width:calc(100vw - 36px)}}
-.hidden{display:none!important}
-@media (pointer:coarse) and (max-width:900px){#touch-controls{display:flex}}
-@media(max-width:700px){#top{top:8px;left:8px;gap:5px;max-width:calc(100vw - 16px)}.pill{font-size:10px;padding:7px 9px}.slot{width:39px;height:43px;flex-basis:39px;font-size:17px}.slot .keycap{font-size:8px}#hotbar{bottom:9px;gap:3px;padding:5px}.count{font-size:9px!important}#help{display:none}#bw-user{top:auto;bottom:70px;right:8px}.panel{padding:23px 18px}.button-row button{min-width:120px}#items{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:390px){.slot{width:34px;flex-basis:34px;height:39px}.slot .count{right:2px;font-size:8px!important}#hotbar{gap:2px}}
-</style>
-</head>
-<body>
-<div id="hud">
- <div id="top">
-  <div class="pill brand-pill">✦ BLOCKWORLD STUDIO · v1.4</div>
-  <div class="pill">DAY <b id="day">1</b></div>
-  <div class="pill">TIME <b id="clock">Day</b></div>
-  <div class="pill">WORLD <b id="worldName">My World</b></div>
- </div>
- <div id="crosshair">+</div>
- <div id="toast" role="status" aria-live="polite"></div>
- <div id="hotbar" aria-label="Hotbar"></div>
- <div id="help">WASD · Move &nbsp; Mouse · Look<br>Space · Jump &nbsp; Shift · Sprint<br>Left click · Mine<br>Right click · Place block<br>1–8 · Select block &nbsp; E · Inventory<br>Esc · Pause</div>
-</div>
-<div id="mp-hud" class="hidden" aria-live="polite">
- <div id="mp-hud-top"><b id="mp-hud-status">MULTIPLAYER</b><button id="mp-copy-room" class="secondary" type="button">COPY ROOM CODE</button><button id="mp-leave" class="secondary" type="button">LEAVE</button></div>
- <span id="mp-hud-room"></span><span id="mp-hud-note">Share the room code only with people you want to invite.</span>
-</div>
-
-<div id="bw-user" class="hidden">
- <span id="bw-user-name">Player</span>
- <button id="bw-logout" class="secondary" type="button">Log out</button>
-</div>
-
-<div id="menu" class="overlay">
- <section class="panel" id="main-menu">
-  <div class="eyebrow">A world made by you</div>
-  <h1>BLOCKWORLD</h1>
-  <p class="subtitle">Explore wild landscapes, mine rare materials, craft new blocks and build something amazing.</p>
-  <input id="name" maxlength="24" placeholder="World name" value="My World" aria-label="World name">
-  <div class="button-row"><button id="play" type="button">CREATE & PLAY</button><button id="load" class="secondary" type="button">LOAD SAVED WORLD</button></div>
-  <div class="button-row"><button id="new" class="secondary" type="button">NEW WORLD</button><button id="multiplayer-open" class="secondary" type="button">MULTIPLAYER</button></div>
-  <p class="fineprint">Desktop: click to capture your mouse · Press Esc to pause.<br>World saves stay in this browser.</p>
- </section>
- <section class="panel hidden" id="multiplayer-menu">
-  <div class="eyebrow">Build together</div><h2>Multiplayer world</h2>
-  <p class="subtitle">Host a new world and share its room code, or enter a friend's code to join. Up to 6 players per room.</p>
-  <div class="button-row"><button id="mp-host" type="button">HOST A NEW WORLD</button></div>
-  <div style="height:1px;background:#ffffff22;margin:18px 0"></div>
-  <input id="mp-join-code" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Enter host room code" aria-label="Host room code">
-  <div class="button-row"><button id="mp-join" type="button">JOIN WORLD</button></div>
+#mp-hud-note{display:block;margin-top:4px;color:#a8c0cf;font-size:10px}  <div class="button-row"><button id="mp-join" type="button">JOIN WORLD</button></div>
   <div id="mp-lobby-status" role="status" aria-live="polite">Peer-to-peer multiplayer · Free hosted signaling</div>
   <div class="button-row"><button id="mp-back" class="secondary" type="button">BACK</button></div>
   <p class="fineprint">The host's browser must stay open. Room codes act like invitations, so only share them with people you trust. A stable internet connection is required.</p>
@@ -241,8 +195,8 @@ try {
     if (user) {
       bwAuthScreen.classList.add("hidden");
       bwUserBox.classList.remove("hidden");
-      window.bwPlayerDisplayName = (user.displayName || (user.email ? user.email.split("@")[0] : "Player") || "Player").slice(0, 20);
-      document.getElementById("bw-user-name").textContent = "Player: " + (user.displayName || user.email || "Player");
+      window.bwPlayerDisplayName = (user.displayName || "Player").slice(0, 20);
+      document.getElementById("bw-user-name").textContent = "Player: " + (user.displayName || "Player");
       try { if (localStorage.getItem(bwWelcomePendingKey(user.uid)) === "1") bwShowWelcome(user); }
       catch (error) { console.warn("Pending welcome state could not be checked.", error); }
     } else {
@@ -258,7 +212,76 @@ try {
   bwMessage("Firebase could not start. Check the Firebase configuration and authorized domain.");
   console.error("Firebase initialization error:", error);
 }
-</script><script type="module">
+</script>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js";
+
+const $ = id => document.getElementById(id);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(74, innerWidth / innerHeight, 0.1, 220);
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.65));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.domElement.id = "blockworld-canvas";
+document.body.insertBefore(renderer.domElement, document.body.firstChild);
+
+// Soft sky gradient, sun glow and atmospheric horizon.
+const skyMaterial = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  uniforms: {
+    zenith: { value: new THREE.Color(0x2879b8) },
+    horizon: { value: new THREE.Color(0xc5edff) },
+    lower: { value: new THREE.Color(0x526d83) },
+    sunDirection: { value: new THREE.Vector3(0.2, 0.8, 0.3) },
+    sunGlow: { value: 0.8 }
+  },
+  vertexShader: `varying vec3 vDirection; void main(){ vDirection=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: `
+    varying vec3 vDirection;
+    uniform vec3 zenith; uniform vec3 horizon; uniform vec3 lower;
+    uniform vec3 sunDirection; uniform float sunGlow;
+    void main(){
+      vec3 d=normalize(vDirection);
+      float h=clamp(d.y*0.5+0.5,0.0,1.0);
+      vec3 col=mix(lower,horizon,smoothstep(0.02,0.53,h));
+      col=mix(col,zenith,smoothstep(0.45,0.98,h));
+      float glow=pow(max(dot(d,normalize(sunDirection)),0.0),48.0)*sunGlow;
+      float disc=pow(max(dot(d,normalize(sunDirection)),0.0),650.0)*sunGlow;
+      col+=vec3(1.0,0.69,0.38)*glow*0.32+vec3(1.0,0.88,0.66)*disc*1.8;
+      gl_FragColor=vec4(col,1.0);
+    }`
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(180, 32, 18), skyMaterial);
+sky.frustumCulled = false;
+scene.add(sky);
+scene.fog = new THREE.Fog(0xc4eaff, 48, 118);
+
+const hemi = new THREE.HemisphereLight(0xd8efff, 0x566544, 1.15);
+scene.add(hemi);
+const sunLight = new THREE.DirectionalLight(0xffe4bd, 2.25);
+sunLight.position.set(35, 55, 20);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(1536, 1536);
+sunLight.shadow.camera.left = -34; sunLight.shadow.camera.right = 34;
+sunLight.shadow.camera.top = 34; sunLight.shadow.camera.bottom = -34;
+sunLight.shadow.camera.near = 1; sunLight.shadow.camera.far = 130;
+sunLight.shadow.bias = -0.00022;
+sunLight.shadow.normalBias = 0.025;
+scene.add(sunLight);  }, error => bwMessage(error.message || "Authentication state could not be checked."));
+} catch (error) {
+  bwMessage("Firebase could not start. Check the Firebase configuration and authorized domain.");
+  console.error("Firebase initialization error:", error);
+}
+</script>
+
+<script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js";
 
 const $ = id => document.getElementById(id);
@@ -454,6 +477,50 @@ const multiplayer = {
   status: "Offline", sendClock: 0, syncClock: 0, snapshotBuffer: null,
   joinTimer: null, snapshotSending: new Set()
 };
+const mpChat = {
+  open: false,
+  messages: [],
+  muted: new Set(),
+  unread: 0,
+  lastSentAt: 0,
+  reports: [],
+  mutedListOpen: false
+};
+const MP_CHAT_MAX_LENGTH = 200;
+const MP_CHAT_HISTORY_LIMIT = 100;
+const MP_CHAT_COOLDOWN_MS = 750;
+const MP_CHAT_REPORT_COOLDOWN_MS = 2500;
+
+const avatarShared = {
+  torso: new THREE.BoxGeometry(0.68, 0.82, 0.36),
+  head: new THREE.BoxGeometry(0.43, 0.43, 0.43),
+  arm: new THREE.BoxGeometry(0.22, 0.72, 0.24),
+  leg: new THREE.BoxGeometry(0.25, 0.68, 0.28)
+};
+
+function coordKey(x, y, z) { return `${x},${y},${z}`; }
+function hash(x, z) { let n = Math.sin((x + worldSeed) * 127.1 + (z - worldSeed) * 311.7) * 43758.5453; return n - Math.floor(n); }
+function heightAt(x, z) { return Math.floor(5 + Math.sin(x * 0.22) * 2 + Math.cos(z * 0.19) * 2 + Math.sin((x + z) * 0.12) * 1.5); }
+function say(message) {
+  toastEl.textContent = message; toastEl.style.opacity = "1"; toastEl.style.transform = "translateX(-50%) translateY(0)";
+  clearTimeout(say.timer); say.timer = setTimeout(() => { toastEl.style.opacity = "0"; toastEl.style.transform = "translateX(-50%) translateY(-8px)"; }, 1900);
+}  status: "Offline", sendClock: 0, syncClock: 0, snapshotBuffer: null,
+  joinTimer: null, snapshotSending: new Set()
+};
+const mpChat = {
+  open: false,
+  messages: [],
+  muted: new Set(),
+  unread: 0,
+  lastSentAt: 0,
+  reports: [],
+  mutedListOpen: false
+};
+const MP_CHAT_MAX_LENGTH = 200;
+const MP_CHAT_HISTORY_LIMIT = 100;
+const MP_CHAT_COOLDOWN_MS = 750;
+const MP_CHAT_REPORT_COOLDOWN_MS = 2500;
+
 const avatarShared = {
   torso: new THREE.BoxGeometry(0.68, 0.82, 0.36),
   head: new THREE.BoxGeometry(0.43, 0.43, 0.43),
@@ -558,7 +625,9 @@ function generateWorld() {
   player.x = 0; player.z = 0; player.y = heightAt(0, 0) + 2; player.yaw = 0; player.pitch = 0; velocityY = 0;
   camera.rotation.order = "YXZ"; camera.rotation.set(0, 0, 0);
   scheduleSave(); updateHotbar(); updateInventory();
-}function mpPlayerName() {
+}
+
+function mpPlayerName() {
   const name = (window.bwPlayerDisplayName || "Player").trim();
   return (name || "Player").slice(0, 20);
 }
@@ -572,7 +641,217 @@ function mpUpdateHud() {
   $("mp-hud-status").textContent = `${multiplayer.role === "host" ? "HOST" : "JOINED"} · ${count}/6 PLAYERS · ${multiplayer.status}`;
   $("mp-hud-room").textContent = `ROOM: ${multiplayer.roomId || "Connecting…"}`;
   $("mp-copy-room").classList.toggle("hidden", multiplayer.role !== "host" || !multiplayer.roomId);
+}function mpChatReset() {
+  mpChat.open = false;
+  mpChat.messages = [];
+  mpChat.muted.clear();
+  mpChat.unread = 0;
+  mpChat.lastSentAt = 0;
+  mpChat.reports = [];
+  mpChat.mutedListOpen = false;
+  const panel = $("mp-chat-panel");
+  if (panel) panel.classList.add("hidden");
+  const messages = $("mp-chat-messages");
+  if (messages) messages.replaceChildren();
+  const muted = $("mp-chat-muted-list");
+  if (muted) { muted.replaceChildren(); muted.classList.add("hidden"); }
+  mpChatUpdateUnread();
+  mpChatRenderMuted();
 }
+function mpChatUpdateUnread() {
+  const badge = $("mp-chat-unread");
+  if (!badge) return;
+  badge.textContent = String(mpChat.unread);
+  badge.classList.toggle("hidden", mpChat.unread < 1);
+}
+function mpChatNormaliseText(value) {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, MP_CHAT_MAX_LENGTH);
+}
+function mpChatSafeName(value) {
+  if (typeof value !== "string") return "Player";
+  const name = value.replace(/[<>\u0000-\u001F\u007F]/g, "").trim().slice(0, 20);
+  return name || "Player";
+}
+function mpChatAdd(message, notify = true) {
+  if (!message || typeof message !== "object") return;
+  const kind = message.kind === "system" ? "system" : "message";
+  const senderId = typeof message.senderId === "string" ? message.senderId.slice(0, 128) : "";
+  const text = mpChatNormaliseText(message.text);
+  if (!text) return;
+  if (kind === "message" && senderId && mpChat.muted.has(senderId)) return;
+  const item = {
+    id: String(message.id || (Date.now() + "-" + Math.random().toString(36).slice(2, 9))).slice(0, 100),
+    kind,
+    senderId,
+    senderName: mpChatSafeName(message.senderName),
+    text,
+    timestamp: Number.isFinite(message.timestamp) && Math.abs(message.timestamp) <= 8640000000000000 ? message.timestamp : Date.now()
+  };
+  mpChat.messages.push(item);
+  if (mpChat.messages.length > MP_CHAT_HISTORY_LIMIT) mpChat.messages.splice(0, mpChat.messages.length - MP_CHAT_HISTORY_LIMIT);
+  if (notify && kind === "message" && senderId !== multiplayer.localPeerId && !mpChat.open) {
+    mpChat.unread = Math.min(99, mpChat.unread + 1);
+    mpChatUpdateUnread();
+    say("New room message from " + item.senderName);
+  }
+  mpChatRender();
+}
+function mpChatRender() {
+  const container = $("mp-chat-messages");
+  if (!container) return;
+  const wasNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 48;
+  container.replaceChildren();
+  for (const message of mpChat.messages) {
+    if (message.kind !== "system" && message.senderId && mpChat.muted.has(message.senderId)) continue;
+    const row = document.createElement("article");
+    row.className = "mp-chat-message" + (message.kind === "system" ? " system" : message.senderId === multiplayer.localPeerId ? " me" : "");
+    if (message.kind === "system") {
+      row.textContent = message.text;
+      container.appendChild(row);
+      continue;
+    }
+    const head = document.createElement("div"); head.className = "mp-chat-message-head";
+    const sender = document.createElement("span"); sender.className = "mp-chat-sender"; sender.textContent = message.senderName;
+    const time = document.createElement("time"); time.className = "mp-chat-time";
+    time.dateTime = new Date(message.timestamp).toISOString();
+    time.textContent = new Date(message.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    head.append(sender, time);
+    const body = document.createElement("div"); body.className = "mp-chat-text";
+    // textContent is intentional: chat messages are never interpreted as HTML.
+    body.textContent = message.text;
+    row.append(head, body);
+    if (message.senderId && message.senderId !== multiplayer.localPeerId) {
+      const actions = document.createElement("div"); actions.className = "mp-chat-actions";
+      const mute = document.createElement("button"); mute.type = "button"; mute.textContent = "MUTE";
+      mute.addEventListener("click", () => mpChatMute(message.senderId, message.senderName));
+      const report = document.createElement("button"); report.type = "button"; report.className = "report"; report.textContent = "REPORT";
+      report.addEventListener("click", () => mpChatReport(message));
+      actions.append(mute, report); row.appendChild(actions);
+    }
+    container.appendChild(row);
+  }
+  if (wasNearBottom || mpChat.open) container.scrollTop = container.scrollHeight;
+}
+function mpChatRenderMuted() {
+  const list = $("mp-chat-muted-list");
+  if (!list) return;
+  list.replaceChildren();
+  for (const id of mpChat.muted) {
+    const name = multiplayer.names.get(id) || multiplayer.remotePlayers.get(id)?.name || "Muted player";
+    const row = document.createElement("div"); row.className = "mp-chat-muted-row";
+    const label = document.createElement("span"); label.textContent = name;
+    const unmute = document.createElement("button"); unmute.type = "button"; unmute.className = "secondary"; unmute.textContent = "UNMUTE";
+    unmute.addEventListener("click", () => { mpChat.muted.delete(id); mpChatRender(); mpChatRenderMuted(); });
+    row.append(label, unmute); list.appendChild(row);
+  }
+  if (!mpChat.muted.size) {
+    const empty = document.createElement("div"); empty.className = "mp-chat-muted-row"; empty.textContent = "You have not muted anyone."; list.appendChild(empty);
+  }
+  $("mp-chat-muted-toggle").textContent = "MUTED (" + mpChat.muted.size + ")";
+  list.classList.toggle("hidden", !mpChat.mutedListOpen);
+}
+function mpChatMute(peerId, name) {
+  if (!peerId || peerId === multiplayer.localPeerId) return;
+  if (mpChat.muted.has(peerId)) mpChat.muted.delete(peerId);
+  else mpChat.muted.add(peerId);
+  mpChatRender(); mpChatRenderMuted();
+  say(mpChat.muted.has(peerId) ? "Muted " + mpChatSafeName(name) + " on this device." : "Unmuted " + mpChatSafeName(name) + ".");
+}
+function mpChatToggle(force) {
+  if (multiplayer.role === "offline") { say("Join a multiplayer room to use chat."); return; }
+  const open = typeof force === "boolean" ? force : !mpChat.open;
+  mpChat.open = open;
+  if (open) Object.keys(keys).forEach(code => keys[code] = false);
+  $("mp-chat-panel").classList.toggle("hidden", !open);
+  if (open) {
+    mpChat.unread = 0; mpChatUpdateUnread(); mpChatRender(); mpChatRenderMuted();
+    if (document.pointerLockElement) document.exitPointerLock();
+    setTimeout(() => $("mp-chat-input").focus(), 0);
+  } else if (playing && !isTouchDevice() && !inventoryOpen) {
+    renderer.domElement.requestPointerLock?.();
+  }
+}
+function mpChatSystem(text) {
+  const safeText = mpChatNormaliseText(text).slice(0, 200);
+  if (!safeText) return;
+  const message = { id: Date.now() + "-sys-" + Math.random().toString(36).slice(2, 7), kind: "system", senderId: "", senderName: "System", text: safeText, timestamp: Date.now() };
+  mpChatAdd(message, false);
+  if (multiplayer.role === "host") mpBroadcast({ type: "chatSystem", message });
+}function mpChatSend() {
+  if (multiplayer.role === "offline") { say("You are not in a multiplayer room."); return; }
+  const text = mpChatNormaliseText($("mp-chat-input").value);
+  if (!text) return;
+  const now = Date.now();
+  if (now - mpChat.lastSentAt < MP_CHAT_COOLDOWN_MS) { say("Please wait a moment before sending another message."); return; }
+  mpChat.lastSentAt = now;
+  $("mp-chat-input").value = "";
+  if (multiplayer.role === "host") {
+    const message = { id: now + "-" + Math.random().toString(36).slice(2, 9), senderId: multiplayer.localPeerId, senderName: mpChatSafeName(mpPlayerName()), text, timestamp: now };
+    mpChatAdd(message, false);
+    mpBroadcast({ type: "chatMessage", message });
+  } else if (!mpSend(multiplayer.hostConnection, { type: "chatMessage", text })) {
+    say("Message was not sent. Check your room connection.");
+  }
+}
+function mpChatReceiveFromGuest(connection, data) {
+  if (!connection || multiplayer.connections.get(connection.peer) !== connection) return;
+  const now = Date.now();
+  if (now - (connection.__bwLastChatAt || 0) < MP_CHAT_COOLDOWN_MS) return;
+  connection.__bwLastChatAt = now;
+  const text = mpChatNormaliseText(data.text);
+  if (!text) return;
+  const message = {
+    id: now + "-" + Math.random().toString(36).slice(2, 9),
+    senderId: connection.peer,
+    senderName: mpChatSafeName(multiplayer.names.get(connection.peer) || "Player"),
+    text,
+    timestamp: now
+  };
+  mpChatAdd(message, false);
+  mpBroadcast({ type: "chatMessage", message });
+}
+function mpChatReport(message) {
+  if (!message || !message.senderId || message.senderId === multiplayer.localPeerId) return;
+  if (multiplayer.role === "host") {
+    mpChatStoreReport({ reporter: multiplayer.localPeerId, target: message.senderId, name: message.senderName, text: message.text });
+    say("Report noted for room moderation. It is not sent to a server.");
+    return;
+  }
+  if (!mpSend(multiplayer.hostConnection, {
+    type: "chatReport", targetPeerId: message.senderId,
+    messageId: message.id, snippet: message.text.slice(0, 200)
+  })) { say("Could not send report to the room host."); return; }
+  say("Report sent to the room host.");
+}
+function mpChatStoreReport(report) {
+  mpChat.reports.push({ ...report, timestamp: Date.now() });
+  if (mpChat.reports.length > 30) mpChat.reports.shift();
+  console.warn("BlockWorld room chat report (host-only; not uploaded):", report);
+}
+function mpChatReceiveReport(connection, data) {
+  if (!connection || multiplayer.connections.get(connection.peer) !== connection) return;
+  const now = Date.now();
+  if (now - (connection.__bwLastReportAt || 0) < MP_CHAT_REPORT_COOLDOWN_MS) return;
+  connection.__bwLastReportAt = now;
+  const targetPeerId = typeof data.targetPeerId === "string" ? data.targetPeerId.slice(0, 128) : "";
+  const snippet = mpChatNormaliseText(data.snippet).slice(0, MP_CHAT_MAX_LENGTH);
+  if (!targetPeerId || !snippet || targetPeerId === connection.peer) return;
+  if (targetPeerId !== multiplayer.localPeerId && !multiplayer.connections.has(targetPeerId)) return;
+  mpChatStoreReport({ reporter: connection.peer, reporterName: mpChatSafeName(multiplayer.names.get(connection.peer) || "Player"), target: targetPeerId, snippet });
+  say("A chat report was received. Review it privately in the host console.");
+}
+$("mp-chat-toggle").addEventListener("click", () => mpChatToggle());
+$("mp-chat-close").addEventListener("click", () => mpChatToggle(false));
+$("mp-chat-muted-toggle").addEventListener("click", () => {
+  mpChat.mutedListOpen = !mpChat.mutedListOpen;
+  mpChatRenderMuted();
+});
+$("mp-chat-form").addEventListener("submit", event => { event.preventDefault(); mpChatSend(); $("mp-chat-input").focus(); });
+$("mp-chat-input").addEventListener("keydown", event => {
+  if (event.key === "Escape") { event.preventDefault(); mpChatToggle(false); }
+});
+
 function mpSetStatus(status) {
   multiplayer.status = status;
   mpLobbyStatus(status);
@@ -663,6 +942,7 @@ function mpCleanup(silent = false) {
   multiplayer.names.clear(); multiplayer.snapshotBuffer = null; multiplayer.snapshotSending.clear();
   multiplayer.localPeerId = ""; multiplayer.roomId = ""; multiplayer.role = "offline";
   multiplayer.status = "Offline"; multiplayer.sendClock = 0; multiplayer.syncClock = 0;
+  mpChatReset();
   $("mp-join").disabled = false;
   mpUpdateHud();
   if (!silent) say("You left the multiplayer session.");
@@ -701,8 +981,7 @@ async function mpSendSnapshot(connection) {
     if (connection.open) mpSend(connection, { type: "snapshotEnd" });
   } catch (error) { console.warn("World snapshot could not be sent:", error); }
   finally { multiplayer.snapshotSending.delete(connection.peer); }
-}
-function mpSendCurrentPlayers(connection) {
+}function mpSendCurrentPlayers(connection) {
   mpSend(connection, { type: "player", player: mpGetLocalState() });
   for (const [id, remote] of multiplayer.remotePlayers) {
     mpSend(connection, { type: "player", player: { id, name: remote.name || multiplayer.names.get(id) || "Player", x: remote.target.x, y: remote.target.y + 1.55, z: remote.target.z, yaw: remote.yaw, pitch: 0 } });
@@ -723,10 +1002,13 @@ function mpApplyHostAction(connection, data) {
 function mpHandleHostMessage(connection, data) {
   if (!data || typeof data !== "object" || typeof data.type !== "string") return;
   if (data.type === "hello") {
-    multiplayer.names.set(connection.peer, String(data.name || "Player").replace(/[<>]/g, "").slice(0, 20));
+    multiplayer.names.set(connection.peer, mpChatSafeName(data.name));
     mpSendCurrentPlayers(connection);
+    mpChatSystem(multiplayer.names.get(connection.peer) + " joined the world.");
     return;
   }
+  if (data.type === "chatMessage") { mpChatReceiveFromGuest(connection, data); return; }
+  if (data.type === "chatReport") { mpChatReceiveReport(connection, data); return; }
   if (data.type === "requestSnapshot") { mpSendSnapshot(connection); return; }
   if (data.type === "player") {
     const state = data.player || data;
@@ -750,10 +1032,12 @@ function mpAttachHostConnection(connection) {
     say("A player joined your world!");
   });
   connection.on("close", () => {
+    const leavingName = multiplayer.names.get(connection.peer) || "A player";
     multiplayer.connections.delete(connection.peer);
     multiplayer.names.delete(connection.peer);
     mpRemoveRemotePlayer(connection.peer);
     mpBroadcast({ type: "playerLeft", id: connection.peer });
+    mpChatSystem(leavingName + " left the world.");
     mpUpdateHud(); say("A player left your world.");
   });
   connection.on("error", error => console.warn("Peer connection error:", error));
@@ -762,6 +1046,7 @@ function mpAttachHostConnection(connection) {
 function mpStartHosting() {
   if (!window.Peer) { say("Multiplayer library did not load. Refresh and try again."); return; }
   mpCleanup(true);
+  mpChatReset();
   multiplayer.role = "host"; multiplayer.status = "Starting room…"; mpUpdateHud();
   mpLobbyStatus("Creating your room… keep this tab open while friends play.");
   let peer;
@@ -771,14 +1056,18 @@ function mpStartHosting() {
   peer.on("open", id => {
     multiplayer.localPeerId = id; multiplayer.roomId = id;
     mpSetStatus("Room ready · Waiting for players");
+    mpChatAdd({ kind: "system", text: "You created this room. Share the room code with friends.", timestamp: Date.now() }, false);
     say("Multiplayer room ready! Copy the room code to invite friends.");
     peer.on("connection", mpAttachHostConnection);
   });
   peer.on("error", error => mpPeerError(error, "host"));
   peer.on("disconnected", () => mpSetStatus("Signaling disconnected · Existing players may remain connected"));
   peer.on("close", () => { if (multiplayer.role === "host") mpSetStatus("Room closed"); });
-}function mpHandleGuestMessage(data) {
+}
+function mpHandleGuestMessage(data) {
   if (!data || typeof data !== "object" || typeof data.type !== "string") return;
+  if (data.type === "chatMessage") { mpChatAdd(data.message, true); return; }
+  if (data.type === "chatSystem") { mpChatAdd({ ...(data.message || {}), kind: "system" }, false); return; }
   if (data.type === "snapshotStart") {
     const total = Math.floor(Number(data.total));
     if (!Number.isFinite(total) || total < 0 || total > 18000 || !data.meta) { say("The host sent an invalid world snapshot."); return; }
@@ -840,12 +1129,12 @@ function mpStartHosting() {
     worldTime = data.time; dayNumber = Math.max(1, Math.floor(data.day || dayNumber)); return;
   }
   if (data.type === "hostClosing") { say("The host closed the room. You can keep exploring your local copy."); mpCleanup(true); }
-}
-function mpStartJoining() {
+}function mpStartJoining() {
   const hostId = $("mp-join-code").value.trim();
   if (!hostId) { mpLobbyStatus("Enter the room code shared by the host."); return; }
   if (!window.Peer) { mpLobbyStatus("Multiplayer library did not load. Refresh and try again."); return; }
   mpCleanup(true);
+  mpChatReset();
   multiplayer.role = "guest"; multiplayer.roomId = hostId; multiplayer.status = "Connecting…"; mpUpdateHud();
   mpLobbyStatus("Connecting to host… the host must keep their game open.");
   $("mp-join").disabled = true;
@@ -1035,10 +1324,9 @@ function startGame() {
   camera.position.set(player.x, player.y, player.z);
   camera.rotation.order = "YXZ"; camera.rotation.y = player.yaw || 0; camera.rotation.x = player.pitch || 0;
   if (!isTouchDevice()) renderer.domElement.requestPointerLock?.();
-}
-function newWorld() {
+}function newWorld() {
   worldSeed = (Math.random() * 999999) | 0; worldTime = 0.22; dayNumber = 1;
-   resetInventory(); setWorldTitle(); generateWorld(); startGame(); say("A new world is ready!");
+  resetInventory(); setWorldTitle(); generateWorld(); startGame(); say("A new world is ready!");
 }
 function pauseGame() {
   if (!playing) return;
@@ -1094,6 +1382,15 @@ renderer.domElement.addEventListener("pointerup", event => { if (touchLook && ev
 renderer.domElement.addEventListener("pointercancel", () => touchLook = null);
 
 document.addEventListener("keydown", event => {
+  if (mpChat.open) {
+    if (event.code === "Escape") { event.preventDefault(); mpChatToggle(false); return; }
+    if (event.target === $("mp-chat-input")) {
+      if (event.key === "Enter") { event.preventDefault(); mpChatSend(); }
+      return;
+    }
+    return;
+  }
+  if (event.code === "KeyT" && multiplayer.role !== "offline" && !event.repeat) { event.preventDefault(); mpChatToggle(true); return; }
   keys[event.code] = true;
   if (event.code === "KeyE" && playing) { event.preventDefault(); toggleInventory(); }
   if (event.code === "Escape" && playing) { pauseGame(); return; }
@@ -1105,6 +1402,7 @@ document.addEventListener("keydown", event => {
 document.addEventListener("keyup", event => { keys[event.code] = false; });
 document.addEventListener("contextmenu", event => event.preventDefault());
 window.addEventListener("blur", () => { Object.keys(keys).forEach(code => keys[code] = false); });
+
 // On-screen controls make basic movement and building possible on touch devices.
 document.querySelectorAll("[data-move]").forEach(button => {
   const code = button.getAttribute("data-move");
