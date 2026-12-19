@@ -57,6 +57,7 @@ input{width:100%;padding:12px 14px;margin:7px 0;border:1px solid rgba(255,255,25
 @media (pointer:coarse) and (max-width:900px){#touch-controls{display:flex}}
 @media(max-width:700px){#top{top:8px;left:8px;gap:5px;max-width:calc(100vw - 16px)}.pill{font-size:10px;padding:7px 9px}.slot{width:39px;height:43px;flex-basis:39px;font-size:17px}.slot .keycap{font-size:8px}#hotbar{bottom:9px;gap:3px;padding:5px}.count{font-size:9px!important}#help{display:none}#bw-user{top:auto;bottom:70px;right:8px}.panel{padding:23px 18px}.button-row button{min-width:120px}#items{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:390px){.slot{width:34px;flex-basis:34px;height:39px}.slot .count{right:2px;font-size:8px!important}#hotbar{gap:2px}}
+#mp-hud{position:fixed;z-index:6;top:66px;left:14px;max-width:min(440px,calc(100vw - 28px));padding:9px 11px;border:1px solid #ffffff2b;border-radius:12px;background:rgba(5,18,29,.78);backdrop-filter:blur(12px);box-shadow:0 8px 28px #0004;color:#effff6;font-size:12px;pointer-events:auto;text-shadow:none}
 </style>
 </head>
 <body>
@@ -145,9 +146,7 @@ input{width:100%;padding:12px 14px;margin:7px 0;border:1px solid rgba(255,255,25
   <button type="button" id="touch-place" aria-label="Place block">▣</button>
   <button type="button" id="touch-inventory" aria-label="Open inventory">BAG</button>
  </div>
-</div>
-
-<div id="inventory">
+  <div id="inventory">
  <h2>Inventory & Crafting</h2><p class="sub">Collected resources and quick recipes.</p>
  <div id="items"></div>
  <div id="craft">
@@ -307,7 +306,8 @@ const $ = id => document.getElementById(id);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(74, innerWidth / innerHeight, 0.1, 220);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-renderer.setSize(innerWidth, innerHeight);
+</div>
+  renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.65));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -364,17 +364,76 @@ scene.add(sunLight);
 const sunOrb = new THREE.Mesh(new THREE.SphereGeometry(3.2, 20, 16), new THREE.MeshBasicMaterial({ color: 0xffe3a1 }));
 const moonOrb = new THREE.Mesh(new THREE.SphereGeometry(2.25, 20, 16), new THREE.MeshBasicMaterial({ color: 0xdce9ff }));
 scene.add(sunOrb, moonOrb);
-   dirt: pixelTexture("#795034", "#4d3325", "#a16e49", 13),
- stone: pixelTexture("#858d91", "#535e65", "#c0c7c8", 14, "stone"),
- sand: pixelTexture("#d7c17f", "#ad955a", "#f1dfa0", 15),
- wood: pixelTexture("#936034", "#5a391e", "#c28a4c", 16, "wood"),
- leaves: pixelTexture("#328348", "#185c35", "#6fba58", 17),
- snow: pixelTexture("#e9f5fa", "#b7d2dc", "#ffffff", 18),
- coal: pixelTexture("#4d5357", "#181e22", "#858b8e", 19, "stone"),
- iron: pixelTexture("#a99d8f", "#625d58", "#d8c9b7", 20, "stone"),
- planks: pixelTexture("#b17a43", "#704624", "#e1aa68", 21, "planks"),
- brick: pixelTexture("#969b9d", "#596168", "#c9cdcb", 22, "planks")
+
+// Small procedural pixel textures used by the block materials.
+function pixelTexture(base, shade, highlight, seed, pattern = "") {
+  const canvas = document.createElement("canvas");
+  canvas.width = 32; canvas.height = 32;
+  const context = canvas.getContext("2d", { alpha: false });
+  let state = (seed >>> 0) || 1;
+  const random = () => { state = (state * 1664525 + 1013904223) >>> 0; return state / 4294967296; };
+  context.fillStyle = base; context.fillRect(0, 0, 32, 32);
+  for (let y = 0; y < 32; y += 2) for (let x = 0; x < 32; x += 2) {
+    const r = random();
+    context.fillStyle = r < 0.23 ? shade : r > 0.88 ? highlight : base;
+    if (pattern === "wood" || pattern === "planks") {
+      if (random() > 0.72) context.fillStyle = shade;
+      context.fillRect(x, y + (pattern === "planks" ? Math.floor(y / 8) % 2 : 0), 2, pattern === "planks" ? 1 : 2);
+    } else {
+      context.fillRect(x, y, 2, 2);
+    }
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.magFilter = THREE.NearestFilter;
+  texture.minFilter = THREE.NearestMipmapNearestFilter;
+  texture.generateMipmaps = true;
+  return texture;
+}
+const tex = {
+  grassTop: pixelTexture("#55a94f", "#347a38", "#83c96a", 11),
+  grassSide: pixelTexture("#795034", "#4d3325", "#a16e49", 12),
+  dirt: pixelTexture("#795034", "#4d3325", "#a16e49", 13),
+  stone: pixelTexture("#858d91", "#535e65", "#c0c7c8", 14, "stone"),
+  sand: pixelTexture("#d7c17f", "#ad955a", "#f1dfa0", 15),
+  wood: pixelTexture("#936034", "#5a391e", "#c28a4c", 16, "wood"),
+  leaves: pixelTexture("#328348", "#185c35", "#6fba58", 17),
+  snow: pixelTexture("#e9f5fa", "#b7d2dc", "#ffffff", 18),
+  coal: pixelTexture("#4d5357", "#181e22", "#858b8e", 19, "stone"),
+  iron: pixelTexture("#a99d8f", "#625d58", "#d8c9b7", 20, "stone"),
+  planks: pixelTexture("#b17a43", "#704624", "#e1aa68", 21, "planks"),
+  brick: pixelTexture("#969b9d", "#596168", "#c9cdcb", 22, "planks")
 };
+// Night sky stars and slow-moving block clouds.
+const starPositions = new Float32Array(900);
+for (let i = 0; i < 300; i++) {
+  const y = Math.random() * 2 - 1;
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 150;
+  const ring = Math.sqrt(1 - y * y);
+  starPositions[i * 3] = Math.cos(angle) * ring * radius;
+  starPositions[i * 3 + 1] = y * radius;
+  starPositions[i * 3 + 2] = Math.sin(angle) * ring * radius;
+}
+const starGeometry = new THREE.BufferGeometry();
+starGeometry.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0xeaf4ff, size: 0.75, transparent: true, opacity: 0.92, depthWrite: false }));
+stars.frustumCulled = false;
+scene.add(stars);
+const cloudGroup = new THREE.Group();
+const cloudMaterial = new THREE.MeshStandardMaterial({ color: 0xf1f8ff, roughness: 1, transparent: true, opacity: 0.78 });
+for (let i = 0; i < 9; i++) {
+  const cloud = new THREE.Group();
+  const width = 3 + Math.random() * 4;
+  for (let j = 0; j < 4; j++) {
+    const puff = new THREE.Mesh(new THREE.BoxGeometry(width * (0.35 + Math.random() * 0.3), 0.7 + Math.random() * 0.6, 2.2), cloudMaterial);
+    puff.position.set((j - 1.5) * width * 0.28, Math.random() * 0.35, (Math.random() - 0.5) * 0.5);
+    cloud.add(puff);
+  }
+  cloud.position.set((Math.random() - 0.5) * 50, 25 + Math.random() * 12, (Math.random() - 0.5) * 55);
+  cloudGroup.add(cloud);
+}
+scene.add(cloudGroup);
 function standard(map, extra = {}) { return new THREE.MeshStandardMaterial({ map, roughness: 0.92, metalness: 0.0, ...extra }); }
 const dirtMat = standard(tex.dirt);
 const mats = {
@@ -398,7 +457,7 @@ const blocks = new Map();
 const batches = new Map();
 let selected = 0;
 let worldSeed = (Math.random() * 999999) | 0;
-let worldTime = 0.22;
+  let worldTime = 0.22;
 let dayNumber = 1;
 let worldTitle = "My World";
 let playing = false;
@@ -549,6 +608,7 @@ function mpPlayerName() {
   const name = (window.bwPlayerDisplayName || "Player").trim();
   return (name || "Player").slice(0, 20);
 }
+  }
 function mpChatSafeName(value) {
   if (typeof value !== "string") return "Player";
   return value.replace(/[<>\u0000-\u001F\u007F]/g, "").trim().slice(0, 20) || "Player";
@@ -698,7 +758,7 @@ function mpChatReceiveReport(connection, data) {
 function mpChatSend() {
   if (multiplayer.role === "offline") { say("Join a multiplayer room to use chat."); return; }
   const text = mpChatNormaliseText($("mp-chat-input").value);
-  if (!text) return;
+    if (!text) return;
   const now = Date.now();
   if (now - mpChat.lastSentAt < MP_CHAT_COOLDOWN_MS) { say("Please wait before sending another message."); return; }
   mpChat.lastSentAt = now; $("mp-chat-input").value = "";
@@ -766,8 +826,7 @@ function mpSend(connection, data) {
   try { connection.send(data); return true; }
   catch (error) { console.warn("Multiplayer send failed:", error); return false; }
 }
-function mpBroadcast(data, exceptPe
-                     erId = "") {
+function mpBroadcast(data, exceptPeerId = "") {
   for (const [id, connection] of multiplayer.connections) {
     if (id !== exceptPeerId) mpSend(connection, data);
   }
@@ -849,7 +908,7 @@ function mpCleanup(silent = false) {
   multiplayer.status = "Offline"; multiplayer.sendClock = 0; multiplayer.syncClock = 0;
   mpChatReset();
   $("mp-join").disabled = false;
-  mpUpdateHud();
+    mpUpdateHud();
   if (!silent) say("You left the multiplayer session.");
 }
 window.bwLeaveMultiplayer = mpCleanup;
@@ -999,7 +1058,7 @@ function mpHandleGuestMessage(data) {
     clearWorld();
     worldSeed = Number.isFinite(meta.seed) ? meta.seed : worldSeed;
     worldTime = Number.isFinite(meta.time) ? meta.time : 0.22;
-    dayNumber = Number.isFinite(meta.day) ? Math.max(1, Math.floor(meta.day)) : 1;
+        dayNumber = Number.isFinite(meta.day) ? Math.max(1, Math.floor(meta.day)) : 1;
     worldTitle = String(meta.worldTitle || "Shared World").slice(0, 24);
     resetInventory();
     for (const block of buffer.blocks) addBlock(block[0], block[1], block[2], block[3], false, false);
@@ -1038,7 +1097,6 @@ function mpHandleGuestMessage(data) {
   }
   if (data.type === "hostClosing") { say("The host closed the room. You can keep exploring your local copy."); mpCleanup(true); }
 }
-  }
 function newWorld() {
   worldSeed = (Math.random() * 999999) | 0; worldTime = 0.22; dayNumber = 1;
   resetInventory(); setWorldTitle(); generateWorld(); startGame(); say("A new world is ready!");
@@ -1150,7 +1208,7 @@ function findTargetBlock() {
   }
   targetOutline.position.set(block.x, block.y, block.z); targetOutline.visible = true;
   return { hit, block };
-}
+  }
 function spawnBlockParticles(block, colorIndex = 0) {
   const amount = 9;
   for (let i = 0; i < amount; i++) {
@@ -1285,4 +1343,3 @@ if (!window.Peer) mpLobbyStatus("Multiplayer library could not be reached. Check
 </script>
 </body>
 </html>
-#mp-hud{position:fixed;z-index:6;top:66px;left:14px;max-width:min(440px,calc(100vw - 28px));padding:9px 11px;border:1px solid #ffffff2b;border-radius:12px;background:rgba(5,18,29,.78);backdrop-filter:blur(12px);box-shadow:0 8px 28px #0004;color:#effff6;font-size:12px;pointer-events:auto;text-shadow:none}
