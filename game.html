@@ -23,16 +23,103 @@ input{width:100%;padding:12px 14px;margin:7px 0;border:1px solid rgba(255,255,25
 #inventory{display:none;position:fixed;z-index:8;top:50%;left:50%;transform:translate(-50%,-50%);width:min(510px,94vw);max-height:82vh;overflow:auto;padding:22px;border:1px solid #ffffff30;border-radius:20px;background:linear-gradient(145deg,rgba(17,39,54,.98),rgba(5,18,29,.98));box-shadow:0 24px 90px #0009;pointer-events:auto}#inventory h2{margin:0 0 6px}#inventory .sub{font-size:12px;color:#a9c0cf;margin:0 0 15px}#items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.item{min-height:62px;display:grid;align-content:center;gap:4px;padding:9px 5px;border:1px solid #ffffff17;border-radius:11px;text-align:center;background:linear-gradient(145deg,#ffffff13,#ffffff06);font-size:12px}.item b{font-size:14px;color:#fff}.item span{font-size:10px;color:#b8cfdb;text-transform:capitalize}#craft{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}#craft button{flex:1;min-width:145px;font-size:12px;padding:10px}
 #bw-auth{z-index:30}#bw-auth-card{width:min(390px,94vw)}#bw-auth-card h2{font-size:26px;margin:8px 0}#bw-auth-card p{color:#b9cad7;font-size:13px}#bw-auth button{width:100%;margin-top:8px}#bw-auth button.google{background:linear-gradient(135deg,#fff,#dce9f1);color:#1d2b37}#bw-auth-message{min-height:20px;margin-top:12px;color:#ffd27a;font-size:12px;overflow-wrap:anywhere}
 #bw-user{position:fixed;z-index:5;top:14px;right:14px;display:flex;align-items:center;gap:9px;pointer-events:auto;padding:7px 9px 7px 12px;border:1px solid #ffffff28;border-radius:14px;background:rgba(7,22,35,.7);backdrop-filter:blur(12px);box-shadow:0 8px 25px #0003;font-size:12px}#bw-user button{padding:7px 10px;font-size:11px;border-radius:9px}
-#touch-controls{display:none;position:fixed;z-index:4;inset:auto 10px 80px 10px;pointer-events:none;justify-content:space-between;align-items:end;text-shadow:none}#move-pad{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px;gap:4px;pointer-events:auto}#move-pad button,#action-pad button{min-width:0;width:46px;height:46px;padding:0;border-radius:14px;background:rgba(7,23,36,.72);border:1px solid #ffffff4a;backdrop-filter:blur(8px);font-size:16px;touch-action:none;user-select:none}#move-pad button:nth-child(1){grid-column:2}#move-pad button:nth-child(2){grid-column:1;grid-row:2}#move-pad button:nth-child(3){grid-column:2;grid-row:2}#move-pad button:nth-child(4){grid-column:3;grid-row:2}#action-pad{display:grid;grid-template-columns:repeat(2,48px);gap:5px}#action-pad button{font-size:11px;font-weight:900}
-#welcome{z-index:25}#welcome .panel{width:min(470px,94vw)}.welcome-mark{width:76px;height:76px;margin:0 auto 16px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#7df2b2,#16875d);font-size:38px;box-shadow:0 14px 40px #39d78a44}.welcome-note{font-size:15px;color:#c8dce7;line-height:1.6}
+#touch-controls{display:none;position:fixed;z-index:4;inset:auto 10px 80px 10px;pointer-events:none;justify-content:space-between;align-items:end;text-shadow:none}#move-pad{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px;gap:4px;pointer-events:auto}#move-pad button,#action-pad button{min-width:0;width:46px;height:46px;padding:0;border-radius:14px;background:rgba(7,23,36,.72);border:1px solid #ffffff4a;backdrop-filter:blur(8px);font-size:16px;touch-action:none;user-select:none}#move-pad button:nth-child(1){grid-column:2}#move-pad button:nth-child(2){grid-column:1;grid-row:2}#move-pad button:nth-child(3){grid-column:2;grid-row:2}#move-pad button:nth-child(4){grid-column:3;grid-row:2}#action-pad{display:grid;grid-template-columns:repeat(2,48px);gap:5px;pointer-events:auto}#action-pad button{font-size:11px;font-weight:900}#welcome{z-index:25}#welcome .panel{width:min(470px,94vw)}.welcome-mark{width:76px;height:76px;margin:0 auto 16px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#7df2b2,#16875d);font-size:38px;box-shadow:0 14px 40px #39d78a44}.welcome-note{font-size:15px;color:#c8dce7;line-height:1.6}
 #multiplayer-menu .subtitle{margin-bottom:12px}
 #mp-lobby-status{min-height:22px;margin:12px 0;color:#bde8d2;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
 #mp-room-code{display:block;padding:11px 12px;margin:10px 0;border:1px dashed #8adbb5;border-radius:10px;background:#061722;color:#c9ffe0;font:700 13px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
-#mp-hud{position:fixed;z-index:6;top:66px;left:14px;max-width:min(440px,calc(100vw - 28px));padding:9px 11px;border:1px solid #ffffff2b;border-radius:12px;background:rgba(5,18,29,.78);backdrop-filter:blur(12px);box-shadow:0 8px 28px #0004;color:#effff6;font-size:12px;pointer-events:auto;text-shadow:none}
-#mp-hud-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #mp-hud-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #mp-hud button{padding:6px 9px;border-radius:8px;font-size:10px}
 #mp-hud-room{display:block;margin-top:5px;color:#b8d8ca;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
-#mp-hud-note{display:block;margin-top:4px;color:#a8c0cf;font-size:10px}  <div class="button-row"><button id="mp-join" type="button">JOIN WORLD</button></div>
+#mp-hud-note{display:block;margin-top:4px;color:#a8c0cf;font-size:10px}
+
+#mp-chat-toggle{position:fixed;z-index:9;right:15px;bottom:104px;padding:10px 14px;border:1px solid #ffffff38;border-radius:12px;background:rgba(7,22,35,.88);backdrop-filter:blur(12px);color:#f4fff8;box-shadow:0 8px 25px #0005;pointer-events:auto}
+#mp-chat-unread{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:5px;padding:0 5px;border-radius:99px;background:#ef6868;color:white;font-size:10px}
+#mp-chat-panel{position:fixed;z-index:11;right:14px;bottom:155px;width:min(370px,calc(100vw - 24px));height:min(470px,58vh);min-height:260px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #ffffff32;border-radius:17px;background:rgba(7,20,32,.96);backdrop-filter:blur(16px);box-shadow:0 20px 60px #0009;pointer-events:auto;text-shadow:none}
+#mp-chat-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border-bottom:1px solid #ffffff20;background:#ffffff08}
+#mp-chat-header strong{font-size:13px;letter-spacing:.04em}#mp-chat-header small{display:block;margin-top:3px;color:#9fb5c5;font-size:10px}
+#mp-chat-header-actions{display:flex;gap:5px;align-items:center}#mp-chat-header button{padding:6px 8px;border-radius:8px;font-size:9px}
+#mp-chat-messages{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.mp-chat-message{max-width:94%;align-self:flex-start;padding:8px 10px;border:1px solid #ffffff16;border-radius:11px;background:#ffffff0c;overflow-wrap:anywhere;animation:mpChatIn .15s ease-out}
+.mp-chat-message.me{align-self:flex-end;border-color:#72e7a455;background:#2d966a25}
+.mp-chat-message.system{align-self:center;max-width:100%;padding:4px 8px;border:0;background:transparent;color:#a9c5d5;font-size:10px;text-align:center}
+.mp-chat-message-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}.mp-chat-sender{font-size:10px;font-weight:900;color:#8de7b4}.mp-chat-message.me .mp-chat-sender{color:#b6e8ff}.mp-chat-time{font-size:9px;color:#91a6b5}.mp-chat-text{font-size:12px;line-height:1.45;color:#f1f7fb;white-space:pre-wrap;overflow-wrap:anywhere}
+.mp-chat-actions{display:flex;gap:5px;margin-top:6px}.mp-chat-actions button{padding:3px 6px;border:0;border-radius:6px;background:#ffffff12;color:#c5d7e1;font-size:8px;box-shadow:none}.mp-chat-actions button.report{color:#ffb4a8}
+#mp-chat-form{display:flex;gap:7px;padding:9px;border-top:1px solid #ffffff20;background:#ffffff08}#mp-chat-input{min-width:0;flex:1;margin:0;padding:10px;border-radius:9px;font-size:12px}#mp-chat-form button{padding:9px 12px;border-radius:9px;font-size:11px}
+#mp-chat-footer{padding:0 10px 8px;color:#8fa8b8;font-size:9px;text-align:center}
+#mp-chat-muted-list,#mp-chat-reports-list{max-height:125px;overflow:auto;padding:8px 10px;border-top:1px solid #ffffff20;background:#0a1d2b}
+.mp-chat-muted-row,.mp-chat-report-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px;color:#d5e4ed;font-size:10px;border-bottom:1px solid #ffffff12}.mp-chat-muted-row button,.mp-chat-report-row button{padding:5px 7px;border-radius:7px;font-size:9px}
+.mp-chat-report-copy{flex:1;min-width:0;overflow-wrap:anywhere}.mp-chat-report-copy small{display:block;color:#a9bdca;margin-top:3px}
+@keyframes mpChatIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){#mp-chat-toggle{right:9px;bottom:76px;padding:9px 11px}#mp-chat-panel{right:8px;bottom:128px;width:min(360px,calc(100vw - 16px));height:min(390px,48vh);min-height:240px}}
+
+@media(max-width:700px){#mp-hud{top:62px;left:8px;padding:7px 9px;max-width:calc(100vw - 16px)}#mp-hud-room{max-width:calc(100vw - 36px)}}
+.hidden{display:none!important}
+@media (pointer:coarse) and (max-width:900px){#touch-controls{display:flex}}
+@media(max-width:700px){#top{top:8px;left:8px;gap:5px;max-width:calc(100vw - 16px)}.pill{font-size:10px;padding:7px 9px}.slot{width:39px;height:43px;flex-basis:39px;font-size:17px}.slot .keycap{font-size:8px}#hotbar{bottom:9px;gap:3px;padding:5px}.count{font-size:9px!important}#help{display:none}#bw-user{top:auto;bottom:70px;right:8px}.panel{padding:23px 18px}.button-row button{min-width:120px}#items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:390px){.slot{width:34px;flex-basis:34px;height:39px}.slot .count{right:2px;font-size:8px!important}#hotbar{gap:2px}}
+</style>
+</head>
+<body>
+<div id="hud">
+ <div id="top">
+  <div class="pill brand-pill">✦ BLOCKWORLD STUDIO · v1.5</div>
+  <div class="pill">DAY <b id="day">1</b></div>
+  <div class="pill">TIME <b id="clock">Day</b></div>
+  <div class="pill">WORLD <b id="worldName">My World</b></div>
+ </div>
+ <div id="crosshair">+</div>
+ <div id="toast" role="status" aria-live="polite"></div>
+ <div id="hotbar" aria-label="Hotbar"></div>
+ <div id="help">WASD · Move &nbsp; Mouse · Look<br>Space · Jump &nbsp; Shift · Sprint<br>Left click · Mine<br>Right click · Place block<br>1–8 · Select block &nbsp; E · Inventory<br>T · Room chat &nbsp; Esc · Pause</div>
+</div>
+<div id="mp-hud" class="hidden" aria-live="polite">
+ <div id="mp-hud-top"><b id="mp-hud-status">MULTIPLAYER</b><button id="mp-copy-room" class="secondary" type="button">COPY ROOM CODE</button><button id="mp-leave" class="secondary" type="button">LEAVE</button></div>
+ <span id="mp-hud-room"></span><span id="mp-hud-note">Share the room code only with people you want to invite.</span>
+</div>
+
+
+<button id="mp-chat-toggle" class="hidden" type="button" aria-controls="mp-chat-panel" aria-expanded="false">CHAT <span id="mp-chat-unread" class="hidden">0</span></button>
+<section id="mp-chat-panel" class="hidden" aria-label="Multiplayer room chat">
+ <header id="mp-chat-header">
+  <div><strong>ROOM CHAT</strong><small>Messages are visible to players in this room.</small></div>
+  <div id="mp-chat-header-actions">
+   <button id="mp-chat-muted-toggle" class="secondary" type="button">MUTED (0)</button>
+   <button id="mp-chat-reports-toggle" class="secondary hidden" type="button">REPORTS</button>
+   <button id="mp-chat-close" class="secondary" type="button" aria-label="Close chat">✕</button>
+  </div>
+ </header>
+ <div id="mp-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+ <div id="mp-chat-muted-list" class="hidden"></div>
+ <div id="mp-chat-reports-list" class="hidden"></div>
+ <form id="mp-chat-form" autocomplete="off">
+  <input id="mp-chat-input" type="text" maxlength="200" placeholder="Message your room…" aria-label="Chat message">
+  <button id="mp-chat-send" type="submit">SEND</button>
+ </form>
+ <div id="mp-chat-footer">Press T to open chat · Enter to send · Escape to close</div>
+</section>
+
+<div id="bw-user" class="hidden">
+ <span id="bw-user-name">Player</span>
+ <button id="bw-logout" class="secondary" type="button">Log out</button>
+</div>
+
+<div id="menu" class="overlay">
+ <section class="panel" id="main-menu">
+  <div class="eyebrow">A world made by you</div>
+  <h1>BLOCKWORLD</h1>
+  <p class="subtitle">Explore wild landscapes, mine rare materials, craft new blocks and build something amazing.</p>
+  <input id="name" maxlength="24" placeholder="World name" value="My World" aria-label="World name">
+  <div class="button-row"><button id="play" type="button">CREATE & PLAY</button><button id="load" class="secondary" type="button">LOAD SAVED WORLD</button></div>
+  <div class="button-row"><button id="new" class="secondary" type="button">NEW WORLD</button><button id="multiplayer-open" class="secondary" type="button">MULTIPLAYER</button></div>
+  <p class="fineprint">Desktop: click to capture your mouse · Press Esc to pause.<br>World saves stay in this browser.</p>
+    </section>
+ <section class="panel hidden" id="multiplayer-menu">
+  <div class="eyebrow">Build together</div><h2>Multiplayer world</h2>
+  <p class="subtitle">Host a new world and share its room code, or enter a friend's code to join. Up to 6 players per room.</p>
+  <div class="button-row"><button id="mp-host" type="button">HOST A NEW WORLD</button></div>
+  <div style="height:1px;background:#ffffff22;margin:18px 0"></div>
+  <input id="mp-join-code" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Enter host room code" aria-label="Host room code">
+  <div class="button-row"><button id="mp-join" type="button">JOIN WORLD</button></div>
   <div id="mp-lobby-status" role="status" aria-live="polite">Peer-to-peer multiplayer · Free hosted signaling</div>
   <div class="button-row"><button id="mp-back" class="secondary" type="button">BACK</button></div>
   <p class="fineprint">The host's browser must stay open. Room codes act like invitations, so only share them with people you trust. A stable internet connection is required.</p>
@@ -139,8 +226,7 @@ function bwShowWelcome(user) {
     document.getElementById("welcome").classList.add("hidden");
   };
 }
-
-async function bwSignup() {
+  async function bwSignup() {
   if (bwAuthBusy) return;
   const username = document.getElementById("bw-username").value.trim();
   const email = document.getElementById("bw-email").value.trim();
@@ -195,8 +281,8 @@ try {
     if (user) {
       bwAuthScreen.classList.add("hidden");
       bwUserBox.classList.remove("hidden");
-      window.bwPlayerDisplayName = (user.displayName || "Player").slice(0, 20);
-      document.getElementById("bw-user-name").textContent = "Player: " + (user.displayName || "Player");
+      window.bwPlayerDisplayName = (user.displayName || (user.email ? user.email.split("@")[0] : "Player") || "Player").slice(0, 20);
+      document.getElementById("bw-user-name").textContent = "Player: " + (user.displayName || user.email || "Player");
       try { if (localStorage.getItem(bwWelcomePendingKey(user.uid)) === "1") bwShowWelcome(user); }
       catch (error) { console.warn("Pending welcome state could not be checked.", error); }
     } else {
@@ -274,143 +360,11 @@ sunLight.shadow.camera.top = 34; sunLight.shadow.camera.bottom = -34;
 sunLight.shadow.camera.near = 1; sunLight.shadow.camera.far = 130;
 sunLight.shadow.bias = -0.00022;
 sunLight.shadow.normalBias = 0.025;
-scene.add(sunLight);  }, error => bwMessage(error.message || "Authentication state could not be checked."));
-} catch (error) {
-  bwMessage("Firebase could not start. Check the Firebase configuration and authorized domain.");
-  console.error("Firebase initialization error:", error);
-}
-</script>
-
-<script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js";
-
-const $ = id => document.getElementById(id);
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(74, innerWidth / innerHeight, 0.1, 220);
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-renderer.setSize(innerWidth, innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.65));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.domElement.id = "blockworld-canvas";
-document.body.insertBefore(renderer.domElement, document.body.firstChild);
-
-// Soft sky gradient, sun glow and atmospheric horizon.
-const skyMaterial = new THREE.ShaderMaterial({
-  side: THREE.BackSide,
-  depthWrite: false,
-  uniforms: {
-    zenith: { value: new THREE.Color(0x2879b8) },
-    horizon: { value: new THREE.Color(0xc5edff) },
-    lower: { value: new THREE.Color(0x526d83) },
-    sunDirection: { value: new THREE.Vector3(0.2, 0.8, 0.3) },
-    sunGlow: { value: 0.8 }
-  },
-  vertexShader: `varying vec3 vDirection; void main(){ vDirection=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-  fragmentShader: `
-    varying vec3 vDirection;
-    uniform vec3 zenith; uniform vec3 horizon; uniform vec3 lower;
-    uniform vec3 sunDirection; uniform float sunGlow;
-    void main(){
-      vec3 d=normalize(vDirection);
-      float h=clamp(d.y*0.5+0.5,0.0,1.0);
-      vec3 col=mix(lower,horizon,smoothstep(0.02,0.53,h));
-      col=mix(col,zenith,smoothstep(0.45,0.98,h));
-      float glow=pow(max(dot(d,normalize(sunDirection)),0.0),48.0)*sunGlow;
-      float disc=pow(max(dot(d,normalize(sunDirection)),0.0),650.0)*sunGlow;
-      col+=vec3(1.0,0.69,0.38)*glow*0.32+vec3(1.0,0.88,0.66)*disc*1.8;
-      gl_FragColor=vec4(col,1.0);
-    }`
-});
-const sky = new THREE.Mesh(new THREE.SphereGeometry(180, 32, 18), skyMaterial);
-sky.frustumCulled = false;
-scene.add(sky);
-scene.fog = new THREE.Fog(0xc4eaff, 48, 118);
-
-const hemi = new THREE.HemisphereLight(0xd8efff, 0x566544, 1.15);
-scene.add(hemi);
-const sunLight = new THREE.DirectionalLight(0xffe4bd, 2.25);
-sunLight.position.set(35, 55, 20);
-sunLight.castShadow = true;
-sunLight.shadow.mapSize.set(1536, 1536);
-sunLight.shadow.camera.left = -34; sunLight.shadow.camera.right = 34;
-sunLight.shadow.camera.top = 34; sunLight.shadow.camera.bottom = -34;
-sunLight.shadow.camera.near = 1; sunLight.shadow.camera.far = 130;
-sunLight.shadow.bias = -0.00022;
-sunLight.shadow.normalBias = 0.025;
 scene.add(sunLight);
 const sunOrb = new THREE.Mesh(new THREE.SphereGeometry(3.2, 20, 16), new THREE.MeshBasicMaterial({ color: 0xffe3a1 }));
 const moonOrb = new THREE.Mesh(new THREE.SphereGeometry(2.25, 20, 16), new THREE.MeshBasicMaterial({ color: 0xdce9ff }));
 scene.add(sunOrb, moonOrb);
-
-// A small procedural star field; no image or paid asset downloads are needed.
-const starPositions = [];
-for (let i = 0; i < 520; i++) {
-  const y = Math.random() * 115 + 12;
-  const angle = Math.random() * Math.PI * 2;
-  const radius = 95 + Math.random() * 50;
-  starPositions.push(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
-}
-const starGeometry = new THREE.BufferGeometry();
-starGeometry.setAttribute("position", new THREE.Float32BufferAttribute(starPositions, 3));
-const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0xe7f4ff, size: 0.75, transparent: true, opacity: 0.0, sizeAttenuation: true }));
-scene.add(stars);
-
-// Moving low-poly cloud clusters.
-const cloudGroup = new THREE.Group();
-const cloudMaterial = new THREE.MeshLambertMaterial({ color: 0xf5fbff, transparent: true, opacity: 0.82 });
-const cloudGeometry = new THREE.BoxGeometry(1, 1, 1);
-for (let i = 0; i < 13; i++) {
-  const cluster = new THREE.Group();
-  const count = 4 + (i % 4);
-  for (let j = 0; j < count; j++) {
-    const puff = new THREE.Mesh(cloudGeometry, cloudMaterial);
-    puff.scale.set(2.5 + Math.random() * 3.5, 0.75 + Math.random() * 0.7, 1.5 + Math.random() * 1.8);
-    puff.position.set((j - count / 2) * 1.65, Math.random() * 0.45, (Math.random() - 0.5) * 1.7);
-    cluster.add(puff);
-  }
-  cluster.position.set((Math.random() - 0.5) * 115, 22 + Math.random() * 15, (Math.random() - 0.5) * 105);
-  cluster.userData.speed = 0.35 + Math.random() * 0.35;
-  cloudGroup.add(cluster);
-}
-scene.add(cloudGroup);
-
-// Procedural pixel textures keep the game self-contained and budget friendly.
-function pixelTexture(base, dark, light, seed, pattern = "noise") {
-  const canvas = document.createElement("canvas"); canvas.width = 64; canvas.height = 64;
-  const ctx = canvas.getContext("2d"); ctx.fillStyle = base; ctx.fillRect(0, 0, 64, 64);
-  let state = seed >>> 0;
-  const rand = () => { state = (state * 1664525 + 1013904223) >>> 0; return state / 4294967296; };
-  for (let i = 0; i < 230; i++) {
-    const size = pattern === "stone" ? 2 + Math.floor(rand() * 5) : 1 + Math.floor(rand() * 3);
-    ctx.fillStyle = rand() > 0.5 ? dark : light;
-    ctx.globalAlpha = 0.12 + rand() * 0.25;
-    const x = Math.floor(rand() * (64 - size)); const y = Math.floor(rand() * (64 - size));
-    ctx.fillRect(x, y, size, size);
-  }
-  if (pattern === "wood") {
-    ctx.globalAlpha = 0.22; ctx.fillStyle = dark;
-    for (let x = 5; x < 64; x += 12) ctx.fillRect(x, 0, 2, 64);
-  }
-  if (pattern === "planks") {
-    ctx.globalAlpha = 0.28; ctx.fillStyle = dark;
-    for (let y = 0; y < 64; y += 16) { ctx.fillRect(0, y, 64, 1); ctx.fillRect((y / 16 % 2) * 15, y + 1, 1, 15); }
-  }
-  ctx.globalAlpha = 1;
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.magFilter = THREE.NearestFilter;
-  texture.minFilter = THREE.NearestMipmapLinearFilter;
-  texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-  return texture;
-}
-const tex = {
- grassTop: pixelTexture("#62b94b", "#347c32", "#a1d66b", 11),
- grassSide: pixelTexture("#775033", "#4e3424", "#8c623e", 12),
- dirt: pixelTexture("#795034", "#4d3325", "#a16e49", 13),
+   dirt: pixelTexture("#795034", "#4d3325", "#a16e49", 13),
  stone: pixelTexture("#858d91", "#535e65", "#c0c7c8", 14, "stone"),
  sand: pixelTexture("#d7c17f", "#ad955a", "#f1dfa0", 15),
  wood: pixelTexture("#936034", "#5a391e", "#c28a4c", 16, "wood"),
@@ -478,49 +432,13 @@ const multiplayer = {
   joinTimer: null, snapshotSending: new Set()
 };
 const mpChat = {
-  open: false,
-  messages: [],
-  muted: new Set(),
-  unread: 0,
-  lastSentAt: 0,
-  reports: [],
-  mutedListOpen: false
+  open: false, messages: [], muted: new Set(), unread: 0,
+  lastSentAt: 0, lastReportAt: 0, reports: [], mutedListOpen: false, reportsOpen: false
 };
 const MP_CHAT_MAX_LENGTH = 200;
 const MP_CHAT_HISTORY_LIMIT = 100;
 const MP_CHAT_COOLDOWN_MS = 750;
 const MP_CHAT_REPORT_COOLDOWN_MS = 2500;
-
-const avatarShared = {
-  torso: new THREE.BoxGeometry(0.68, 0.82, 0.36),
-  head: new THREE.BoxGeometry(0.43, 0.43, 0.43),
-  arm: new THREE.BoxGeometry(0.22, 0.72, 0.24),
-  leg: new THREE.BoxGeometry(0.25, 0.68, 0.28)
-};
-
-function coordKey(x, y, z) { return `${x},${y},${z}`; }
-function hash(x, z) { let n = Math.sin((x + worldSeed) * 127.1 + (z - worldSeed) * 311.7) * 43758.5453; return n - Math.floor(n); }
-function heightAt(x, z) { return Math.floor(5 + Math.sin(x * 0.22) * 2 + Math.cos(z * 0.19) * 2 + Math.sin((x + z) * 0.12) * 1.5); }
-function say(message) {
-  toastEl.textContent = message; toastEl.style.opacity = "1"; toastEl.style.transform = "translateX(-50%) translateY(0)";
-  clearTimeout(say.timer); say.timer = setTimeout(() => { toastEl.style.opacity = "0"; toastEl.style.transform = "translateX(-50%) translateY(-8px)"; }, 1900);
-}  status: "Offline", sendClock: 0, syncClock: 0, snapshotBuffer: null,
-  joinTimer: null, snapshotSending: new Set()
-};
-const mpChat = {
-  open: false,
-  messages: [],
-  muted: new Set(),
-  unread: 0,
-  lastSentAt: 0,
-  reports: [],
-  mutedListOpen: false
-};
-const MP_CHAT_MAX_LENGTH = 200;
-const MP_CHAT_HISTORY_LIMIT = 100;
-const MP_CHAT_COOLDOWN_MS = 750;
-const MP_CHAT_REPORT_COOLDOWN_MS = 2500;
-
 const avatarShared = {
   torso: new THREE.BoxGeometry(0.68, 0.82, 0.36),
   head: new THREE.BoxGeometry(0.43, 0.43, 0.43),
@@ -615,7 +533,7 @@ function generateWorld() {
       }
       if (top === "grass" && hash(x + 91, z + 13) > 0.965) {
         for (let y = 1; y <= 3; y++) addBlock(x, h + y, z, "wood", false, false);
-        for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) for (let dy = 2; dy <= 4; dy++) {
+                for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) for (let dy = 2; dy <= 4; dy++) {
           if (Math.abs(dx) + Math.abs(dz) + Math.abs(dy - 3) < 5 && !blocks.has(coordKey(x + dx, h + dy, z + dz))) addBlock(x + dx, h + dy, z + dz, "leaves", false, false);
         }
       }
@@ -631,95 +549,78 @@ function mpPlayerName() {
   const name = (window.bwPlayerDisplayName || "Player").trim();
   return (name || "Player").slice(0, 20);
 }
-function mpLobbyStatus(message) { $("mp-lobby-status").textContent = message; }
-function mpUpdateHud() {
-  const active = multiplayer.role !== "offline";
-  $("mp-hud").classList.toggle("hidden", !active);
-  $("mp-leave-pause").classList.toggle("hidden", !active);
-  if (!active) return;
-  const count = multiplayer.role === "host" ? multiplayer.connections.size + 1 : multiplayer.remotePlayers.size + 1;
-  $("mp-hud-status").textContent = `${multiplayer.role === "host" ? "HOST" : "JOINED"} · ${count}/6 PLAYERS · ${multiplayer.status}`;
-  $("mp-hud-room").textContent = `ROOM: ${multiplayer.roomId || "Connecting…"}`;
-  $("mp-copy-room").classList.toggle("hidden", multiplayer.role !== "host" || !multiplayer.roomId);
-}function mpChatReset() {
-  mpChat.open = false;
-  mpChat.messages = [];
-  mpChat.muted.clear();
-  mpChat.unread = 0;
-  mpChat.lastSentAt = 0;
-  mpChat.reports = [];
-  mpChat.mutedListOpen = false;
-  const panel = $("mp-chat-panel");
-  if (panel) panel.classList.add("hidden");
-  const messages = $("mp-chat-messages");
-  if (messages) messages.replaceChildren();
-  const muted = $("mp-chat-muted-list");
-  if (muted) { muted.replaceChildren(); muted.classList.add("hidden"); }
-  mpChatUpdateUnread();
-  mpChatRenderMuted();
-}
-function mpChatUpdateUnread() {
-  const badge = $("mp-chat-unread");
-  if (!badge) return;
-  badge.textContent = String(mpChat.unread);
-  badge.classList.toggle("hidden", mpChat.unread < 1);
+function mpChatSafeName(value) {
+  if (typeof value !== "string") return "Player";
+  return value.replace(/[<>\u0000-\u001F\u007F]/g, "").trim().slice(0, 20) || "Player";
 }
 function mpChatNormaliseText(value) {
   if (typeof value !== "string") return "";
   return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, MP_CHAT_MAX_LENGTH);
 }
-function mpChatSafeName(value) {
-  if (typeof value !== "string") return "Player";
-  const name = value.replace(/[<>\u0000-\u001F\u007F]/g, "").trim().slice(0, 20);
-  return name || "Player";
+function mpChatUpdateUnread() {
+  const badge = $("mp-chat-unread");
+  badge.textContent = String(mpChat.unread);
+  badge.classList.toggle("hidden", mpChat.unread < 1);
 }
-function mpChatAdd(message, notify = true) {
-  if (!message || typeof message !== "object") return;
-  const kind = message.kind === "system" ? "system" : "message";
-  const senderId = typeof message.senderId === "string" ? message.senderId.slice(0, 128) : "";
-  const text = mpChatNormaliseText(message.text);
-  if (!text) return;
-  if (kind === "message" && senderId && mpChat.muted.has(senderId)) return;
-  const item = {
-    id: String(message.id || (Date.now() + "-" + Math.random().toString(36).slice(2, 9))).slice(0, 100),
-    kind,
-    senderId,
-    senderName: mpChatSafeName(message.senderName),
-    text,
-    timestamp: Number.isFinite(message.timestamp) && Math.abs(message.timestamp) <= 8640000000000000 ? message.timestamp : Date.now()
-  };
-  mpChat.messages.push(item);
-  if (mpChat.messages.length > MP_CHAT_HISTORY_LIMIT) mpChat.messages.splice(0, mpChat.messages.length - MP_CHAT_HISTORY_LIMIT);
-  if (notify && kind === "message" && senderId !== multiplayer.localPeerId && !mpChat.open) {
-    mpChat.unread = Math.min(99, mpChat.unread + 1);
-    mpChatUpdateUnread();
-    say("New room message from " + item.senderName);
+function mpChatRenderMuted() {
+  const list = $("mp-chat-muted-list");
+  list.replaceChildren();
+  if (!mpChat.muted.size) {
+    const empty = document.createElement("div");
+    empty.className = "mp-chat-muted-row";
+    empty.textContent = "You have not muted anyone.";
+    list.appendChild(empty);
+  } else {
+    for (const peerId of mpChat.muted) {
+      const name = multiplayer.names.get(peerId) || multiplayer.remotePlayers.get(peerId)?.name || "Muted player";
+      const row = document.createElement("div"); row.className = "mp-chat-muted-row";
+      const label = document.createElement("span"); label.textContent = name;
+      const button = document.createElement("button"); button.type = "button"; button.className = "secondary"; button.textContent = "UNMUTE";
+      button.addEventListener("click", () => { mpChat.muted.delete(peerId); mpChatRender(); mpChatRenderMuted(); });
+      row.append(label, button); list.appendChild(row);
+    }
   }
-  mpChatRender();
+  list.classList.toggle("hidden", !mpChat.mutedListOpen);
+  $("mp-chat-muted-toggle").textContent = `MUTED (${mpChat.muted.size})`;
+}
+function mpChatRenderReports() {
+  const list = $("mp-chat-reports-list");
+  list.replaceChildren();
+  if (!mpChat.reports.length) {
+    const empty = document.createElement("div"); empty.className = "mp-chat-report-row";
+    empty.textContent = "No reports received in this room."; list.appendChild(empty);
+  } else {
+    for (const report of mpChat.reports.slice().reverse()) {
+      const row = document.createElement("div"); row.className = "mp-chat-report-row";
+      const copy = document.createElement("div"); copy.className = "mp-chat-report-copy";
+      const title = document.createElement("b"); title.textContent = `${report.reporterName} reported ${report.targetName}`;
+      const snippet = document.createElement("small"); snippet.textContent = report.text;
+      copy.append(title, snippet); row.appendChild(copy);
+      if (report.targetId && report.targetId !== multiplayer.localPeerId && multiplayer.connections.has(report.targetId)) {
+        const mute = document.createElement("button"); mute.type = "button"; mute.className = "secondary"; mute.textContent = "MUTE";
+        mute.addEventListener("click", () => mpChatMute(report.targetId, report.targetName)); row.appendChild(mute);
+      }
+      list.appendChild(row);
+    }
+  }
+  list.classList.toggle("hidden", !mpChat.reportsOpen);
+  $("mp-chat-reports-toggle").textContent = `REPORTS (${mpChat.reports.length})`;
 }
 function mpChatRender() {
   const container = $("mp-chat-messages");
-  if (!container) return;
-  const wasNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 48;
+  const nearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 48;
   container.replaceChildren();
   for (const message of mpChat.messages) {
     if (message.kind !== "system" && message.senderId && mpChat.muted.has(message.senderId)) continue;
     const row = document.createElement("article");
     row.className = "mp-chat-message" + (message.kind === "system" ? " system" : message.senderId === multiplayer.localPeerId ? " me" : "");
-    if (message.kind === "system") {
-      row.textContent = message.text;
-      container.appendChild(row);
-      continue;
-    }
+    if (message.kind === "system") { row.textContent = message.text; container.appendChild(row); continue; }
     const head = document.createElement("div"); head.className = "mp-chat-message-head";
     const sender = document.createElement("span"); sender.className = "mp-chat-sender"; sender.textContent = message.senderName;
     const time = document.createElement("time"); time.className = "mp-chat-time";
-    time.dateTime = new Date(message.timestamp).toISOString();
     time.textContent = new Date(message.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     head.append(sender, time);
-    const body = document.createElement("div"); body.className = "mp-chat-text";
-    // textContent is intentional: chat messages are never interpreted as HTML.
-    body.textContent = message.text;
+    const body = document.createElement("div"); body.className = "mp-chat-text"; body.textContent = message.text;
     row.append(head, body);
     if (message.senderId && message.senderId !== multiplayer.localPeerId) {
       const actions = document.createElement("div"); actions.className = "mp-chat-actions";
@@ -731,67 +632,81 @@ function mpChatRender() {
     }
     container.appendChild(row);
   }
-  if (wasNearBottom || mpChat.open) container.scrollTop = container.scrollHeight;
+  if (nearBottom || mpChat.open) container.scrollTop = container.scrollHeight;
 }
-function mpChatRenderMuted() {
-  const list = $("mp-chat-muted-list");
-  if (!list) return;
-  list.replaceChildren();
-  for (const id of mpChat.muted) {
-    const name = multiplayer.names.get(id) || multiplayer.remotePlayers.get(id)?.name || "Muted player";
-    const row = document.createElement("div"); row.className = "mp-chat-muted-row";
-    const label = document.createElement("span"); label.textContent = name;
-    const unmute = document.createElement("button"); unmute.type = "button"; unmute.className = "secondary"; unmute.textContent = "UNMUTE";
-    unmute.addEventListener("click", () => { mpChat.muted.delete(id); mpChatRender(); mpChatRenderMuted(); });
-    row.append(label, unmute); list.appendChild(row);
+function mpChatAdd(message, notify = true) {
+  if (!message || typeof message !== "object") return;
+  const kind = message.kind === "system" ? "system" : "message";
+  const senderId = typeof message.senderId === "string" ? message.senderId.slice(0, 128) : "";
+  const text = mpChatNormaliseText(message.text);
+  if (!text || (kind === "message" && senderId && mpChat.muted.has(senderId))) return;
+  const timestamp = Number.isFinite(message.timestamp) ? Math.max(0, Math.min(message.timestamp, Date.now() + 60000)) : Date.now();
+  mpChat.messages.push({
+    id: String(message.id || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`).slice(0, 100),
+    kind, senderId, senderName: mpChatSafeName(message.senderName), text, timestamp
+  });
+  if (mpChat.messages.length > MP_CHAT_HISTORY_LIMIT) mpChat.messages.splice(0, mpChat.messages.length - MP_CHAT_HISTORY_LIMIT);
+  if (notify && kind === "message" && senderId !== multiplayer.localPeerId && !mpChat.open) {
+    mpChat.unread = Math.min(99, mpChat.unread + 1); mpChatUpdateUnread();
+    say(`New room message from ${mpChat.messages[mpChat.messages.length - 1].senderName}`);
   }
-  if (!mpChat.muted.size) {
-    const empty = document.createElement("div"); empty.className = "mp-chat-muted-row"; empty.textContent = "You have not muted anyone."; list.appendChild(empty);
-  }
-  $("mp-chat-muted-toggle").textContent = "MUTED (" + mpChat.muted.size + ")";
-  list.classList.toggle("hidden", !mpChat.mutedListOpen);
+  mpChatRender();
+}
+function mpChatSystem(text) {
+  const message = { id: `system-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, kind: "system", senderId: "", senderName: "System", text: mpChatNormaliseText(text), timestamp: Date.now() };
+  if (!message.text) return;
+  mpChatAdd(message, false);
+  if (multiplayer.role === "host") mpBroadcast({ type: "chatSystem", message });
 }
 function mpChatMute(peerId, name) {
   if (!peerId || peerId === multiplayer.localPeerId) return;
-  if (mpChat.muted.has(peerId)) mpChat.muted.delete(peerId);
-  else mpChat.muted.add(peerId);
+  if (mpChat.muted.has(peerId)) mpChat.muted.delete(peerId); else mpChat.muted.add(peerId);
   mpChatRender(); mpChatRenderMuted();
-  say(mpChat.muted.has(peerId) ? "Muted " + mpChatSafeName(name) + " on this device." : "Unmuted " + mpChatSafeName(name) + ".");
+  say(mpChat.muted.has(peerId) ? `Muted ${mpChatSafeName(name)} on this device.` : `Unmuted ${mpChatSafeName(name)}.`);
 }
-function mpChatToggle(force) {
-  if (multiplayer.role === "offline") { say("Join a multiplayer room to use chat."); return; }
-  const open = typeof force === "boolean" ? force : !mpChat.open;
-  mpChat.open = open;
-  if (open) Object.keys(keys).forEach(code => keys[code] = false);
-  $("mp-chat-panel").classList.toggle("hidden", !open);
-  if (open) {
-    mpChat.unread = 0; mpChatUpdateUnread(); mpChatRender(); mpChatRenderMuted();
-    if (document.pointerLockElement) document.exitPointerLock();
-    setTimeout(() => $("mp-chat-input").focus(), 0);
-  } else if (playing && !isTouchDevice() && !inventoryOpen) {
-    renderer.domElement.requestPointerLock?.();
+function mpChatStoreReport(report) {
+  mpChat.reports.push({ ...report, timestamp: Date.now() });
+  if (mpChat.reports.length > 30) mpChat.reports.shift();
+  mpChatRenderReports();
+  say("A chat report was sent to the room host.");
+  console.warn("BlockWorld room chat report (stored only in host browser):", report);
+}
+function mpChatReport(message) {
+  const now = Date.now();
+  if (now - mpChat.lastReportAt < MP_CHAT_REPORT_COOLDOWN_MS) { say("Please wait before reporting another message."); return; }
+    if (!message || !message.senderId || message.senderId === multiplayer.localPeerId) return;
+  mpChat.lastReportAt = now;
+  if (multiplayer.role === "host") {
+    mpChatStoreReport({ reporterName: mpPlayerName(), targetId: message.senderId, targetName: message.senderName, text: message.text });
+  } else if (!mpSend(multiplayer.hostConnection, { type: "chatReport", targetPeerId: message.senderId, messageId: message.id })) {
+    say("Could not send report to the host.");
+  } else {
+    say("Report sent to the room host.");
   }
 }
-function mpChatSystem(text) {
-  const safeText = mpChatNormaliseText(text).slice(0, 200);
-  if (!safeText) return;
-  const message = { id: Date.now() + "-sys-" + Math.random().toString(36).slice(2, 7), kind: "system", senderId: "", senderName: "System", text: safeText, timestamp: Date.now() };
-  mpChatAdd(message, false);
-  if (multiplayer.role === "host") mpBroadcast({ type: "chatSystem", message });
-}function mpChatSend() {
-  if (multiplayer.role === "offline") { say("You are not in a multiplayer room."); return; }
+function mpChatReceiveReport(connection, data) {
+  if (!connection || multiplayer.connections.get(connection.peer) !== connection) return;
+  const now = Date.now();
+  if (now - (connection.__bwLastReportAt || 0) < MP_CHAT_REPORT_COOLDOWN_MS) return;
+  connection.__bwLastReportAt = now;
+  const targetPeerId = typeof data.targetPeerId === "string" ? data.targetPeerId.slice(0, 128) : "";
+  const reported = mpChat.messages.find(item => item.id === data.messageId && item.senderId === targetPeerId && item.kind === "message");
+  if (!reported || targetPeerId === connection.peer) return;
+  if (targetPeerId !== multiplayer.localPeerId && !multiplayer.connections.has(targetPeerId)) return;
+  mpChatStoreReport({ reporterName: mpChatSafeName(multiplayer.names.get(connection.peer) || "Player"), targetId: targetPeerId, targetName: reported.senderName, text: reported.text });
+}
+function mpChatSend() {
+  if (multiplayer.role === "offline") { say("Join a multiplayer room to use chat."); return; }
   const text = mpChatNormaliseText($("mp-chat-input").value);
   if (!text) return;
   const now = Date.now();
-  if (now - mpChat.lastSentAt < MP_CHAT_COOLDOWN_MS) { say("Please wait a moment before sending another message."); return; }
-  mpChat.lastSentAt = now;
-  $("mp-chat-input").value = "";
+  if (now - mpChat.lastSentAt < MP_CHAT_COOLDOWN_MS) { say("Please wait before sending another message."); return; }
+  mpChat.lastSentAt = now; $("mp-chat-input").value = "";
   if (multiplayer.role === "host") {
-    const message = { id: now + "-" + Math.random().toString(36).slice(2, 9), senderId: multiplayer.localPeerId, senderName: mpChatSafeName(mpPlayerName()), text, timestamp: now };
-    mpChatAdd(message, false);
-    mpBroadcast({ type: "chatMessage", message });
+    const message = { id: `${now}-${Math.random().toString(36).slice(2, 8)}`, senderId: multiplayer.localPeerId, senderName: mpChatSafeName(mpPlayerName()), text, timestamp: now };
+    mpChatAdd(message, false); mpBroadcast({ type: "chatMessage", message });
   } else if (!mpSend(multiplayer.hostConnection, { type: "chatMessage", text })) {
-    say("Message was not sent. Check your room connection.");
+    say("Message not sent. Check your room connection.");
   }
 }
 function mpChatReceiveFromGuest(connection, data) {
@@ -801,57 +716,46 @@ function mpChatReceiveFromGuest(connection, data) {
   connection.__bwLastChatAt = now;
   const text = mpChatNormaliseText(data.text);
   if (!text) return;
-  const message = {
-    id: now + "-" + Math.random().toString(36).slice(2, 9),
-    senderId: connection.peer,
-    senderName: mpChatSafeName(multiplayer.names.get(connection.peer) || "Player"),
-    text,
-    timestamp: now
-  };
-  mpChatAdd(message, false);
-  mpBroadcast({ type: "chatMessage", message });
+  const message = { id: `${now}-${Math.random().toString(36).slice(2, 8)}`, senderId: connection.peer, senderName: mpChatSafeName(multiplayer.names.get(connection.peer) || "Player"), text, timestamp: now };
+  mpChatAdd(message, false); mpBroadcast({ type: "chatMessage", message });
 }
-function mpChatReport(message) {
-  if (!message || !message.senderId || message.senderId === multiplayer.localPeerId) return;
-  if (multiplayer.role === "host") {
-    mpChatStoreReport({ reporter: multiplayer.localPeerId, target: message.senderId, name: message.senderName, text: message.text });
-    say("Report noted for room moderation. It is not sent to a server.");
-    return;
+function mpChatToggle(force) {
+  if (multiplayer.role === "offline") { say("Join a multiplayer room to use chat."); return; }
+  mpChat.open = typeof force === "boolean" ? force : !mpChat.open;
+  $("mp-chat-panel").classList.toggle("hidden", !mpChat.open);
+  $("mp-chat-toggle").setAttribute("aria-expanded", String(mpChat.open));
+  if (mpChat.open) {
+    Object.keys(keys).forEach(code => keys[code] = false);
+    mpChat.unread = 0; mpChatUpdateUnread(); mpChatRender(); mpChatRenderMuted(); mpChatRenderReports();
+    if (document.pointerLockElement) document.exitPointerLock();
+    setTimeout(() => $("mp-chat-input").focus(), 0);
+  } else if (playing && !isTouchDevice() && !inventoryOpen) {
+    renderer.domElement.requestPointerLock?.();
   }
-  if (!mpSend(multiplayer.hostConnection, {
-    type: "chatReport", targetPeerId: message.senderId,
-    messageId: message.id, snippet: message.text.slice(0, 200)
-  })) { say("Could not send report to the room host."); return; }
-  say("Report sent to the room host.");
 }
-function mpChatStoreReport(report) {
-  mpChat.reports.push({ ...report, timestamp: Date.now() });
-  if (mpChat.reports.length > 30) mpChat.reports.shift();
-  console.warn("BlockWorld room chat report (host-only; not uploaded):", report);
+function mpChatReset() {
+  mpChat.open = false; mpChat.messages = []; mpChat.muted.clear(); mpChat.unread = 0;
+  mpChat.lastSentAt = 0; mpChat.lastReportAt = 0; mpChat.reports = [];
+  mpChat.mutedListOpen = false; mpChat.reportsOpen = false;
+  $("mp-chat-panel").classList.add("hidden");
+  $("mp-chat-toggle").classList.add("hidden");
+  $("mp-chat-toggle").setAttribute("aria-expanded", "false");
+  $("mp-chat-messages").replaceChildren();
+  mpChatRenderMuted(); mpChatRenderReports(); mpChatUpdateUnread();
 }
-function mpChatReceiveReport(connection, data) {
-  if (!connection || multiplayer.connections.get(connection.peer) !== connection) return;
-  const now = Date.now();
-  if (now - (connection.__bwLastReportAt || 0) < MP_CHAT_REPORT_COOLDOWN_MS) return;
-  connection.__bwLastReportAt = now;
-  const targetPeerId = typeof data.targetPeerId === "string" ? data.targetPeerId.slice(0, 128) : "";
-  const snippet = mpChatNormaliseText(data.snippet).slice(0, MP_CHAT_MAX_LENGTH);
-  if (!targetPeerId || !snippet || targetPeerId === connection.peer) return;
-  if (targetPeerId !== multiplayer.localPeerId && !multiplayer.connections.has(targetPeerId)) return;
-  mpChatStoreReport({ reporter: connection.peer, reporterName: mpChatSafeName(multiplayer.names.get(connection.peer) || "Player"), target: targetPeerId, snippet });
-  say("A chat report was received. Review it privately in the host console.");
+function mpLobbyStatus(message) { $("mp-lobby-status").textContent = message; }
+function mpUpdateHud() {
+  const active = multiplayer.role !== "offline";
+  $("mp-hud").classList.toggle("hidden", !active);
+  $("mp-leave-pause").classList.toggle("hidden", !active);
+  $("mp-chat-toggle").classList.toggle("hidden", !active);
+  $("mp-chat-reports-toggle").classList.toggle("hidden", multiplayer.role !== "host");
+  if (!active) return;
+  const count = multiplayer.role === "host" ? multiplayer.connections.size + 1 : multiplayer.remotePlayers.size + 1;
+  $("mp-hud-status").textContent = `${multiplayer.role === "host" ? "HOST" : "JOINED"} · ${count}/6 PLAYERS · ${multiplayer.status}`;
+  $("mp-hud-room").textContent = `ROOM: ${multiplayer.roomId || "Connecting…"}`;
+  $("mp-copy-room").classList.toggle("hidden", multiplayer.role !== "host" || !multiplayer.roomId);
 }
-$("mp-chat-toggle").addEventListener("click", () => mpChatToggle());
-$("mp-chat-close").addEventListener("click", () => mpChatToggle(false));
-$("mp-chat-muted-toggle").addEventListener("click", () => {
-  mpChat.mutedListOpen = !mpChat.mutedListOpen;
-  mpChatRenderMuted();
-});
-$("mp-chat-form").addEventListener("submit", event => { event.preventDefault(); mpChatSend(); $("mp-chat-input").focus(); });
-$("mp-chat-input").addEventListener("keydown", event => {
-  if (event.key === "Escape") { event.preventDefault(); mpChatToggle(false); }
-});
-
 function mpSetStatus(status) {
   multiplayer.status = status;
   mpLobbyStatus(status);
@@ -862,7 +766,8 @@ function mpSend(connection, data) {
   try { connection.send(data); return true; }
   catch (error) { console.warn("Multiplayer send failed:", error); return false; }
 }
-function mpBroadcast(data, exceptPeerId = "") {
+function mpBroadcast(data, exceptPe
+                     erId = "") {
   for (const [id, connection] of multiplayer.connections) {
     if (id !== exceptPeerId) mpSend(connection, data);
   }
@@ -875,7 +780,7 @@ function mpGetLocalState() {
     yaw: player.yaw, pitch: player.pitch
   };
 }
-function mpSetRemotePlayer(data) {
+  function mpSetRemotePlayer(data) {
   if (!data || typeof data.id !== "string" || !data.id || data.id === multiplayer.localPeerId) return;
   const values = [data.x, data.y, data.z, data.yaw, data.pitch ?? 0];
   if (!values.every(Number.isFinite) || Math.abs(data.x) > 128 || Math.abs(data.z) > 128 || data.y < -10 || data.y > 100) return;
@@ -981,7 +886,8 @@ async function mpSendSnapshot(connection) {
     if (connection.open) mpSend(connection, { type: "snapshotEnd" });
   } catch (error) { console.warn("World snapshot could not be sent:", error); }
   finally { multiplayer.snapshotSending.delete(connection.peer); }
-}function mpSendCurrentPlayers(connection) {
+}
+function mpSendCurrentPlayers(connection) {
   mpSend(connection, { type: "player", player: mpGetLocalState() });
   for (const [id, remote] of multiplayer.remotePlayers) {
     mpSend(connection, { type: "player", player: { id, name: remote.name || multiplayer.names.get(id) || "Player", x: remote.target.x, y: remote.target.y + 1.55, z: remote.target.z, yaw: remote.yaw, pitch: 0 } });
@@ -999,11 +905,14 @@ function mpApplyHostAction(connection, data) {
     if (addBlock(x, y, z, type, true, true)) mpBroadcast({ type: "worldAction", action: "place", x, y, z, blockType: type, actor: connection.peer });
   }
 }
-function mpHandleHostMessage(connection, data) {
+  function mpHandleHostMessage(connection, data) {
   if (!data || typeof data !== "object" || typeof data.type !== "string") return;
   if (data.type === "hello") {
     multiplayer.names.set(connection.peer, mpChatSafeName(data.name));
     mpSendCurrentPlayers(connection);
+    for (const message of mpChat.messages.slice(-30)) {
+      mpSend(connection, { type: message.kind === "system" ? "chatSystem" : "chatMessage", message });
+    }
     mpChatSystem(multiplayer.names.get(connection.peer) + " joined the world.");
     return;
   }
@@ -1037,16 +946,15 @@ function mpAttachHostConnection(connection) {
     multiplayer.names.delete(connection.peer);
     mpRemoveRemotePlayer(connection.peer);
     mpBroadcast({ type: "playerLeft", id: connection.peer });
-    mpChatSystem(leavingName + " left the world.");
+    if (multiplayer.role === "host") mpChatSystem(leavingName + " left the world.");
     mpUpdateHud(); say("A player left your world.");
   });
   connection.on("error", error => console.warn("Peer connection error:", error));
   mpUpdateHud();
 }
-function mpStartHosting() {
+  function mpStartHosting() {
   if (!window.Peer) { say("Multiplayer library did not load. Refresh and try again."); return; }
   mpCleanup(true);
-  mpChatReset();
   multiplayer.role = "host"; multiplayer.status = "Starting room…"; mpUpdateHud();
   mpLobbyStatus("Creating your room… keep this tab open while friends play.");
   let peer;
@@ -1056,7 +964,7 @@ function mpStartHosting() {
   peer.on("open", id => {
     multiplayer.localPeerId = id; multiplayer.roomId = id;
     mpSetStatus("Room ready · Waiting for players");
-    mpChatAdd({ kind: "system", text: "You created this room. Share the room code with friends.", timestamp: Date.now() }, false);
+    mpChatAdd({ kind: "system", text: "Room created. Share the room code with friends.", timestamp: Date.now() }, false);
     say("Multiplayer room ready! Copy the room code to invite friends.");
     peer.on("connection", mpAttachHostConnection);
   });
@@ -1129,202 +1037,9 @@ function mpHandleGuestMessage(data) {
     worldTime = data.time; dayNumber = Math.max(1, Math.floor(data.day || dayNumber)); return;
   }
   if (data.type === "hostClosing") { say("The host closed the room. You can keep exploring your local copy."); mpCleanup(true); }
-}function mpStartJoining() {
-  const hostId = $("mp-join-code").value.trim();
-  if (!hostId) { mpLobbyStatus("Enter the room code shared by the host."); return; }
-  if (!window.Peer) { mpLobbyStatus("Multiplayer library did not load. Refresh and try again."); return; }
-  mpCleanup(true);
-  mpChatReset();
-  multiplayer.role = "guest"; multiplayer.roomId = hostId; multiplayer.status = "Connecting…"; mpUpdateHud();
-  mpLobbyStatus("Connecting to host… the host must keep their game open.");
-  $("mp-join").disabled = true;
-  let peer;
-  try { peer = new window.Peer(undefined, { debug: 0 }); }
-  catch (error) { $("mp-join").disabled = false; mpCleanup(true); mpLobbyStatus("Could not start the multiplayer connection."); console.error(error); return; }
-  multiplayer.peer = peer;
-  peer.on("open", id => {
-    multiplayer.localPeerId = id;
-    const connection = peer.connect(hostId, { reliable: true });
-    multiplayer.hostConnection = connection;
-    connection.on("open", () => {
-      if (multiplayer.joinTimer) clearTimeout(multiplayer.joinTimer);
-      mpSetStatus("Connected · Loading world");
-      mpSend(connection, { type: "hello", name: mpPlayerName() });
-    });
-    connection.on("data", mpHandleGuestMessage);
-    connection.on("close", () => {
-      if (multiplayer.role === "guest") {
-        say("Connection to the host was lost. Your local copy remains.");
-        mpCleanup(true); mpLobbyStatus("Host disconnected. Your local world copy remains available.");
-      }
-    });
-    connection.on("error", error => mpPeerError(error, "join"));
-  });
-  peer.on("error", error => { $("mp-join").disabled = false; mpPeerError(error, "join"); });
-  peer.on("disconnected", () => mpSetStatus("Signaling disconnected"));
-  multiplayer.joinTimer = setTimeout(() => {
-    if (multiplayer.role === "guest" && !playing) {
-      mpLobbyStatus("Connection timed out. Check the room code and try again.");
-      $("mp-join").disabled = false; mpCleanup(true);
-    }
-  }, 22000);
 }
-function mpTick(dt) {
-  if (multiplayer.role === "offline" || !multiplayer.peer) return;
-  multiplayer.sendClock += dt;
-  if (playing && multiplayer.sendClock >= 0.10) {
-    multiplayer.sendClock = 0;
-    const packet = { type: "player", player: mpGetLocalState() };
-    if (multiplayer.role === "host") mpBroadcast(packet);
-    else mpSend(multiplayer.hostConnection, packet);
   }
-  if (multiplayer.role === "host") {
-    multiplayer.syncClock += dt;
-    if (multiplayer.syncClock >= 3) {
-      multiplayer.syncClock = 0;
-      mpBroadcast({ type: "clock", time: worldTime, day: dayNumber });
-    }
-  }
-  mpUpdateRemoteAvatars(dt);
-}
-function mpRequestWorldAction(action, x, y, z, blockType = "") {
-  if (multiplayer.role !== "guest") return false;
-  if (!multiplayer.hostConnection || !multiplayer.hostConnection.open) { say("Not connected to the host."); return true; }
-  mpSend(multiplayer.hostConnection, { type: "actionRequest", action, x, y, z, blockType });
-  return true;
-}
-function mpBroadcastHostAction(action, x, y, z, blockType = "") {
-  if (multiplayer.role !== "host") return;
-  mpBroadcast({ type: "worldAction", action, x, y, z, blockType, actor: multiplayer.localPeerId });
-}
-$("multiplayer-open").addEventListener("click", () => {
-  $("main-menu").classList.add("hidden"); $("multiplayer-menu").classList.remove("hidden");
-  mpLobbyStatus("Host a new shared world or join with a room code.");
-});
-$("mp-back").addEventListener("click", () => {
-  $("multiplayer-menu").classList.add("hidden"); $("main-menu").classList.remove("hidden");
-});
-$("mp-host").addEventListener("click", () => {
-  $("multiplayer-menu").classList.add("hidden"); $("main-menu").classList.remove("hidden");
-  newWorld(); mpStartHosting();
-});
-$("mp-join").addEventListener("click", mpStartJoining);
-$("mp-join-code").addEventListener("keydown", event => { if (event.key === "Enter") mpStartJoining(); });
-async function mpCopyRoomCode() {
-  if (!multiplayer.roomId) return;
-  try {
-    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(multiplayer.roomId);
-    else {
-      const field = document.createElement("textarea"); field.value = multiplayer.roomId; field.style.position = "fixed"; field.style.opacity = "0"; document.body.appendChild(field); field.select();
-      const copied = document.execCommand("copy"); field.remove(); if (!copied) throw new Error("Clipboard unavailable");
-    }
-    say("Room code copied!");
-  } catch (error) { say("Copy failed. Select the room code and copy it manually."); }
-}
-$("mp-copy-room").addEventListener("click", mpCopyRoomCode);
-$("mp-leave").addEventListener("click", () => {
-  if (multiplayer.role === "host") mpBroadcast({ type: "hostClosing" });
-  mpCleanup(false);
-});
-$("mp-leave-pause").addEventListener("click", () => {
-  if (multiplayer.role === "host") mpBroadcast({ type: "hostClosing" });
-  mpCleanup(false); goToMainMenu();
-});
-
-function updateHotbar() {
-  const bar = $("hotbar"); bar.innerHTML = "";
-  blockTypes.forEach((type, i) => {
-    const el = document.createElement("button");
-    el.type = "button"; el.className = "slot" + (i === selected ? " selected" : "");
-    el.setAttribute("aria-label", `${i + 1}: ${type}, ${inventory[type] || 0}`);
-    el.innerHTML = `<span class="keycap">${i + 1}</span><span>${blockIcons[type]}</span><small class="count">${inventory[type] || 0}</small>`;
-    el.title = `${i + 1}: ${type}`;
-    el.addEventListener("click", () => { selected = i; updateHotbar(); });
-    bar.appendChild(el);
-  });
-}
-function updateInventory() {
-  const items = $("items"); items.innerHTML = "";
-  Object.entries(inventory).forEach(([type, count]) => {
-    const item = document.createElement("div"); item.className = "item";
-    item.innerHTML = `<b>${blockIcons[type] || "⛏️"} ${count}</b><span>${type}</span>`;
-    items.appendChild(item);
-  });
-  updateHotbar();
-}
-function toggleInventory() {
-  if (!playing) return;
-  inventoryOpen = !inventoryOpen;
-  $("inventory").style.display = inventoryOpen ? "block" : "none";
-  if (inventoryOpen) { updateInventory(); if (document.pointerLockElement) document.exitPointerLock(); }
-  else if (!isTouchDevice()) renderer.domElement.requestPointerLock?.();
-}
-function isTouchDevice() { return window.matchMedia("(pointer: coarse)").matches; }
-$("closeInventory").addEventListener("click", toggleInventory);
-$("craftPlanks").addEventListener("click", () => {
-  if (inventory.wood < 1) return say("You need 1 wood.");
-  inventory.wood--; inventory.planks += 4; updateInventory(); scheduleSave(); say("Crafted 4 planks!");
-});
-$("craftBricks").addEventListener("click", () => {
-  if (inventory.stone < 4) return say("You need 4 stone.");
-  inventory.stone -= 4; inventory.brick += 4; updateInventory(); scheduleSave(); say("Crafted 4 stone bricks!");
-});
-
-function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveWorld, 450); }
-function saveWorld() {
-  const data = {
-    version: 14, seed: worldSeed, time: worldTime, day: dayNumber, worldTitle,
-    player: { x: player.x, y: player.y, z: player.z, yaw: player.yaw, pitch: player.pitch },
-    inventory: { ...inventory },
-    blocks: [...blocks.values()].map(b => [b.x, b.y, b.z, b.type])
-  };
-  try { localStorage.setItem("blockworld_v14", JSON.stringify(data)); return true; }
-  catch (error) { say("Could not save this world in the browser."); console.warn("Save failed:", error); return false; }
-}
-function loadWorld() {
-  let raw = null; let storageKey = "blockworld_v14";
-  try {
-    raw = localStorage.getItem("blockworld_v14");
-    if (!raw) { raw = localStorage.getItem("blockworld_v13"); storageKey = "blockworld_v13"; }
-    if (!raw) { say("No saved world found."); return false; }
-    const data = JSON.parse(raw);
-    if (!data || !Array.isArray(data.blocks)) throw new Error("Save data is incomplete.");
-    clearWorld(); worldSeed = Number.isFinite(data.seed) ? data.seed : worldSeed;
-    worldTime = Number.isFinite(data.time) ? data.time : 0.22;
-    dayNumber = Number.isFinite(data.day) ? data.day : 1;
-    worldTitle = typeof data.worldTitle === "string" ? data.worldTitle : ($("name").value.trim() || "My World");
-    Object.keys(inventory).forEach(type => { inventory[type] = 0; });
-    Object.entries(data.inventory || {}).forEach(([type, count]) => { if (type in inventory && Number.isFinite(count)) inventory[type] = Math.max(0, Math.floor(count)); });
-    if (inventory.stone === 0 && !data.inventory) inventory.stone = 12;
-    for (const block of data.blocks) {
-      if (!Array.isArray(block) || block.length < 4) continue;
-      const type = block[3];
-      if (mats[type]) addBlock(block[0], block[1], block[2], type, false, false);
-      else if (type === "coal" || type === "iron") { /* v1.3 ore inventory items are handled by the save data */ }
-    }
-    if (data.player && typeof data.player === "object") Object.assign(player, data.player);
-    rebuildAllBatches(); buildWater(); updateInventory();
-    $("name").value = worldTitle;
-    if (storageKey === "blockworld_v13") say("Your v1.3 world was loaded. It will save as v1.4.");
-    else say("Saved world loaded!");
-    scheduleSave(); return true;
-  } catch (error) { console.error("World load failed:", error); say("That saved world could not be loaded."); return false; }
-}
-
-function resetInventory() { Object.keys(inventory).forEach(type => inventory[type] = 0); inventory.stone = 12; }
-function setWorldTitle() {
-  const value = $("name").value.trim().slice(0, 24);
-  worldTitle = value || "My World"; $("worldName").textContent = worldTitle;
-}
-function startGame() {
-  setWorldTitle();
-  $("menu").classList.add("hidden");
-  $("main-menu").classList.add("hidden"); $("pause-menu").classList.add("hidden");
-  playing = true; inventoryOpen = false; $("inventory").style.display = "none";
-  camera.position.set(player.x, player.y, player.z);
-  camera.rotation.order = "YXZ"; camera.rotation.y = player.yaw || 0; camera.rotation.x = player.pitch || 0;
-  if (!isTouchDevice()) renderer.domElement.requestPointerLock?.();
-}function newWorld() {
+function newWorld() {
   worldSeed = (Math.random() * 999999) | 0; worldTime = 0.22; dayNumber = 1;
   resetInventory(); setWorldTitle(); generateWorld(); startGame(); say("A new world is ready!");
 }
@@ -1383,14 +1098,12 @@ renderer.domElement.addEventListener("pointercancel", () => touchLook = null);
 
 document.addEventListener("keydown", event => {
   if (mpChat.open) {
-    if (event.code === "Escape") { event.preventDefault(); mpChatToggle(false); return; }
-    if (event.target === $("mp-chat-input")) {
-      if (event.key === "Enter") { event.preventDefault(); mpChatSend(); }
-      return;
-    }
+    if (event.code === "Escape") { event.preventDefault(); mpChatToggle(false); }
     return;
   }
-  if (event.code === "KeyT" && multiplayer.role !== "offline" && !event.repeat) { event.preventDefault(); mpChatToggle(true); return; }
+  if (event.code === "KeyT" && multiplayer.role !== "offline" && !event.repeat) {
+    event.preventDefault(); mpChatToggle(true); return;
+  }
   keys[event.code] = true;
   if (event.code === "KeyE" && playing) { event.preventDefault(); toggleInventory(); }
   if (event.code === "Escape" && playing) { pauseGame(); return; }
@@ -1402,7 +1115,6 @@ document.addEventListener("keydown", event => {
 document.addEventListener("keyup", event => { keys[event.code] = false; });
 document.addEventListener("contextmenu", event => event.preventDefault());
 window.addEventListener("blur", () => { Object.keys(keys).forEach(code => keys[code] = false); });
-
 // On-screen controls make basic movement and building possible on touch devices.
 document.querySelectorAll("[data-move]").forEach(button => {
   const code = button.getAttribute("data-move");
@@ -1460,7 +1172,7 @@ renderer.domElement.addEventListener("mousedown", event => {
     if (removeBlock(block.x, block.y, block.z, true)) mpBroadcastHostAction("remove", block.x, block.y, block.z);
   } else if (event.button === 2) {
     const normal = target.hit.face.normal.clone().transformDirection(target.hit.object.matrixWorld);
-    const x = block.x + Math.round(normal.x), y = block.y + Math.round(normal.y), z = block.z + Math.round(normal.z);
+        const x = block.x + Math.round(normal.x), y = block.y + Math.round(normal.y), z = block.z + Math.round(normal.z);
     const type = blockTypes[selected];
     if ((inventory[type] || 0) < 1) { say("You don't have that block."); return; }
     if (Math.abs(x - player.x) < 0.85 && Math.abs(z - player.z) < 0.85 && Math.abs(y - player.y) < 1.8) return;
@@ -1573,3 +1285,4 @@ if (!window.Peer) mpLobbyStatus("Multiplayer library could not be reached. Check
 </script>
 </body>
 </html>
+#mp-hud{position:fixed;z-index:6;top:66px;left:14px;max-width:min(440px,calc(100vw - 28px));padding:9px 11px;border:1px solid #ffffff2b;border-radius:12px;background:rgba(5,18,29,.78);backdrop-filter:blur(12px);box-shadow:0 8px 28px #0004;color:#effff6;font-size:12px;pointer-events:auto;text-shadow:none}
