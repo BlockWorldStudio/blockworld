@@ -1,500 +1,151 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BlockWorld v1.3</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#102638">
+<title>BlockWorld Studio — v1.4</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#87ceeb;font-family:Arial,sans-serif}
-canvas{display:block}
-#hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:1px 2px 3px #000}
-#top{position:absolute;top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap}
-.pill{background:#101820bb;padding:9px 12px;border-radius:9px}
-#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:25px}
-#hotbar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto}
-.slot{width:52px;height:52px;background:#101820dd;border:2px solid #777;border-radius:7px;color:white;display:grid;place-items:center;position:relative;cursor:pointer;font-size:23px}
-.slot.selected{border:3px solid #fff;box-shadow:0 0 0 2px #55d65b}
-.count{position:absolute;right:4px;bottom:2px;font-size:11px}
-#help{position:absolute;right:12px;bottom:90px;background:#101820bb;padding:12px;border-radius:8px;font-size:12px;line-height:1.6}
-#toast{position:absolute;top:65px;left:50%;transform:translateX(-50%);background:#111c;padding:9px 15px;border-radius:8px;opacity:0;transition:.2s}
-#menu{position:fixed;inset:0;background:#061522bb;display:grid;place-items:center;z-index:5;color:white}
-.panel{background:#101820f2;border:1px solid #ffffff33;border-radius:18px;padding:28px;width:min(520px,92vw);text-align:center}
-h1{font-size:42px;margin:0 0 8px;letter-spacing:2px}
-button,input{padding:11px 15px;border:0;border-radius:8px;margin:5px;font-size:15px}
-button{background:#4ca548;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#40505c}
-input{background:#263541;color:white;border:1px solid #71808a}
-#inventory{display:none;position:fixed;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,94vw);background:#101820f2;color:white;padding:20px;border:1px solid #fff5;border-radius:14px;pointer-events:auto}
-#inventory h2{margin-top:0}
-#items{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.item{background:#263541;padding:12px;border-radius:7px;text-align:center}
-#craft{margin-top:12px}
-@media(max-width:650px){#help{display:none}.slot{width:42px;height:42px;font-size:18px}}
+:root{color-scheme:dark;--glass:rgba(9,22,34,.76);--line:rgba(255,255,255,.16);--mint:#76f0ae;--blue:#6bd4ff;--text:#f4fbff}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#83c9e9;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text)}
+canvas{display:block;touch-action:none}button,input{font:inherit}button{border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,#39a96b,#23865c);color:#fff;font-weight:800;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.2);transition:transform .16s,filter .16s,box-shadow .16s}button:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 10px 26px #0005}button:active{transform:translateY(1px)}button.secondary{background:linear-gradient(135deg,#304c61,#20394e)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+input{width:100%;padding:12px 14px;margin:7px 0;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(4,15,24,.7);color:white;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6bd4ff22}
+#hud{position:fixed;inset:0;z-index:2;color:white;pointer-events:none;text-shadow:0 2px 5px #000b}
+#top{position:absolute;top:14px;left:14px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 90px)}.pill{padding:9px 13px;border:1px solid #ffffff24;border-radius:12px;background:rgba(7,22,35,.62);backdrop-filter:blur(12px);box-shadow:0 6px 24px #0002;font-size:13px}.brand-pill{font-weight:900;letter-spacing:.08em;color:#eafff3}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:300;color:white;text-shadow:0 0 8px #000,0 0 14px #fff8}
+#toast{position:absolute;top:76px;left:50%;transform:translateX(-50%) translateY(-8px);padding:10px 16px;border:1px solid #ffffff25;border-radius:12px;background:rgba(5,18,29,.82);backdrop-filter:blur(12px);opacity:0;transition:.22s;white-space:nowrap;font-size:13px}
+#hotbar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto;padding:7px;border:1px solid #ffffff2b;border-radius:16px;background:rgba(5,17,28,.62);backdrop-filter:blur(12px);box-shadow:0 12px 40px #0005;max-width:calc(100vw - 18px)}
+.slot{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;position:relative;border:2px solid #ffffff45;border-radius:10px;background:linear-gradient(145deg,#ffffff22,#0006);color:white;cursor:pointer;font-size:22px;text-shadow:0 2px 4px #000}.slot.selected{border:2px solid #b8ffd0;box-shadow:0 0 0 2px #37d97888,0 0 18px #49ee8b55;background:linear-gradient(145deg,#5fe79c55,#133d2c99)}.slot .count{position:absolute;right:5px;bottom:2px;font-size:11px;font-weight:800}.slot .keycap{position:absolute;left:5px;top:2px;font-size:9px;color:#ffffffb5}
+#help{position:absolute;right:14px;bottom:94px;padding:12px 14px;border:1px solid #ffffff25;border-radius:13px;background:rgba(5,17,28,.62);backdrop-filter:blur(12px);font-size:12px;line-height:1.75;color:#effaff}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 35%,rgba(22,79,94,.24),rgba(1,9,18,.78)),linear-gradient(135deg,rgba(3,17,28,.78),rgba(9,31,43,.64));backdrop-filter:blur(7px);z-index:10}
+.panel{width:min(550px,94vw);padding:30px;border:1px solid rgba(255,255,255,.18);border-radius:24px;text-align:center;background:linear-gradient(145deg,rgba(17,39,54,.96),rgba(7,21,33,.97));box-shadow:0 25px 90px #0009, inset 0 1px #ffffff18;position:relative;overflow:hidden}.panel:before{content:"";position:absolute;inset:-2px auto auto 15%;width:70%;height:2px;background:linear-gradient(90deg,transparent,#83f3ba,transparent);filter:blur(1px)}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--mint)}h1{margin:7px 0 10px;font-size:clamp(38px,8vw,58px);line-height:1;font-weight:1000;letter-spacing:.07em;text-shadow:0 5px 25px #0008;background:linear-gradient(180deg,#fff,#9eeac4);background-clip:text;color:transparent}h2{margin:0 0 12px}.subtitle{color:#c6d9e5;line-height:1.55;margin:0 auto 20px;max-width:390px}.button-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:12px}.button-row button{min-width:135px}.fineprint{font-size:11px;color:#9bb1c0;margin-top:17px;line-height:1.5}
+#inventory{display:none;position:fixed;z-index:8;top:50%;left:50%;transform:translate(-50%,-50%);width:min(510px,94vw);max-height:82vh;overflow:auto;padding:22px;border:1px solid #ffffff30;border-radius:20px;background:linear-gradient(145deg,rgba(17,39,54,.98),rgba(5,18,29,.98));box-shadow:0 24px 90px #0009;pointer-events:auto}#inventory h2{margin:0 0 6px}#inventory .sub{font-size:12px;color:#a9c0cf;margin:0 0 15px}#items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.item{min-height:62px;display:grid;align-content:center;gap:4px;padding:9px 5px;border:1px solid #ffffff17;border-radius:11px;text-align:center;background:linear-gradient(145deg,#ffffff13,#ffffff06);font-size:12px}.item b{font-size:14px;color:#fff}.item span{font-size:10px;color:#b8cfdb;text-transform:capitalize}#craft{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}#craft button{flex:1;min-width:145px;font-size:12px;padding:10px}
+#bw-auth{z-index:30}#bw-auth-card{width:min(390px,94vw)}#bw-auth-card h2{font-size:26px;margin:8px 0}#bw-auth-card p{color:#b9cad7;font-size:13px}#bw-auth button{width:100%;margin-top:8px}#bw-auth button.google{background:linear-gradient(135deg,#fff,#dce9f1);color:#1d2b37}#bw-auth-message{min-height:20px;margin-top:12px;color:#ffd27a;font-size:12px;overflow-wrap:anywhere}
+#bw-user{position:fixed;z-index:5;top:14px;right:14px;display:flex;align-items:center;gap:9px;pointer-events:auto;padding:7px 9px 7px 12px;border:1px solid #ffffff28;border-radius:14px;background:rgba(7,22,35,.7);backdrop-filter:blur(12px);box-shadow:0 8px 25px #0003;font-size:12px}#bw-user button{padding:7px 10px;font-size:11px;border-radius:9px}
+#touch-controls{display:none;position:fixed;z-index:4;inset:auto 10px 80px 10px;pointer-events:none;justify-content:space-between;align-items:end;text-shadow:none}#move-pad{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px;gap:4px;pointer-events:auto}#move-pad button,#action-pad button{min-width:0;width:46px;height:46px;padding:0;border-radius:14px;background:rgba(7,23,36,.72);border:1px solid #ffffff4a;backdrop-filter:blur(8px);font-size:16px;touch-action:none;user-select:none}#move-pad button:nth-child(1){grid-column:2}#move-pad button:nth-child(2){grid-column:1;grid-row:2}#move-pad button:nth-child(3){grid-column:2;grid-row:2}#move-pad button:nth-child(4){grid-column:3;grid-row:2}#action-pad{display:grid;grid-template-columns:repeat(2,48px);gap:5px;pointer-events:auto}#action-pad button{font-size:11px;font-weight:900}#welcome{z-index:25}#welcome .panel{width:min(470px,94vw)}.welcome-mark{width:76px;height:76px;margin:0 auto 16px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#7df2b2,#16875d);font-size:38px;box-shadow:0 14px 40px #39d78a44}.welcome-note{font-size:15px;color:#c8dce7;line-height:1.6}
+#multiplayer-menu .subtitle{margin-bottom:12px}
+#mp-lobby-status{min-height:22px;margin:12px 0;color:#bde8d2;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#mp-room-code{display:block;padding:11px 12px;margin:10px 0;border:1px dashed #8adbb5;border-radius:10px;background:#061722;color:#c9ffe0;font:700 13px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+#mp-hud{position:fixed;z-index:6;top:66px;left:14px;max-width:min(440px,calc(100vw - 28px));padding:9px 11px;border:1px solid #ffffff2b;border-radius:12px;background:rgba(5,18,29,.78);backdrop-filter:blur(12px);box-shadow:0 8px 28px #0004;color:#effff6;font-size:12px;pointer-events:auto;text-shadow:none}
+#mp-hud-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#mp-hud button{padding:6px 9px;border-radius:8px;font-size:10px}
+#mp-hud-room{display:block;margin-top:5px;color:#b8d8ca;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+#mp-hud-note{display:block;margin-top:4px;color:#a8c0cf;font-size:10px}
+@media(max-width:700px){#mp-hud{top:62px;left:8px;padding:7px 9px;max-width:calc(100vw - 16px)}#mp-hud-room{max-width:calc(100vw - 36px)}}
+.hidden{display:none!important}
+@media (pointer:coarse) and (max-width:900px){#touch-controls{display:flex}}
+@media(max-width:700px){#top{top:8px;left:8px;gap:5px;max-width:calc(100vw - 16px)}.pill{font-size:10px;padding:7px 9px}.slot{width:39px;height:43px;flex-basis:39px;font-size:17px}.slot .keycap{font-size:8px}#hotbar{bottom:9px;gap:3px;padding:5px}.count{font-size:9px!important}#help{display:none}#bw-user{top:auto;bottom:70px;right:8px}.panel{padding:23px 18px}.button-row button{min-width:120px}#items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:390px){.slot{width:34px;flex-basis:34px;height:39px}.slot .count{right:2px;font-size:8px!important}#hotbar{gap:2px}}
 </style>
 </head>
 <body>
 <div id="hud">
  <div id="top">
-  <div class="pill"><b>🌍 BLOCKWORLD v1.3</b></div>
-  <div class="pill">Day <span id="day">1</span></div>
-  <div class="pill">Time <span id="clock">Day</span></div>
-  <div class="pill">World <span id="worldName">My World</span></div>
+  <div class="pill brand-pill">✦ BLOCKWORLD STUDIO · v1.4</div>
+  <div class="pill">DAY <b id="day">1</b></div>
+  <div class="pill">TIME <b id="clock">Day</b></div>
+  <div class="pill">WORLD <b id="worldName">My World</b></div>
  </div>
  <div id="crosshair">+</div>
- <div id="toast"></div>
- <div id="hotbar"></div>
- <div id="help">
-  WASD — Move<br>
-  Mouse — Look<br>
-  Space — Jump<br>
-  Shift — Sprint<br>
-  Left click — Mine<br>
-  Right click — Place<br>
-  1–8 — Select block<br>
-  E — Inventory / Craft<br>
-  Esc — Pause
- </div>
+ <div id="toast" role="status" aria-live="polite"></div>
+ <div id="hotbar" aria-label="Hotbar"></div>
+ <div id="help">WASD · Move &nbsp; Mouse · Look<br>Space · Jump &nbsp; Shift · Sprint<br>Left click · Mine<br>Right click · Place block<br>1–8 · Select block &nbsp; E · Inventory<br>Esc · Pause</div>
+</div>
+<div id="mp-hud" class="hidden" aria-live="polite">
+ <div id="mp-hud-top"><b id="mp-hud-status">MULTIPLAYER</b><button id="mp-copy-room" class="secondary" type="button">COPY ROOM CODE</button><button id="mp-leave" class="secondary" type="button">LEAVE</button></div>
+ <span id="mp-hud-room"></span><span id="mp-hud-note">Share the room code only with people you want to invite.</span>
 </div>
 
-<div id="menu">
- <div class="panel">
+<div id="bw-user" class="hidden">
+ <span id="bw-user-name">Player</span>
+ <button id="bw-logout" class="secondary" type="button">Log out</button>
+</div>
+
+<div id="menu" class="overlay">
+ <section class="panel" id="main-menu">
+  <div class="eyebrow">A world made by you</div>
   <h1>BLOCKWORLD</h1>
-  <p>Explore, mine, craft and build your own world.</p>
-  <input id="name" maxlength="20" placeholder="World name" value="My World">
-  <p><button id="play">PLAY WORLD</button></p>
-  <button class="secondary" id="load">LOAD SAVED WORLD</button>
-  <button class="secondary" id="new">NEW WORLD</button>
-  <p style="font-size:12px;color:#bdcbd4">Click Play, then click the game to capture your mouse.</p>
+  <p class="subtitle">Explore wild landscapes, mine rare materials, craft new blocks and build something amazing.</p>
+  <input id="name" maxlength="24" placeholder="World name" value="My World" aria-label="World name">
+  <div class="button-row"><button id="play" type="button">CREATE & PLAY</button><button id="load" class="secondary" type="button">LOAD SAVED WORLD</button></div>
+  <div class="button-row"><button id="new" class="secondary" type="button">NEW WORLD</button><button id="multiplayer-open" class="secondary" type="button">MULTIPLAYER</button></div>
+  <p class="fineprint">Desktop: click to capture your mouse · Press Esc to pause.<br>World saves stay in this browser.</p>
+ </section>
+ <section class="panel hidden" id="multiplayer-menu">
+  <div class="eyebrow">Build together</div><h2>Multiplayer world</h2>
+  <p class="subtitle">Host a new world and share its room code, or enter a friend's code to join. Up to 6 players per room.</p>
+  <div class="button-row"><button id="mp-host" type="button">HOST A NEW WORLD</button></div>
+  <div style="height:1px;background:#ffffff22;margin:18px 0"></div>
+  <input id="mp-join-code" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Enter host room code" aria-label="Host room code">
+  <div class="button-row"><button id="mp-join" type="button">JOIN WORLD</button></div>
+  <div id="mp-lobby-status" role="status" aria-live="polite">Peer-to-peer multiplayer · Free hosted signaling</div>
+  <div class="button-row"><button id="mp-back" class="secondary" type="button">BACK</button></div>
+  <p class="fineprint">The host's browser must stay open. Room codes act like invitations, so only share them with people you trust. A stable internet connection is required.</p>
+ </section>
+ <section class="panel hidden" id="pause-menu">
+  <div class="eyebrow">Take a breather</div><h2>World paused</h2>
+  <p class="subtitle">Your world is safe. Save before you leave.</p>
+  <div class="button-row"><button id="resume" type="button">RESUME</button><button id="save" class="secondary" type="button">SAVE WORLD</button></div>
+  <div class="button-row"><button id="back-to-title" class="secondary" type="button">MAIN MENU</button><button id="mp-leave-pause" class="secondary hidden" type="button">LEAVE MULTIPLAYER</button></div>
+ </section>
+</div>
+
+<div id="touch-controls" aria-label="Touch controls">
+ <div id="move-pad">
+  <button type="button" data-move="KeyW" aria-label="Move forward">▲</button>
+  <button type="button" data-move="KeyA" aria-label="Move left">◀</button>
+  <button type="button" data-move="KeyS" aria-label="Move backward">▼</button>
+  <button type="button" data-move="KeyD" aria-label="Move right">▶</button>
+ </div>
+ <div id="action-pad">
+  <button type="button" id="touch-jump" aria-label="Jump">JUMP</button>
+  <button type="button" id="touch-mine" aria-label="Mine block">⛏</button>
+  <button type="button" id="touch-place" aria-label="Place block">▣</button>
+  <button type="button" id="touch-inventory" aria-label="Open inventory">BAG</button>
  </div>
 </div>
 
 <div id="inventory">
- <h2>Inventory & Crafting</h2>
+ <h2>Inventory & Crafting</h2><p class="sub">Collected resources and quick recipes.</p>
  <div id="items"></div>
  <div id="craft">
-  <button id="craftPlanks">Craft 4 planks (1 wood)</button>
-  <button id="craftBricks">Craft 4 stone bricks (4 stone)</button>
-  <button class="secondary" id="closeInventory">Close (E)</button>
+  <button id="craftPlanks" type="button">Craft 4 planks · 1 wood</button>
+  <button id="craftBricks" type="button">Craft 4 stone bricks · 4 stone</button>
+  <button id="closeInventory" class="secondary" type="button">Close inventory · E</button>
  </div>
 </div>
 
-<script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js";
+<div id="bw-auth" class="overlay">
+ <section class="panel" id="bw-auth-card">
+  <div class="eyebrow">Your adventure awaits</div><h2>🌍 BlockWorld account</h2>
+  <p>Sign in or create your player account to enter the world.</p>
+  <input id="bw-username" maxlength="20" autocomplete="nickname" placeholder="Username (new accounts)">
+  <input id="bw-email" type="email" autocomplete="email" placeholder="Email address">
+  <input id="bw-password" type="password" autocomplete="current-password" placeholder="Password">
+  <button id="bw-signup" type="button">Create account</button>
+  <button id="bw-login" type="button" class="secondary">Log in</button>
+  <button id="bw-google" type="button" class="google">Continue with Google</button>
+  <div id="bw-auth-message" role="status" aria-live="polite"></div>
+ </section>
+</div>
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x8bcdf0);
-scene.fog = new THREE.Fog(0x8bcdf0, 35, 105);
+<div id="welcome" class="overlay hidden">
+ <section class="panel">
+  <div class="welcome-mark">🌍</div>
+  <div class="eyebrow">BlockWorld Studio</div>
+  <h2 style="font-size:30px;margin:9px 0 10px">Welcome to BlockWorld!</h2>
+  <p class="welcome-note">Your adventure starts here. Build, explore and create a world that's yours.</p>
+  <button id="welcome-play" type="button" style="width:100%;margin-top:12px">LET'S PLAY</button>
+  <p class="fineprint">This welcome message appears once for this account in this browser.</p>
+ </section>
+</div>
 
-const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,180);
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-document.body.appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(0xcceaff,0x536044,1.35));
-const sun = new THREE.DirectionalLight(0xfff2d1,2);
-sun.position.set(35,55,20);
-sun.castShadow = true;
-sun.shadow.mapSize.set(1024,1024);
-sun.shadow.camera.left=-45;
-sun.shadow.camera.right=45;
-sun.shadow.camera.top=45;
-sun.shadow.camera.bottom=-45;
-scene.add(sun);
-
-const cube = new THREE.BoxGeometry(1,1,1);
-const mats = {
- grass:new THREE.MeshStandardMaterial({color:0x5caa42,roughness:1}),
- dirt:new THREE.MeshStandardMaterial({color:0x79502f,roughness:1}),
- stone:new THREE.MeshStandardMaterial({color:0x85898c,roughness:1}),
- sand:new THREE.MeshStandardMaterial({color:0xd8c17e,roughness:1}),
- wood:new THREE.MeshStandardMaterial({color:0x87552d,roughness:1}),
- leaves:new THREE.MeshStandardMaterial({color:0x328744,roughness:1}),
- snow:new THREE.MeshStandardMaterial({color:0xe9f3f5,roughness:1}),
- water:new THREE.MeshStandardMaterial({color:0x328bc4,transparent:true,opacity:.65}),
- coal:new THREE.MeshStandardMaterial({color:0x34383b,roughness:1}),
- iron:new THREE.MeshStandardMaterial({color:0xb4a99a,roughness:1}),
- planks:new THREE.MeshStandardMaterial({color:0xb27b43,roughness:1}),
- brick:new THREE.MeshStandardMaterial({color:0x999b9d,roughness:1})
-};
-
-const blockTypes=["grass","dirt","stone","wood","leaves","sand","planks","brick"];
-const icons={grass:"🟩",dirt:"🟫",stone:"⬜",wood:"🪵",leaves:"🌿",sand:"🟨",planks:"🟧",brick:"🧱"};
-const inventory={grass:0,dirt:0,stone:12,wood:0,leaves:0,sand:0,planks:0,brick:0,coal:0,iron:0};
-const blocks=new Map();
-const meshes=new Map();
-let selected=0;
-let worldSeed=Math.random()*999999|0;
-let worldTime=.22;
-let dayNumber=1;
-let playing=false;
-let inventoryOpen=false;
-let velocityY=0;
-let onGround=false;
-const keys={};
-const raycaster=new THREE.Raycaster();
-const center=new THREE.Vector2(0,0);
-const player={x:0,y:8,z:0,yaw:0,pitch:0};
-const toastEl=document.getElementById("toast");
-
-function key(x,y,z){return `${x},${y},${z}`}
-function hash(x,z){let n=Math.sin((x+worldSeed)*127.1+(z-worldSeed)*311.7)*43758.5453;return n-Math.floor(n)}
-function heightAt(x,z){return Math.floor(5+Math.sin(x*.22)*2+Math.cos(z*.19)*2+Math.sin((x+z)*.12)*1.5)}
-function say(t){toastEl.textContent=t;toastEl.style.opacity=1;clearTimeout(say.timer);say.timer=setTimeout(()=>toastEl.style.opacity=0,1700)}
-
-function addBlock(x,y,z,type,save=true){
- const k=key(x,y,z);
- if(blocks.has(k))return;
- const mesh=new THREE.Mesh(cube,mats[type]||mats.stone);
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
- mesh.userData={x,y,z,type};
- scene.add(mesh);
- blocks.set(k,mesh);
- if(save) scheduleSave();
-}
-function removeBlock(x,y,z,collect=true){
- const k=key(x,y,z),mesh=blocks.get(k);
- if(!mesh)return;
- scene.remove(mesh);
- blocks.delete(k);
- if(collect && mesh.userData.type in inventory){
-  inventory[mesh.userData.type]++;
-  updateInventory();
- }
- scheduleSave();
-}
-function clearWorld(){
- for(const mesh of blocks.values())scene.remove(mesh);
- blocks.clear();
-}
-function generateWorld(){
- clearWorld();
- for(let x=-18;x<=18;x++){
-  for(let z=-18;z<=18;z++){
-   const h=heightAt(x,z);
-   const biome=hash(Math.floor(x/5),Math.floor(z/5));
-   const top=biome>.83?"snow":biome<.18?"sand":"grass";
-   for(let y=0;y<=h;y++){
-    if(y<h-2 && hash(x*3+y,z*3)>.84)continue;
-    let type=y===h?top:(y>h-3?"dirt":"stone");
-    if(type==="stone" && y<h-2){
-     const ore=hash(x*7+y*2,z*9-y);
-     if(ore>.965)type="iron";
-     else if(ore>.925)type="coal";
-    }
-    addBlock(x,y,z,type,false);
-   }
-   if(top==="grass" && hash(x+91,z+13)>.965){
-    for(let y=1;y<=3;y++)addBlock(x,h+y,z,"wood",false);
-    for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=2;dy<=4;dy++){
-     if(Math.abs(dx)+Math.abs(dz)+Math.abs(dy-3)<5 && !blocks.has(key(x+dx,h+dy,z+dz)))
-      addBlock(x+dx,h+dy,z+dz,"leaves",false);
-    }
-   }
-  }
- }
- // Water in low areas
- for(let x=-18;x<=18;x++)for(let z=-18;z<=18;z++){
-  if(heightAt(x,z)<=3){
-   const water=new THREE.Mesh(new THREE.BoxGeometry(1,.12,1),mats.water);
-   water.position.set(x,3.45,z);scene.add(water);
-  }
- }
- player.x=0;player.z=0;player.y=heightAt(0,0)+2;
- scheduleSave();
-}
-
-function updateHotbar(){
- const bar=document.getElementById("hotbar");bar.innerHTML="";
- blockTypes.forEach((type,i)=>{
-  const el=document.createElement("div");
-  el.className="slot"+(i===selected?" selected":"");
-  el.innerHTML=`<span>${icons[type]}</span><small class="count">${inventory[type]||0}</small>`;
-  el.title=`${i+1}: ${type}`;
-  el.onclick=()=>{selected=i;updateHotbar()};
-  bar.appendChild(el);
- });
-}
-function updateInventory(){
- const el=document.getElementById("items");el.innerHTML="";
- Object.entries(inventory).forEach(([type,count])=>{
-  const item=document.createElement("div");item.className="item";
-  item.textContent=`${icons[type]||"⛏️"} ${type}: ${count}`;
-  el.appendChild(item);
- });
- updateHotbar();
-}
-function toggleInventory(){
- inventoryOpen=!inventoryOpen;
- document.getElementById("inventory").style.display=inventoryOpen?"block":"none";
- if(inventoryOpen)updateInventory();
- if(document.pointerLockElement)document.exitPointerLock();
-}
-document.getElementById("closeInventory").onclick=toggleInventory;
-document.getElementById("craftPlanks").onclick=()=>{
- if(inventory.wood<1){say("You need 1 wood.");return}
- inventory.wood--;inventory.planks+=4;updateInventory();scheduleSave();say("Crafted 4 planks!");
-};
-document.getElementById("craftBricks").onclick=()=>{
- if(inventory.stone<4){say("You need 4 stone.");return}
- inventory.stone-=4;inventory.brick+=4;updateInventory();scheduleSave();say("Crafted 4 stone bricks!");
-};
-
-let saveTimer;
-function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveWorld,400)}
-function saveWorld(){
- const data={
-  seed:worldSeed,time:worldTime,day:dayNumber,
-  player:{x:player.x,y:player.y,z:player.z},
-  inventory,
-  blocks:[...blocks.values()].map(m=>[m.userData.x,m.userData.y,m.userData.z,m.userData.type])
- };
- try{localStorage.setItem("blockworld_v13",JSON.stringify(data));}
- catch(e){say("Could not save world in this browser.");}
-}
-function loadWorld(){
- try{
-  const raw=localStorage.getItem("blockworld_v13");
-  if(!raw){say("No saved world found.");return false}
-  const data=JSON.parse(raw);
-  clearWorld();worldSeed=data.seed||worldSeed;
-  worldTime=data.time??.22;dayNumber=data.day||1;
-  Object.assign(inventory,data.inventory||{});
-  for(const b of data.blocks||[])addBlock(b[0],b[1],b[2],b[3],false);
-  if(data.player)Object.assign(player,data.player);
-  updateInventory();say("Saved world loaded!");return true;
- }catch(e){say("Save could not be loaded.");return false}
-}
-
-function start(){
- document.getElementById("menu").style.display="none";
- playing=true;
- document.getElementById("worldName").textContent=document.getElementById("name").value||"My World";
- renderer.domElement.requestPointerLock?.();
-}
-document.getElementById("play").onclick=()=>{
- worldSeed=Math.random()*999999|0;
- Object.keys(inventory).forEach(k=>inventory[k]=0);
- inventory.stone=12;
- generateWorld();start();
-};
-document.getElementById("new").onclick=()=>{
- worldSeed=Math.random()*999999|0;
- Object.keys(inventory).forEach(k=>inventory[k]=0);
- inventory.stone=12;
- generateWorld();start();
-};
-document.getElementById("load").onclick=()=>{if(loadWorld())start()};
-
-renderer.domElement.addEventListener("click",()=>{
- if(playing&&!inventoryOpen)renderer.domElement.requestPointerLock?.();
-});
-document.addEventListener("mousemove",e=>{
- if(document.pointerLockElement!==renderer.domElement)return;
- player.yaw-=e.movementX*.002;
- player.pitch-=e.movementY*.002;
- player.pitch=Math.max(-1.5,Math.min(1.5,player.pitch));
- camera.rotation.order="YXZ";
- camera.rotation.y=player.yaw;
- camera.rotation.x=player.pitch;
-});
-document.addEventListener("keydown",e=>{
- keys[e.code]=true;
- if(e.code==="KeyE"&&playing)toggleInventory();
- if(e.code==="Escape"&&playing&&!inventoryOpen){
-  document.getElementById("menu").style.display="grid";
-  playing=false;
- }
- if(e.code.startsWith("Digit")){
-  const n=Number(e.code.slice(5))-1;
-  if(n>=0&&n<8){selected=n;updateHotbar()}
- }
-});
-document.addEventListener("keyup",e=>keys[e.code]=false);
-document.addEventListener("contextmenu",e=>e.preventDefault());
-
-function targetBlock(){
- raycaster.setFromCamera(center,camera);
- const hits=raycaster.intersectObjects([...blocks.values()],false);
- return hits.find(h=>h.distance<6);
-}
-renderer.domElement.addEventListener("mousedown",e=>{
- if(!playing||inventoryOpen||document.pointerLockElement!==renderer.domElement)return;
- const hit=targetBlock();if(!hit)return;
- const p=hit.object.userData;
- if(e.button===0){
-  if(p.y<=0){say("The bottom layer cannot be mined.");return}
-  removeBlock(p.x,p.y,p.z,true);
- }else if(e.button===2){
-  const normal=hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
-  const x=p.x+Math.round(normal.x),y=p.y+Math.round(normal.y),z=p.z+Math.round(normal.z);
-  const type=blockTypes[selected];
-  if((inventory[type]||0)<1){say("You don't have that block.");return}
-  if(Math.abs(x-player.x)<1&&Math.abs(z-player.z)<1&&Math.abs(y-player.y)<2)return;
-  inventory[type]--;addBlock(x,y,z,type);updateInventory();
- }
-});
-document.addEventListener("wheel",e=>{
- if(!playing)return;
- selected=(selected+(e.deltaY>0?1:7))%8;updateHotbar();
-},{passive:true});
-
-function updatePlayer(dt){
- if(!playing||inventoryOpen)return;
- const speed=keys.ShiftLeft?9:5;
- const forward=new THREE.Vector3(-Math.sin(player.yaw),0,-Math.cos(player.yaw));
- const right=new THREE.Vector3(Math.cos(player.yaw),0,-Math.sin(player.yaw));
- const move=new THREE.Vector3();
- if(keys.KeyW)move.add(forward);
- if(keys.KeyS)move.sub(forward);
- if(keys.KeyD)move.add(right);
- if(keys.KeyA)move.sub(right);
- if(move.lengthSq())move.normalize().multiplyScalar(speed*dt);
- const nx=player.x+move.x,nz=player.z+move.z;
- const ground=heightAt(Math.round(nx),Math.round(nz))+1.75;
- if(nx>-19&&nx<19)player.x=nx;
- if(nz>-19&&nz<19)player.z=nz;
- if(keys.Space&&onGround){velocityY=7;onGround=false}
- velocityY-=19*dt;
- player.y+=velocityY*dt;
- if(player.y<ground){player.y=ground;velocityY=0;onGround=true}
- camera.position.set(player.x,player.y,player.z);
-}
-
-function updateDayNight(dt){
- worldTime+=dt/240;
- if(worldTime>=1){worldTime=0;dayNumber++}
- const angle=worldTime*Math.PI*2;
- const daylight=Math.max(0,Math.sin(angle));
- sun.position.set(Math.cos(angle)*45,Math.sin(angle)*55,20);
- sun.intensity=.12+daylight*2.0;
- scene.background.setRGB(.025+daylight*.5,.04+daylight*.72,.1+daylight*.85);
- scene.fog.color.copy(scene.background);
- document.getElementById("day").textContent=dayNumber;
- document.getElementById("clock").textContent=daylight>.35?"Day":"Night";
-}
-
-let last=performance.now();
-function animate(now){
- requestAnimationFrame(animate);
- const dt=Math.min((now-last)/1000,.04);last=now;
- updatePlayer(dt);
- updateDayNight(dt);
- renderer.render(scene,camera);
-}
-requestAnimationFrame(animate);
-
-addEventListener("resize",()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
-updateHotbar();
-updateInventory();
-</script>
-</body>
- 
-<!-- BLOCKWORLD FIREBASE LOGIN -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
-<style>
-#bw-auth {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: #101827;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Arial, sans-serif;
-}
-#bw-auth-card {
-  background: #202d40;
-  padding: 28px;
-  border-radius: 16px;
-  width: min(360px, 88vw);
-  text-align: center;
-  box-shadow: 0 10px 40px #0008;
-}
-#bw-auth input {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0;
-  border: 1px solid #52647c;
-  border-radius: 8px;
-  background: #111c2c;
-  color: white;
-}
-#bw-auth button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 9px;
-  border: 0;
-  border-radius: 8px;
-  background: #42a66b;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-#bw-auth button.google {
-  background: white;
-  color: #222;
-}
-#bw-auth-message {
-  min-height: 20px;
-  font-size: 13px;
-  color: #ffd27a;
-  margin-top: 12px;
-}
-#bw-user {
-  position: fixed;
-  z-index: 10000;
-  top: 10px;
-  right: 10px;
-  background: #202d40;
-  color: white;
-  padding: 10px;
-  border-radius: 8px;
-  font: 14px Arial;
-}
-#bw-user button {
-  margin-left: 8px;
-}
-</style>
-
-<div id="bw-auth">
-  <div id="bw-auth-card">
-    <h1>🌍 BlockWorld</h1>
-    <p>Sign in or create your player account</p>
-
-    <input id="bw-username" placeholder="Username (for new accounts)">
-    <input id="bw-email" type="email" placeholder="Email address">
-    <input id="bw-password" type="password" placeholder="Password">
-
-    <button onclick="bwSignup()">Create account</button>
-    <button onclick="bwLogin()">Log in</button>
-    <button class="google" onclick="bwGoogle()">Continue with Google</button>
-
-    <div id="bw-auth-message"></div>
-  </div>
-</div>
-
-<div id="bw-user" style="display:none">
-  <span id="bw-user-name"></span>
-  <button onclick="bwLogout()">Log out</button>
-</div>
-
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script>
+// Existing BlockWorld Firebase project and authentication providers are retained.
 const firebaseConfig = {
   apiKey: "AIzaSyD0Vgf1ISO5QU5akpySOLsMLCfkvUsP3gc",
   authDomain: "blockworld-51948.firebaseapp.com",
@@ -505,61 +156,1122 @@ const firebaseConfig = {
   measurementId: "G-W338E9HFL3"
 };
 
-firebase.initializeApp(firebaseConfig);
-const bwAuth = firebase.auth();
+const bwAuthScreen = document.getElementById("bw-auth");
+const bwUserBox = document.getElementById("bw-user");
+const bwAuthMessage = document.getElementById("bw-auth-message");
+const bwAuthButtons = ["bw-signup", "bw-login", "bw-google"].map(id => document.getElementById(id));
+let bwAuth = null;
+let bwAuthBusy = false;
 
-function bwMessage(message) {
-  document.getElementById("bw-auth-message").textContent = message;
+function bwMessage(message) { bwAuthMessage.textContent = message || ""; }
+function bwSetAuthBusy(busy) {
+  bwAuthBusy = busy;
+  bwAuthButtons.forEach(button => button.disabled = busy);
+}
+function bwWelcomeKey(uid) { return "bw_welcome_seen_" + uid; }
+function bwWelcomePendingKey(uid) { return "bw_welcome_pending_" + uid; }
+function bwShowWelcome(user) {
+  if (!user) return;
+  try {
+    if (localStorage.getItem(bwWelcomeKey(user.uid)) === "1") return;
+    localStorage.setItem(bwWelcomePendingKey(user.uid), "1");
+  } catch (error) { console.warn("Welcome state could not be checked or saved.", error); }
+  document.getElementById("welcome").classList.remove("hidden");
+  document.getElementById("welcome-play").onclick = () => {
+    try {
+      localStorage.setItem(bwWelcomeKey(user.uid), "1");
+      localStorage.removeItem(bwWelcomePendingKey(user.uid));
+    } catch (error) { console.warn("Welcome state could not be saved.", error); }
+    document.getElementById("welcome").classList.add("hidden");
+  };
 }
 
-function bwSignup() {
+async function bwSignup() {
+  if (bwAuthBusy) return;
   const username = document.getElementById("bw-username").value.trim();
   const email = document.getElementById("bw-email").value.trim();
   const password = document.getElementById("bw-password").value;
-
   if (!username) return bwMessage("Please enter a username.");
   if (username.length > 20) return bwMessage("Username must be 20 characters or fewer.");
-
-  bwAuth.createUserWithEmailAndPassword(email, password)
-    .then(result => result.user.updateProfile({displayName: username}))
-    .then(() => bwMessage("Account created!"))
-    .catch(error => bwMessage(error.message));
+  if (!email || !password) return bwMessage("Enter your email and password.");
+  bwSetAuthBusy(true); bwMessage("Creating your account...");
+  try {
+    const credential = await bwAuth.createUserWithEmailAndPassword(email, password);
+    await credential.user.updateProfile({ displayName: username });
+    bwMessage("Account created successfully!");
+    bwShowWelcome(credential.user);
+  } catch (error) { bwMessage(error.message || "Could not create your account."); }
+  finally { bwSetAuthBusy(false); }
 }
-
-function bwLogin() {
+async function bwLogin() {
+  if (bwAuthBusy) return;
   const email = document.getElementById("bw-email").value.trim();
   const password = document.getElementById("bw-password").value;
-
-  bwAuth.signInWithEmailAndPassword(email, password)
-    .catch(error => bwMessage(error.message));
+  if (!email || !password) return bwMessage("Enter your email and password.");
+  bwSetAuthBusy(true); bwMessage("Signing in...");
+  try { await bwAuth.signInWithEmailAndPassword(email, password); bwMessage(""); }
+  catch (error) { bwMessage(error.message || "Could not sign in."); }
+  finally { bwSetAuthBusy(false); }
+}
+async function bwGoogle() {
+  if (bwAuthBusy) return;
+  bwSetAuthBusy(true); bwMessage("Opening Google sign-in...");
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    const credential = await bwAuth.signInWithPopup(provider);
+    if (credential.additionalUserInfo && credential.additionalUserInfo.isNewUser) bwShowWelcome(credential.user);
+    bwMessage("");
+  } catch (error) { bwMessage(error.message || "Google sign-in did not complete."); }
+  finally { bwSetAuthBusy(false); }
+}
+async function bwLogout() {
+  if (!bwAuth) return;
+  try { await bwAuth.signOut(); } catch (error) { bwMessage(error.message || "Could not log out."); }
 }
 
-function bwGoogle() {
-  const provider = new firebase.auth.GoogleAuthProvider();
+document.getElementById("bw-signup").addEventListener("click", bwSignup);
+document.getElementById("bw-login").addEventListener("click", bwLogin);
+document.getElementById("bw-google").addEventListener("click", bwGoogle);
+document.getElementById("bw-logout").addEventListener("click", bwLogout);
 
-  bwAuth.signInWithPopup(provider)
-    .catch(error => bwMessage(error.message));
+try {
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  bwAuth = firebase.auth();
+  bwAuth.onAuthStateChanged(user => {
+    if (user) {
+      bwAuthScreen.classList.add("hidden");
+      bwUserBox.classList.remove("hidden");
+      window.bwPlayerDisplayName = (user.displayName || (user.email ? user.email.split("@")[0] : "Player") || "Player").slice(0, 20);
+      document.getElementById("bw-user-name").textContent = "Player: " + (user.displayName || user.email || "Player");
+      try { if (localStorage.getItem(bwWelcomePendingKey(user.uid)) === "1") bwShowWelcome(user); }
+      catch (error) { console.warn("Pending welcome state could not be checked.", error); }
+    } else {
+      bwAuthScreen.classList.remove("hidden");
+      bwUserBox.classList.add("hidden");
+      document.getElementById("welcome").classList.add("hidden");
+      window.bwPlayerDisplayName = "Player";
+      if (typeof window.bwLeaveMultiplayer === "function") window.bwLeaveMultiplayer(true);
+      if (typeof window.bwPauseForLogout === "function") window.bwPauseForLogout();
+    }
+  }, error => bwMessage(error.message || "Authentication state could not be checked."));
+} catch (error) {
+  bwMessage("Firebase could not start. Check the Firebase configuration and authorized domain.");
+  console.error("Firebase initialization error:", error);
+}
+</script><script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js";
+
+const $ = id => document.getElementById(id);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(74, innerWidth / innerHeight, 0.1, 220);
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.65));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.domElement.id = "blockworld-canvas";
+document.body.insertBefore(renderer.domElement, document.body.firstChild);
+
+// Soft sky gradient, sun glow and atmospheric horizon.
+const skyMaterial = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  uniforms: {
+    zenith: { value: new THREE.Color(0x2879b8) },
+    horizon: { value: new THREE.Color(0xc5edff) },
+    lower: { value: new THREE.Color(0x526d83) },
+    sunDirection: { value: new THREE.Vector3(0.2, 0.8, 0.3) },
+    sunGlow: { value: 0.8 }
+  },
+  vertexShader: `varying vec3 vDirection; void main(){ vDirection=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: `
+    varying vec3 vDirection;
+    uniform vec3 zenith; uniform vec3 horizon; uniform vec3 lower;
+    uniform vec3 sunDirection; uniform float sunGlow;
+    void main(){
+      vec3 d=normalize(vDirection);
+      float h=clamp(d.y*0.5+0.5,0.0,1.0);
+      vec3 col=mix(lower,horizon,smoothstep(0.02,0.53,h));
+      col=mix(col,zenith,smoothstep(0.45,0.98,h));
+      float glow=pow(max(dot(d,normalize(sunDirection)),0.0),48.0)*sunGlow;
+      float disc=pow(max(dot(d,normalize(sunDirection)),0.0),650.0)*sunGlow;
+      col+=vec3(1.0,0.69,0.38)*glow*0.32+vec3(1.0,0.88,0.66)*disc*1.8;
+      gl_FragColor=vec4(col,1.0);
+    }`
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(180, 32, 18), skyMaterial);
+sky.frustumCulled = false;
+scene.add(sky);
+scene.fog = new THREE.Fog(0xc4eaff, 48, 118);
+
+const hemi = new THREE.HemisphereLight(0xd8efff, 0x566544, 1.15);
+scene.add(hemi);
+const sunLight = new THREE.DirectionalLight(0xffe4bd, 2.25);
+sunLight.position.set(35, 55, 20);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(1536, 1536);
+sunLight.shadow.camera.left = -34; sunLight.shadow.camera.right = 34;
+sunLight.shadow.camera.top = 34; sunLight.shadow.camera.bottom = -34;
+sunLight.shadow.camera.near = 1; sunLight.shadow.camera.far = 130;
+sunLight.shadow.bias = -0.00022;
+sunLight.shadow.normalBias = 0.025;
+scene.add(sunLight);
+const sunOrb = new THREE.Mesh(new THREE.SphereGeometry(3.2, 20, 16), new THREE.MeshBasicMaterial({ color: 0xffe3a1 }));
+const moonOrb = new THREE.Mesh(new THREE.SphereGeometry(2.25, 20, 16), new THREE.MeshBasicMaterial({ color: 0xdce9ff }));
+scene.add(sunOrb, moonOrb);
+
+// A small procedural star field; no image or paid asset downloads are needed.
+const starPositions = [];
+for (let i = 0; i < 520; i++) {
+  const y = Math.random() * 115 + 12;
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 95 + Math.random() * 50;
+  starPositions.push(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+}
+const starGeometry = new THREE.BufferGeometry();
+starGeometry.setAttribute("position", new THREE.Float32BufferAttribute(starPositions, 3));
+const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0xe7f4ff, size: 0.75, transparent: true, opacity: 0.0, sizeAttenuation: true }));
+scene.add(stars);
+
+// Moving low-poly cloud clusters.
+const cloudGroup = new THREE.Group();
+const cloudMaterial = new THREE.MeshLambertMaterial({ color: 0xf5fbff, transparent: true, opacity: 0.82 });
+const cloudGeometry = new THREE.BoxGeometry(1, 1, 1);
+for (let i = 0; i < 13; i++) {
+  const cluster = new THREE.Group();
+  const count = 4 + (i % 4);
+  for (let j = 0; j < count; j++) {
+    const puff = new THREE.Mesh(cloudGeometry, cloudMaterial);
+    puff.scale.set(2.5 + Math.random() * 3.5, 0.75 + Math.random() * 0.7, 1.5 + Math.random() * 1.8);
+    puff.position.set((j - count / 2) * 1.65, Math.random() * 0.45, (Math.random() - 0.5) * 1.7);
+    cluster.add(puff);
+  }
+  cluster.position.set((Math.random() - 0.5) * 115, 22 + Math.random() * 15, (Math.random() - 0.5) * 105);
+  cluster.userData.speed = 0.35 + Math.random() * 0.35;
+  cloudGroup.add(cluster);
+}
+scene.add(cloudGroup);
+
+// Procedural pixel textures keep the game self-contained and budget friendly.
+function pixelTexture(base, dark, light, seed, pattern = "noise") {
+  const canvas = document.createElement("canvas"); canvas.width = 64; canvas.height = 64;
+  const ctx = canvas.getContext("2d"); ctx.fillStyle = base; ctx.fillRect(0, 0, 64, 64);
+  let state = seed >>> 0;
+  const rand = () => { state = (state * 1664525 + 1013904223) >>> 0; return state / 4294967296; };
+  for (let i = 0; i < 230; i++) {
+    const size = pattern === "stone" ? 2 + Math.floor(rand() * 5) : 1 + Math.floor(rand() * 3);
+    ctx.fillStyle = rand() > 0.5 ? dark : light;
+    ctx.globalAlpha = 0.12 + rand() * 0.25;
+    const x = Math.floor(rand() * (64 - size)); const y = Math.floor(rand() * (64 - size));
+    ctx.fillRect(x, y, size, size);
+  }
+  if (pattern === "wood") {
+    ctx.globalAlpha = 0.22; ctx.fillStyle = dark;
+    for (let x = 5; x < 64; x += 12) ctx.fillRect(x, 0, 2, 64);
+  }
+  if (pattern === "planks") {
+    ctx.globalAlpha = 0.28; ctx.fillStyle = dark;
+    for (let y = 0; y < 64; y += 16) { ctx.fillRect(0, y, 64, 1); ctx.fillRect((y / 16 % 2) * 15, y + 1, 1, 15); }
+  }
+  ctx.globalAlpha = 1;
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.magFilter = THREE.NearestFilter;
+  texture.minFilter = THREE.NearestMipmapLinearFilter;
+  texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  return texture;
+}
+const tex = {
+ grassTop: pixelTexture("#62b94b", "#347c32", "#a1d66b", 11),
+ grassSide: pixelTexture("#775033", "#4e3424", "#8c623e", 12),
+ dirt: pixelTexture("#795034", "#4d3325", "#a16e49", 13),
+ stone: pixelTexture("#858d91", "#535e65", "#c0c7c8", 14, "stone"),
+ sand: pixelTexture("#d7c17f", "#ad955a", "#f1dfa0", 15),
+ wood: pixelTexture("#936034", "#5a391e", "#c28a4c", 16, "wood"),
+ leaves: pixelTexture("#328348", "#185c35", "#6fba58", 17),
+ snow: pixelTexture("#e9f5fa", "#b7d2dc", "#ffffff", 18),
+ coal: pixelTexture("#4d5357", "#181e22", "#858b8e", 19, "stone"),
+ iron: pixelTexture("#a99d8f", "#625d58", "#d8c9b7", 20, "stone"),
+ planks: pixelTexture("#b17a43", "#704624", "#e1aa68", 21, "planks"),
+ brick: pixelTexture("#969b9d", "#596168", "#c9cdcb", 22, "planks")
+};
+function standard(map, extra = {}) { return new THREE.MeshStandardMaterial({ map, roughness: 0.92, metalness: 0.0, ...extra }); }
+const dirtMat = standard(tex.dirt);
+const mats = {
+ grass: [dirtMat, dirtMat, standard(tex.grassTop), standard(tex.dirt), standard(tex.grassSide), standard(tex.grassSide)],
+ dirt: dirtMat,
+ stone: standard(tex.stone),
+ sand: standard(tex.sand),
+ wood: [standard(tex.wood), standard(tex.wood), standard(pixelTexture("#b67d42", "#75431f", "#e3b06b", 23, "wood")), standard(pixelTexture("#b67d42", "#75431f", "#e3b06b", 23, "wood")), standard(tex.wood), standard(tex.wood)],
+ leaves: standard(tex.leaves, { roughness: 1 }),
+ snow: standard(tex.snow),
+ coal: standard(tex.coal),
+ iron: standard(tex.iron),
+ planks: standard(tex.planks),
+ brick: standard(tex.brick)
+};
+const blockTypes = ["grass", "dirt", "stone", "wood", "leaves", "sand", "planks", "brick"];
+const blockIcons = { grass: "🟩", dirt: "🟫", stone: "⬜", wood: "🪵", leaves: "🌿", sand: "🟨", planks: "🟧", brick: "🧱", coal: "⚫", iron: "🔘" };
+const inventory = { grass: 0, dirt: 0, stone: 12, wood: 0, leaves: 0, sand: 0, planks: 0, brick: 0, coal: 0, iron: 0 };
+const cube = new THREE.BoxGeometry(1, 1, 1);
+const blocks = new Map();
+const batches = new Map();
+let selected = 0;
+let worldSeed = (Math.random() * 999999) | 0;
+let worldTime = 0.22;
+let dayNumber = 1;
+let worldTitle = "My World";
+let playing = false;
+let inventoryOpen = false;
+let velocityY = 0;
+let onGround = false;
+let last = performance.now();
+const keys = Object.create(null);
+const player = { x: 0, y: 8, z: 0, yaw: 0, pitch: 0 };
+const raycaster = new THREE.Raycaster();
+raycaster.far = 6;
+const center = new THREE.Vector2(0, 0);
+const dummy = new THREE.Object3D();
+const toastEl = $("toast");
+let saveTimer = 0;
+let waterMesh = null;
+let waterRecords = [];
+let waterClock = 0;
+let targetOutline = null;
+const particles = [];
+const particleGeometry = new THREE.BoxGeometry(0.12, 0.12, 0.12);
+const particleMaterials = [0xc3e88d, 0xd5b18b, 0xbfcbd2, 0x80dfff].map(color => new THREE.MeshBasicMaterial({ color }));
+
+// PeerJS multiplayer: one host owns the shared block map; guests send requests
+// and receive accepted world changes from the host.
+const MAX_REMOTE_PLAYERS = 5;
+const multiplayer = {
+  role: "offline", peer: null, hostConnection: null, connections: new Map(),
+  remotePlayers: new Map(), names: new Map(), localPeerId: "", roomId: "",
+  status: "Offline", sendClock: 0, syncClock: 0, snapshotBuffer: null,
+  joinTimer: null, snapshotSending: new Set()
+};
+const avatarShared = {
+  torso: new THREE.BoxGeometry(0.68, 0.82, 0.36),
+  head: new THREE.BoxGeometry(0.43, 0.43, 0.43),
+  arm: new THREE.BoxGeometry(0.22, 0.72, 0.24),
+  leg: new THREE.BoxGeometry(0.25, 0.68, 0.28)
+};
+
+function coordKey(x, y, z) { return `${x},${y},${z}`; }
+function hash(x, z) { let n = Math.sin((x + worldSeed) * 127.1 + (z - worldSeed) * 311.7) * 43758.5453; return n - Math.floor(n); }
+function heightAt(x, z) { return Math.floor(5 + Math.sin(x * 0.22) * 2 + Math.cos(z * 0.19) * 2 + Math.sin((x + z) * 0.12) * 1.5); }
+function say(message) {
+  toastEl.textContent = message; toastEl.style.opacity = "1"; toastEl.style.transform = "translateX(-50%) translateY(0)";
+  clearTimeout(say.timer); say.timer = setTimeout(() => { toastEl.style.opacity = "0"; toastEl.style.transform = "translateX(-50%) translateY(-8px)"; }, 1900);
+}
+function rebuildBatch(type) {
+  const old = batches.get(type);
+  if (old) { scene.remove(old); old.dispose?.(); batches.delete(type); }
+  const instances = [];
+  for (const block of blocks.values()) if (block.type === type) instances.push(block);
+  if (!instances.length) return;
+  const mesh = new THREE.InstancedMesh(cube, mats[type] || mats.stone, instances.length);
+  mesh.name = `blocks-${type}`;
+  mesh.castShadow = type !== "leaves";
+  mesh.receiveShadow = true;
+  mesh.userData.instances = instances;
+  for (let i = 0; i < instances.length; i++) {
+    const b = instances[i]; dummy.position.set(b.x, b.y, b.z); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+  mesh.computeBoundingSphere();
+  scene.add(mesh); batches.set(type, mesh);
+}
+function rebuildAllBatches() { for (const type of Object.keys(mats)) rebuildBatch(type); }
+function addBlock(x, y, z, type, save = true, render = true) {
+  x = Math.round(x); y = Math.round(y); z = Math.round(z);
+  if (!mats[type]) type = "stone";
+  const k = coordKey(x, y, z);
+  if (blocks.has(k)) return false;
+  blocks.set(k, { x, y, z, type });
+  if (render) rebuildBatch(type);
+  if (save) scheduleSave();
+  return true;
+}
+function removeBlock(x, y, z, collect = true) {
+  const k = coordKey(x, y, z), block = blocks.get(k);
+  if (!block) return false;
+  blocks.delete(k); rebuildBatch(block.type);
+  if (collect && Object.prototype.hasOwnProperty.call(inventory, block.type)) {
+    inventory[block.type]++; updateInventory();
+  }
+  scheduleSave(); return true;
+}
+function clearWorld() {
+  for (const mesh of batches.values()) scene.remove(mesh);
+  batches.clear(); blocks.clear();
+  if (waterMesh) { scene.remove(waterMesh); waterMesh = null; }
+  waterRecords = [];
+  if (targetOutline) targetOutline.visible = false;
+}
+function buildWater() {
+  if (waterMesh) { scene.remove(waterMesh); waterMesh = null; }
+  waterRecords = [];
+  for (let x = -18; x <= 18; x++) for (let z = -18; z <= 18; z++) {
+    if (heightAt(x, z) <= 3) waterRecords.push({ x, y: 3.44, z, phase: hash(x + 17, z - 23) * Math.PI * 2 });
+  }
+  if (!waterRecords.length) return;
+  const geometry = new THREE.BoxGeometry(1, 0.12, 1);
+  const material = new THREE.MeshPhysicalMaterial({ color: 0x49b9eb, roughness: 0.18, metalness: 0.04, transparent: true, opacity: 0.76, transmission: 0.12, thickness: 0.3, depthWrite: false });
+  waterMesh = new THREE.InstancedMesh(geometry, material, waterRecords.length);
+  waterMesh.name = "animated-water"; waterMesh.receiveShadow = true; waterMesh.castShadow = false;
+  for (let i = 0; i < waterRecords.length; i++) {
+    const w = waterRecords[i]; dummy.position.set(w.x, w.y, w.z); dummy.updateMatrix(); waterMesh.setMatrixAt(i, dummy.matrix);
+  }
+  waterMesh.instanceMatrix.needsUpdate = true; scene.add(waterMesh);
+}
+function generateWorld() {
+  clearWorld();
+  for (let x = -18; x <= 18; x++) {
+    for (let z = -18; z <= 18; z++) {
+      const h = heightAt(x, z);
+      const biome = hash(Math.floor(x / 5), Math.floor(z / 5));
+      const top = biome > 0.83 ? "snow" : biome < 0.18 ? "sand" : "grass";
+      for (let y = 0; y <= h; y++) {
+        if (y < h - 2 && hash(x * 3 + y, z * 3) > 0.84) continue;
+        let type = y === h ? top : (y > h - 3 ? "dirt" : "stone");
+        if (type === "stone" && y < h - 2) {
+          const ore = hash(x * 7 + y * 2, z * 9 - y);
+          if (ore > 0.965) type = "iron";
+          else if (ore > 0.925) type = "coal";
+        }
+        addBlock(x, y, z, type, false, false);
+      }
+      if (top === "grass" && hash(x + 91, z + 13) > 0.965) {
+        for (let y = 1; y <= 3; y++) addBlock(x, h + y, z, "wood", false, false);
+        for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) for (let dy = 2; dy <= 4; dy++) {
+          if (Math.abs(dx) + Math.abs(dz) + Math.abs(dy - 3) < 5 && !blocks.has(coordKey(x + dx, h + dy, z + dz))) addBlock(x + dx, h + dy, z + dz, "leaves", false, false);
+        }
+      }
+    }
+  }
+  rebuildAllBatches(); buildWater();
+  player.x = 0; player.z = 0; player.y = heightAt(0, 0) + 2; player.yaw = 0; player.pitch = 0; velocityY = 0;
+  camera.rotation.order = "YXZ"; camera.rotation.set(0, 0, 0);
+  scheduleSave(); updateHotbar(); updateInventory();
+}function mpPlayerName() {
+  const name = (window.bwPlayerDisplayName || "Player").trim();
+  return (name || "Player").slice(0, 20);
+}
+function mpLobbyStatus(message) { $("mp-lobby-status").textContent = message; }
+function mpUpdateHud() {
+  const active = multiplayer.role !== "offline";
+  $("mp-hud").classList.toggle("hidden", !active);
+  $("mp-leave-pause").classList.toggle("hidden", !active);
+  if (!active) return;
+  const count = multiplayer.role === "host" ? multiplayer.connections.size + 1 : multiplayer.remotePlayers.size + 1;
+  $("mp-hud-status").textContent = `${multiplayer.role === "host" ? "HOST" : "JOINED"} · ${count}/6 PLAYERS · ${multiplayer.status}`;
+  $("mp-hud-room").textContent = `ROOM: ${multiplayer.roomId || "Connecting…"}`;
+  $("mp-copy-room").classList.toggle("hidden", multiplayer.role !== "host" || !multiplayer.roomId);
+}
+function mpSetStatus(status) {
+  multiplayer.status = status;
+  mpLobbyStatus(status);
+  mpUpdateHud();
+}
+function mpSend(connection, data) {
+  if (!connection || !connection.open) return false;
+  try { connection.send(data); return true; }
+  catch (error) { console.warn("Multiplayer send failed:", error); return false; }
+}
+function mpBroadcast(data, exceptPeerId = "") {
+  for (const [id, connection] of multiplayer.connections) {
+    if (id !== exceptPeerId) mpSend(connection, data);
+  }
+}
+function mpGetLocalState() {
+  return {
+    id: multiplayer.localPeerId,
+    name: mpPlayerName(),
+    x: player.x, y: player.y, z: player.z,
+    yaw: player.yaw, pitch: player.pitch
+  };
+}
+function mpSetRemotePlayer(data) {
+  if (!data || typeof data.id !== "string" || !data.id || data.id === multiplayer.localPeerId) return;
+  const values = [data.x, data.y, data.z, data.yaw, data.pitch ?? 0];
+  if (!values.every(Number.isFinite) || Math.abs(data.x) > 128 || Math.abs(data.z) > 128 || data.y < -10 || data.y > 100) return;
+  let remote = multiplayer.remotePlayers.get(data.id);
+  const safeName = String(data.name || "Player").replace(/[<>]/g, "").slice(0, 20) || "Player";
+  if (!remote) {
+    const group = new THREE.Group();
+    const hue = [...data.id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 7) % 360;
+    const bodyMaterial = new THREE.MeshStandardMaterial({ color: new THREE.Color(`hsl(${hue},58%,53%)`), roughness: 0.82 });
+    const trimMaterial = new THREE.MeshStandardMaterial({ color: 0x263746, roughness: 0.9 });
+    const skinMaterial = new THREE.MeshStandardMaterial({ color: 0xd8a77c, roughness: 0.9 });
+    const torso = new THREE.Mesh(avatarShared.torso, bodyMaterial); torso.position.y = 1.02; group.add(torso);
+    const head = new THREE.Mesh(avatarShared.head, skinMaterial); head.position.y = 1.68; group.add(head);
+    const leftArm = new THREE.Mesh(avatarShared.arm, bodyMaterial); leftArm.position.set(-0.47, 1.02, 0); group.add(leftArm);
+    const rightArm = new THREE.Mesh(avatarShared.arm, bodyMaterial); rightArm.position.set(0.47, 1.02, 0); group.add(rightArm);
+    const leftLeg = new THREE.Mesh(avatarShared.leg, trimMaterial); leftLeg.position.set(-0.17, 0.34, 0); group.add(leftLeg);
+    const rightLeg = new THREE.Mesh(avatarShared.leg, trimMaterial); rightLeg.position.set(0.17, 0.34, 0); group.add(rightLeg);
+    for (const mesh of group.children) { mesh.castShadow = true; mesh.receiveShadow = true; }
+    const labelCanvas = document.createElement("canvas"); labelCanvas.width = 256; labelCanvas.height = 64;
+    const labelContext = labelCanvas.getContext("2d");
+    labelContext.fillStyle = "rgba(4,15,24,0.78)";
+    labelContext.beginPath(); labelContext.roundRect(4, 4, 248, 56, 14); labelContext.fill();
+    labelContext.font = "bold 25px Arial"; labelContext.textAlign = "center"; labelContext.textBaseline = "middle";
+    labelContext.fillStyle = "#ffffff"; labelContext.fillText(safeName, 128, 32, 232);
+    const labelTexture = new THREE.CanvasTexture(labelCanvas);
+    const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture, transparent: true, depthWrite: false }));
+    label.scale.set(2.1, 0.53, 1); label.position.y = 2.35; group.add(label);
+    scene.add(group);
+    remote = { group, target: new THREE.Vector3(data.x, data.y - 1.55, data.z), yaw: data.yaw, name: safeName, lastSeen: performance.now(), labelTexture, materials: [bodyMaterial, trimMaterial, skinMaterial] };
+    multiplayer.remotePlayers.set(data.id, remote);
+  }
+  remote.target.set(data.x, data.y - 1.55, data.z);
+  remote.yaw = data.yaw;
+  remote.lastSeen = performance.now();
+  if (remote.name !== safeName) remote.name = safeName;
+  mpUpdateHud();
+}
+function mpRemoveRemotePlayer(id) {
+  const remote = multiplayer.remotePlayers.get(id);
+  if (!remote) return;
+  scene.remove(remote.group);
+  remote.labelTexture?.dispose();
+  remote.materials?.forEach(material => material.dispose());
+  multiplayer.remotePlayers.delete(id);
+  mpUpdateHud();
+}
+function mpUpdateRemoteAvatars(dt) {
+  for (const remote of multiplayer.remotePlayers.values()) {
+    remote.group.position.lerp(remote.target, Math.min(1, dt * 12));
+    remote.group.rotation.y = remote.yaw;
+  }
+}
+function mpCleanup(silent = false) {
+  multiplayer.role = "offline";
+  if (multiplayer.joinTimer) clearTimeout(multiplayer.joinTimer);
+  multiplayer.joinTimer = null;
+  for (const connection of multiplayer.connections.values()) { try { connection.close(); } catch (_) {} }
+  multiplayer.connections.clear();
+  if (multiplayer.hostConnection) { try { multiplayer.hostConnection.close(); } catch (_) {} }
+  multiplayer.hostConnection = null;
+  if (multiplayer.peer) { try { multiplayer.peer.destroy(); } catch (_) {} }
+  multiplayer.peer = null;
+  for (const id of [...multiplayer.remotePlayers.keys()]) mpRemoveRemotePlayer(id);
+  multiplayer.names.clear(); multiplayer.snapshotBuffer = null; multiplayer.snapshotSending.clear();
+  multiplayer.localPeerId = ""; multiplayer.roomId = ""; multiplayer.role = "offline";
+  multiplayer.status = "Offline"; multiplayer.sendClock = 0; multiplayer.syncClock = 0;
+  $("mp-join").disabled = false;
+  mpUpdateHud();
+  if (!silent) say("You left the multiplayer session.");
+}
+window.bwLeaveMultiplayer = mpCleanup;
+function mpPeerError(error, context) {
+  console.warn("PeerJS error:", error);
+  const type = error && error.type ? error.type : "unknown";
+  const messages = {
+    "peer-unavailable": "Room not found. Check the code and make sure the host is online.",
+    "network": "Network connection problem. Check your internet and try again.",
+    "server-error": "The multiplayer signaling service is unavailable right now.",
+    "socket-error": "Could not reach the multiplayer signaling service.",
+    "browser-incompatible": "This browser does not support the required WebRTC features."
+  };
+  const message = messages[type] || (context === "join" ? "Could not join that room." : "Could not start multiplayer.");
+  mpLobbyStatus(message); say(message);
+  if (multiplayer.role === "guest" && multiplayer.hostConnection && !multiplayer.hostConnection.open) mpCleanup(true);
+  if (multiplayer.role === "host" && multiplayer.peer && (type === "server-error" || type === "socket-error")) mpSetStatus("Signaling service disconnected");
+}
+function mpSnapshotMeta() {
+  return { seed: worldSeed, time: worldTime, day: dayNumber, worldTitle, hostPlayer: mpGetLocalState() };
+}
+async function mpSendSnapshot(connection) {
+  if (!connection || !connection.open || multiplayer.snapshotSending.has(connection.peer)) return;
+  multiplayer.snapshotSending.add(connection.peer);
+  const allBlocks = [...blocks.values()].map(block => [block.x, block.y, block.z, block.type]);
+  try {
+    mpSend(connection, { type: "snapshotStart", meta: mpSnapshotMeta(), total: allBlocks.length });
+    const chunkSize = 220;
+    for (let index = 0; index < allBlocks.length; index += chunkSize) {
+      if (!connection.open) break;
+      mpSend(connection, { type: "snapshotChunk", blocks: allBlocks.slice(index, index + chunkSize) });
+      await new Promise(resolve => setTimeout(resolve, 12));
+    }
+    if (connection.open) mpSend(connection, { type: "snapshotEnd" });
+  } catch (error) { console.warn("World snapshot could not be sent:", error); }
+  finally { multiplayer.snapshotSending.delete(connection.peer); }
+}
+function mpSendCurrentPlayers(connection) {
+  mpSend(connection, { type: "player", player: mpGetLocalState() });
+  for (const [id, remote] of multiplayer.remotePlayers) {
+    mpSend(connection, { type: "player", player: { id, name: remote.name || multiplayer.names.get(id) || "Player", x: remote.target.x, y: remote.target.y + 1.55, z: remote.target.z, yaw: remote.yaw, pitch: 0 } });
+  }
+}
+function mpApplyHostAction(connection, data) {
+  const x = Math.round(Number(data.x)), y = Math.round(Number(data.y)), z = Math.round(Number(data.z));
+  if (![x, y, z].every(Number.isFinite) || Math.abs(x) > 128 || Math.abs(z) > 128 || y < 0 || y > 80) return;
+  if (data.action === "remove") {
+    if (y <= 0 || !blocks.has(coordKey(x, y, z))) return;
+    if (removeBlock(x, y, z, false)) mpBroadcast({ type: "worldAction", action: "remove", x, y, z, actor: connection.peer });
+  } else if (data.action === "place") {
+    const type = String(data.blockType || "");
+    if (!blockTypes.includes(type) || blocks.has(coordKey(x, y, z))) return;
+    if (addBlock(x, y, z, type, true, true)) mpBroadcast({ type: "worldAction", action: "place", x, y, z, blockType: type, actor: connection.peer });
+  }
+}
+function mpHandleHostMessage(connection, data) {
+  if (!data || typeof data !== "object" || typeof data.type !== "string") return;
+  if (data.type === "hello") {
+    multiplayer.names.set(connection.peer, String(data.name || "Player").replace(/[<>]/g, "").slice(0, 20));
+    mpSendCurrentPlayers(connection);
+    return;
+  }
+  if (data.type === "requestSnapshot") { mpSendSnapshot(connection); return; }
+  if (data.type === "player") {
+    const state = data.player || data;
+    const safeState = { ...state, id: connection.peer, name: multiplayer.names.get(connection.peer) || "Player" };
+    mpSetRemotePlayer(safeState);
+    mpBroadcast({ type: "player", player: safeState }, connection.peer);
+    return;
+  }
+  if (data.type === "actionRequest") { mpApplyHostAction(connection, data); return; }
+  if (data.type === "clock") {
+    if (Number.isFinite(data.time) && data.time >= 0 && data.time < 1) { worldTime = data.time; dayNumber = Math.max(1, Math.floor(data.day || dayNumber)); }
+  }
+}
+function mpAttachHostConnection(connection) {
+  if (multiplayer.role !== "host") { connection.close(); return; }
+  if (multiplayer.connections.size >= MAX_REMOTE_PLAYERS) { mpSend(connection, { type: "roomFull" }); connection.close(); return; }
+  multiplayer.connections.set(connection.peer, connection);
+  connection.on("data", data => mpHandleHostMessage(connection, data));
+  connection.on("open", () => {
+    mpUpdateHud(); mpSendSnapshot(connection); mpSendCurrentPlayers(connection);
+    say("A player joined your world!");
+  });
+  connection.on("close", () => {
+    multiplayer.connections.delete(connection.peer);
+    multiplayer.names.delete(connection.peer);
+    mpRemoveRemotePlayer(connection.peer);
+    mpBroadcast({ type: "playerLeft", id: connection.peer });
+    mpUpdateHud(); say("A player left your world.");
+  });
+  connection.on("error", error => console.warn("Peer connection error:", error));
+  mpUpdateHud();
+}
+function mpStartHosting() {
+  if (!window.Peer) { say("Multiplayer library did not load. Refresh and try again."); return; }
+  mpCleanup(true);
+  multiplayer.role = "host"; multiplayer.status = "Starting room…"; mpUpdateHud();
+  mpLobbyStatus("Creating your room… keep this tab open while friends play.");
+  let peer;
+  try { peer = new window.Peer(undefined, { debug: 0 }); }
+  catch (error) { mpSetStatus("Could not start the multiplayer service"); console.error(error); return; }
+  multiplayer.peer = peer;
+  peer.on("open", id => {
+    multiplayer.localPeerId = id; multiplayer.roomId = id;
+    mpSetStatus("Room ready · Waiting for players");
+    say("Multiplayer room ready! Copy the room code to invite friends.");
+    peer.on("connection", mpAttachHostConnection);
+  });
+  peer.on("error", error => mpPeerError(error, "host"));
+  peer.on("disconnected", () => mpSetStatus("Signaling disconnected · Existing players may remain connected"));
+  peer.on("close", () => { if (multiplayer.role === "host") mpSetStatus("Room closed"); });
+}function mpHandleGuestMessage(data) {
+  if (!data || typeof data !== "object" || typeof data.type !== "string") return;
+  if (data.type === "snapshotStart") {
+    const total = Math.floor(Number(data.total));
+    if (!Number.isFinite(total) || total < 0 || total > 18000 || !data.meta) { say("The host sent an invalid world snapshot."); return; }
+    multiplayer.snapshotBuffer = { meta: data.meta, total, blocks: [], pending: [] };
+    mpSetStatus("Receiving shared world…"); return;
+  }
+  if (data.type === "snapshotChunk") {
+    if (!multiplayer.snapshotBuffer || !Array.isArray(data.blocks) || data.blocks.length > 220) return;
+    const buffer = multiplayer.snapshotBuffer;
+    for (const block of data.blocks) {
+      if (Array.isArray(block) && block.length >= 4 && block.slice(0, 3).every(Number.isFinite) && Object.hasOwn(mats, block[3])) buffer.blocks.push([block[0], block[1], block[2], block[3]]);
+    }
+    if (buffer.blocks.length > buffer.total) multiplayer.snapshotBuffer = null;
+    return;
+  }
+  if (data.type === "snapshotEnd") {
+    const buffer = multiplayer.snapshotBuffer;
+    if (!buffer || buffer.blocks.length !== buffer.total) { multiplayer.snapshotBuffer = null; say("World download was incomplete. Try joining again."); mpSetStatus("World download incomplete"); return; }
+    multiplayer.snapshotBuffer = null;
+    const meta = buffer.meta;
+    clearWorld();
+    worldSeed = Number.isFinite(meta.seed) ? meta.seed : worldSeed;
+    worldTime = Number.isFinite(meta.time) ? meta.time : 0.22;
+    dayNumber = Number.isFinite(meta.day) ? Math.max(1, Math.floor(meta.day)) : 1;
+    worldTitle = String(meta.worldTitle || "Shared World").slice(0, 24);
+    resetInventory();
+    for (const block of buffer.blocks) addBlock(block[0], block[1], block[2], block[3], false, false);
+    rebuildAllBatches(); buildWater();
+    const hostState = meta.hostPlayer || { x: 0, z: 0 };
+    const offsets = [[3, 3], [-3, 3], [3, -3], [-3, -3], [0, 5]];
+    const spawn = offsets[multiplayer.remotePlayers.size % offsets.length];
+    player.x = Math.max(-16, Math.min(16, (Number(hostState.x) || 0) + spawn[0]));
+    player.z = Math.max(-16, Math.min(16, (Number(hostState.z) || 0) + spawn[1]));
+    player.y = groundHeight(player.x, player.z); player.yaw = 0; player.pitch = 0; velocityY = 0; onGround = true;
+    $("name").value = worldTitle; $("worldName").textContent = worldTitle;
+    updateInventory(); startGame();
+    mpSetStatus("Connected"); say("Joined the shared world!"); scheduleSave();
+    for (const pending of buffer.pending) mpHandleGuestMessage(pending);
+    return;
+  }
+  if (multiplayer.snapshotBuffer && !["snapshotStart", "snapshotChunk", "snapshotEnd"].includes(data.type)) {
+    multiplayer.snapshotBuffer.pending.push(data); return;
+  }
+  if (data.type === "roomFull") { mpLobbyStatus("This room already has 6 players."); say("This room is full."); mpCleanup(true); return; }
+  if (data.type === "player") { mpSetRemotePlayer(data.player || data); return; }
+  if (data.type === "playerLeft") { mpRemoveRemotePlayer(data.id); return; }
+  if (data.type === "worldAction") {
+    const x = Math.round(Number(data.x)), y = Math.round(Number(data.y)), z = Math.round(Number(data.z));
+    if (![x, y, z].every(Number.isFinite)) return;
+    if (data.action === "remove") {
+      if (y > 0) removeBlock(x, y, z, data.actor === multiplayer.localPeerId);
+    } else if (data.action === "place" && blockTypes.includes(data.blockType)) {
+      if (data.actor === multiplayer.localPeerId) inventory[data.blockType] = Math.max(0, inventory[data.blockType] - 1);
+      addBlock(x, y, z, data.blockType, true, true); updateInventory();
+    }
+    return;
+  }
+  if (data.type === "clock" && Number.isFinite(data.time) && data.time >= 0 && data.time < 1) {
+    worldTime = data.time; dayNumber = Math.max(1, Math.floor(data.day || dayNumber)); return;
+  }
+  if (data.type === "hostClosing") { say("The host closed the room. You can keep exploring your local copy."); mpCleanup(true); }
+}
+function mpStartJoining() {
+  const hostId = $("mp-join-code").value.trim();
+  if (!hostId) { mpLobbyStatus("Enter the room code shared by the host."); return; }
+  if (!window.Peer) { mpLobbyStatus("Multiplayer library did not load. Refresh and try again."); return; }
+  mpCleanup(true);
+  multiplayer.role = "guest"; multiplayer.roomId = hostId; multiplayer.status = "Connecting…"; mpUpdateHud();
+  mpLobbyStatus("Connecting to host… the host must keep their game open.");
+  $("mp-join").disabled = true;
+  let peer;
+  try { peer = new window.Peer(undefined, { debug: 0 }); }
+  catch (error) { $("mp-join").disabled = false; mpCleanup(true); mpLobbyStatus("Could not start the multiplayer connection."); console.error(error); return; }
+  multiplayer.peer = peer;
+  peer.on("open", id => {
+    multiplayer.localPeerId = id;
+    const connection = peer.connect(hostId, { reliable: true });
+    multiplayer.hostConnection = connection;
+    connection.on("open", () => {
+      if (multiplayer.joinTimer) clearTimeout(multiplayer.joinTimer);
+      mpSetStatus("Connected · Loading world");
+      mpSend(connection, { type: "hello", name: mpPlayerName() });
+    });
+    connection.on("data", mpHandleGuestMessage);
+    connection.on("close", () => {
+      if (multiplayer.role === "guest") {
+        say("Connection to the host was lost. Your local copy remains.");
+        mpCleanup(true); mpLobbyStatus("Host disconnected. Your local world copy remains available.");
+      }
+    });
+    connection.on("error", error => mpPeerError(error, "join"));
+  });
+  peer.on("error", error => { $("mp-join").disabled = false; mpPeerError(error, "join"); });
+  peer.on("disconnected", () => mpSetStatus("Signaling disconnected"));
+  multiplayer.joinTimer = setTimeout(() => {
+    if (multiplayer.role === "guest" && !playing) {
+      mpLobbyStatus("Connection timed out. Check the room code and try again.");
+      $("mp-join").disabled = false; mpCleanup(true);
+    }
+  }, 22000);
+}
+function mpTick(dt) {
+  if (multiplayer.role === "offline" || !multiplayer.peer) return;
+  multiplayer.sendClock += dt;
+  if (playing && multiplayer.sendClock >= 0.10) {
+    multiplayer.sendClock = 0;
+    const packet = { type: "player", player: mpGetLocalState() };
+    if (multiplayer.role === "host") mpBroadcast(packet);
+    else mpSend(multiplayer.hostConnection, packet);
+  }
+  if (multiplayer.role === "host") {
+    multiplayer.syncClock += dt;
+    if (multiplayer.syncClock >= 3) {
+      multiplayer.syncClock = 0;
+      mpBroadcast({ type: "clock", time: worldTime, day: dayNumber });
+    }
+  }
+  mpUpdateRemoteAvatars(dt);
+}
+function mpRequestWorldAction(action, x, y, z, blockType = "") {
+  if (multiplayer.role !== "guest") return false;
+  if (!multiplayer.hostConnection || !multiplayer.hostConnection.open) { say("Not connected to the host."); return true; }
+  mpSend(multiplayer.hostConnection, { type: "actionRequest", action, x, y, z, blockType });
+  return true;
+}
+function mpBroadcastHostAction(action, x, y, z, blockType = "") {
+  if (multiplayer.role !== "host") return;
+  mpBroadcast({ type: "worldAction", action, x, y, z, blockType, actor: multiplayer.localPeerId });
+}
+$("multiplayer-open").addEventListener("click", () => {
+  $("main-menu").classList.add("hidden"); $("multiplayer-menu").classList.remove("hidden");
+  mpLobbyStatus("Host a new shared world or join with a room code.");
+});
+$("mp-back").addEventListener("click", () => {
+  $("multiplayer-menu").classList.add("hidden"); $("main-menu").classList.remove("hidden");
+});
+$("mp-host").addEventListener("click", () => {
+  $("multiplayer-menu").classList.add("hidden"); $("main-menu").classList.remove("hidden");
+  newWorld(); mpStartHosting();
+});
+$("mp-join").addEventListener("click", mpStartJoining);
+$("mp-join-code").addEventListener("keydown", event => { if (event.key === "Enter") mpStartJoining(); });
+async function mpCopyRoomCode() {
+  if (!multiplayer.roomId) return;
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(multiplayer.roomId);
+    else {
+      const field = document.createElement("textarea"); field.value = multiplayer.roomId; field.style.position = "fixed"; field.style.opacity = "0"; document.body.appendChild(field); field.select();
+      const copied = document.execCommand("copy"); field.remove(); if (!copied) throw new Error("Clipboard unavailable");
+    }
+    say("Room code copied!");
+  } catch (error) { say("Copy failed. Select the room code and copy it manually."); }
+}
+$("mp-copy-room").addEventListener("click", mpCopyRoomCode);
+$("mp-leave").addEventListener("click", () => {
+  if (multiplayer.role === "host") mpBroadcast({ type: "hostClosing" });
+  mpCleanup(false);
+});
+$("mp-leave-pause").addEventListener("click", () => {
+  if (multiplayer.role === "host") mpBroadcast({ type: "hostClosing" });
+  mpCleanup(false); goToMainMenu();
+});
+
+function updateHotbar() {
+  const bar = $("hotbar"); bar.innerHTML = "";
+  blockTypes.forEach((type, i) => {
+    const el = document.createElement("button");
+    el.type = "button"; el.className = "slot" + (i === selected ? " selected" : "");
+    el.setAttribute("aria-label", `${i + 1}: ${type}, ${inventory[type] || 0}`);
+    el.innerHTML = `<span class="keycap">${i + 1}</span><span>${blockIcons[type]}</span><small class="count">${inventory[type] || 0}</small>`;
+    el.title = `${i + 1}: ${type}`;
+    el.addEventListener("click", () => { selected = i; updateHotbar(); });
+    bar.appendChild(el);
+  });
+}
+function updateInventory() {
+  const items = $("items"); items.innerHTML = "";
+  Object.entries(inventory).forEach(([type, count]) => {
+    const item = document.createElement("div"); item.className = "item";
+    item.innerHTML = `<b>${blockIcons[type] || "⛏️"} ${count}</b><span>${type}</span>`;
+    items.appendChild(item);
+  });
+  updateHotbar();
+}
+function toggleInventory() {
+  if (!playing) return;
+  inventoryOpen = !inventoryOpen;
+  $("inventory").style.display = inventoryOpen ? "block" : "none";
+  if (inventoryOpen) { updateInventory(); if (document.pointerLockElement) document.exitPointerLock(); }
+  else if (!isTouchDevice()) renderer.domElement.requestPointerLock?.();
+}
+function isTouchDevice() { return window.matchMedia("(pointer: coarse)").matches; }
+$("closeInventory").addEventListener("click", toggleInventory);
+$("craftPlanks").addEventListener("click", () => {
+  if (inventory.wood < 1) return say("You need 1 wood.");
+  inventory.wood--; inventory.planks += 4; updateInventory(); scheduleSave(); say("Crafted 4 planks!");
+});
+$("craftBricks").addEventListener("click", () => {
+  if (inventory.stone < 4) return say("You need 4 stone.");
+  inventory.stone -= 4; inventory.brick += 4; updateInventory(); scheduleSave(); say("Crafted 4 stone bricks!");
+});
+
+function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveWorld, 450); }
+function saveWorld() {
+  const data = {
+    version: 14, seed: worldSeed, time: worldTime, day: dayNumber, worldTitle,
+    player: { x: player.x, y: player.y, z: player.z, yaw: player.yaw, pitch: player.pitch },
+    inventory: { ...inventory },
+    blocks: [...blocks.values()].map(b => [b.x, b.y, b.z, b.type])
+  };
+  try { localStorage.setItem("blockworld_v14", JSON.stringify(data)); return true; }
+  catch (error) { say("Could not save this world in the browser."); console.warn("Save failed:", error); return false; }
+}
+function loadWorld() {
+  let raw = null; let storageKey = "blockworld_v14";
+  try {
+    raw = localStorage.getItem("blockworld_v14");
+    if (!raw) { raw = localStorage.getItem("blockworld_v13"); storageKey = "blockworld_v13"; }
+    if (!raw) { say("No saved world found."); return false; }
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.blocks)) throw new Error("Save data is incomplete.");
+    clearWorld(); worldSeed = Number.isFinite(data.seed) ? data.seed : worldSeed;
+    worldTime = Number.isFinite(data.time) ? data.time : 0.22;
+    dayNumber = Number.isFinite(data.day) ? data.day : 1;
+    worldTitle = typeof data.worldTitle === "string" ? data.worldTitle : ($("name").value.trim() || "My World");
+    Object.keys(inventory).forEach(type => { inventory[type] = 0; });
+    Object.entries(data.inventory || {}).forEach(([type, count]) => { if (type in inventory && Number.isFinite(count)) inventory[type] = Math.max(0, Math.floor(count)); });
+    if (inventory.stone === 0 && !data.inventory) inventory.stone = 12;
+    for (const block of data.blocks) {
+      if (!Array.isArray(block) || block.length < 4) continue;
+      const type = block[3];
+      if (mats[type]) addBlock(block[0], block[1], block[2], type, false, false);
+      else if (type === "coal" || type === "iron") { /* v1.3 ore inventory items are handled by the save data */ }
+    }
+    if (data.player && typeof data.player === "object") Object.assign(player, data.player);
+    rebuildAllBatches(); buildWater(); updateInventory();
+    $("name").value = worldTitle;
+    if (storageKey === "blockworld_v13") say("Your v1.3 world was loaded. It will save as v1.4.");
+    else say("Saved world loaded!");
+    scheduleSave(); return true;
+  } catch (error) { console.error("World load failed:", error); say("That saved world could not be loaded."); return false; }
 }
 
-function bwLogout() {
-  bwAuth.signOut();
+function resetInventory() { Object.keys(inventory).forEach(type => inventory[type] = 0); inventory.stone = 12; }
+function setWorldTitle() {
+  const value = $("name").value.trim().slice(0, 24);
+  worldTitle = value || "My World"; $("worldName").textContent = worldTitle;
 }
+function startGame() {
+  setWorldTitle();
+  $("menu").classList.add("hidden");
+  $("main-menu").classList.add("hidden"); $("pause-menu").classList.add("hidden");
+  playing = true; inventoryOpen = false; $("inventory").style.display = "none";
+  camera.position.set(player.x, player.y, player.z);
+  camera.rotation.order = "YXZ"; camera.rotation.y = player.yaw || 0; camera.rotation.x = player.pitch || 0;
+  if (!isTouchDevice()) renderer.domElement.requestPointerLock?.();
+}
+function newWorld() {
+  worldSeed = (Math.random() * 999999) | 0; worldTime = 0.22; dayNumber = 1;
+   resetInventory(); setWorldTitle(); generateWorld(); startGame(); say("A new world is ready!");
+}
+function pauseGame() {
+  if (!playing) return;
+  playing = false; inventoryOpen = false; $("inventory").style.display = "none";
+  if (document.pointerLockElement) document.exitPointerLock();
+  $("main-menu").classList.add("hidden"); $("multiplayer-menu").classList.add("hidden"); $("pause-menu").classList.remove("hidden"); $("menu").classList.remove("hidden");
+  saveWorld();
+}
+function resumeGame() {
+  $("menu").classList.add("hidden"); $("pause-menu").classList.add("hidden"); playing = true;
+  if (!isTouchDevice()) renderer.domElement.requestPointerLock?.();
+}
+function goToMainMenu() {
+  saveWorld(); playing = false;
+  if (document.pointerLockElement) document.exitPointerLock();
+  $("pause-menu").classList.add("hidden"); $("multiplayer-menu").classList.add("hidden"); $("main-menu").classList.remove("hidden"); $("menu").classList.remove("hidden");
+}
+$("play").addEventListener("click", newWorld);
+$("new").addEventListener("click", newWorld);
+$("load").addEventListener("click", () => { if (loadWorld()) startGame(); });
+$("resume").addEventListener("click", resumeGame);
+$("save").addEventListener("click", () => { if (saveWorld()) say("World saved!"); });
+$("back-to-title").addEventListener("click", goToMainMenu);
+window.bwPauseForLogout = () => {
+  playing = false; inventoryOpen = false; $("inventory").style.display = "none";
+  if (document.pointerLockElement) document.exitPointerLock();
+  $("menu").classList.remove("hidden"); $("pause-menu").classList.add("hidden"); $("multiplayer-menu").classList.add("hidden"); $("main-menu").classList.remove("hidden");
+};
 
-bwAuth.onAuthStateChanged(user => {
-  const screen = document.getElementById("bw-auth");
-  const userBox = document.getElementById("bw-user");
+renderer.domElement.addEventListener("click", () => {
+  if (playing && !inventoryOpen && !isTouchDevice() && document.pointerLockElement !== renderer.domElement) renderer.domElement.requestPointerLock?.();
+});
+document.addEventListener("mousemove", event => {
+  if (document.pointerLockElement !== renderer.domElement || !playing) return;
+  player.yaw -= event.movementX * 0.0021;
+  player.pitch -= event.movementY * 0.0021;
+  player.pitch = Math.max(-1.48, Math.min(1.48, player.pitch));
+  camera.rotation.order = "YXZ"; camera.rotation.y = player.yaw; camera.rotation.x = player.pitch;
+});
+let touchLook = null;
+renderer.domElement.addEventListener("pointerdown", event => {
+  if (!playing || !isTouchDevice() || event.pointerType !== "touch") return;
+  touchLook = { id: event.pointerId, x: event.clientX, y: event.clientY };
+});
+renderer.domElement.addEventListener("pointermove", event => {
+  if (!touchLook || event.pointerId !== touchLook.id || !playing) return;
+  const dx = event.clientX - touchLook.x, dy = event.clientY - touchLook.y;
+  touchLook.x = event.clientX; touchLook.y = event.clientY;
+  player.yaw -= dx * 0.004; player.pitch = Math.max(-1.42, Math.min(1.42, player.pitch - dy * 0.004));
+  camera.rotation.order = "YXZ"; camera.rotation.y = player.yaw; camera.rotation.x = player.pitch;
+});
+renderer.domElement.addEventListener("pointerup", event => { if (touchLook && event.pointerId === touchLook.id) touchLook = null; });
+renderer.domElement.addEventListener("pointercancel", () => touchLook = null);
 
-  if (user) {
-    screen.style.display = "none";
-    userBox.style.display = "block";
-    document.getElementById("bw-user-name").textContent =
-      "Player: " + (user.displayName || user.email);
-  } else {
-    screen.style.display = "flex";
-    userBox.style.display = "none";
+document.addEventListener("keydown", event => {
+  keys[event.code] = true;
+  if (event.code === "KeyE" && playing) { event.preventDefault(); toggleInventory(); }
+  if (event.code === "Escape" && playing) { pauseGame(); return; }
+  if (event.code.startsWith("Digit")) {
+    const number = Number(event.code.slice(5)) - 1;
+    if (number >= 0 && number < 8) { selected = number; updateHotbar(); }
   }
 });
-</script>
-<!-- END BLOCKWORLD FIREBASE LOGIN -->
+document.addEventListener("keyup", event => { keys[event.code] = false; });
+document.addEventListener("contextmenu", event => event.preventDefault());
+window.addEventListener("blur", () => { Object.keys(keys).forEach(code => keys[code] = false); });
+// On-screen controls make basic movement and building possible on touch devices.
+document.querySelectorAll("[data-move]").forEach(button => {
+  const code = button.getAttribute("data-move");
+  const press = event => { event.preventDefault(); keys[code] = true; button.setPointerCapture?.(event.pointerId); };
+  const release = event => { event.preventDefault(); keys[code] = false; };
+  button.addEventListener("pointerdown", press);
+  button.addEventListener("pointerup", release);
+  button.addEventListener("pointercancel", release);
+  button.addEventListener("lostpointercapture", release);
+});
+const touchJump = $("touch-jump");
+touchJump.addEventListener("pointerdown", event => { event.preventDefault(); keys.Space = true; touchJump.setPointerCapture?.(event.pointerId); });
+["pointerup", "pointercancel", "lostpointercapture"].forEach(type => touchJump.addEventListener(type, () => keys.Space = false));
+$("touch-inventory").addEventListener("click", toggleInventory);
+$("touch-mine").addEventListener("click", () => renderer.domElement.dispatchEvent(new MouseEvent("mousedown", { button: 0, bubbles: true })));
+$("touch-place").addEventListener("click", () => renderer.domElement.dispatchEvent(new MouseEvent("mousedown", { button: 2, bubbles: true })));
+document.addEventListener("wheel", event => {
+  if (!playing || inventoryOpen) return;
+  selected = (selected + (event.deltaY > 0 ? 1 : 7)) % 8; updateHotbar();
+}, { passive: true });
 
+function findTargetBlock() {
+  raycaster.setFromCamera(center, camera);
+  const meshes = [...batches.values()];
+  const hits = raycaster.intersectObjects(meshes, false);
+  const hit = hits.find(item => item.distance < 6 && item.instanceId !== undefined);
+  if (!hit) { if (targetOutline) targetOutline.visible = false; return null; }
+  const block = hit.object.userData.instances[hit.instanceId];
+  if (!block) return null;
+  if (!targetOutline) {
+    targetOutline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.012, 1.012, 1.012)), new THREE.LineBasicMaterial({ color: 0xeaffbd, transparent: true, opacity: 0.95 }));
+    targetOutline.renderOrder = 10; scene.add(targetOutline);
+  }
+  targetOutline.position.set(block.x, block.y, block.z); targetOutline.visible = true;
+  return { hit, block };
+}
+function spawnBlockParticles(block, colorIndex = 0) {
+  const amount = 9;
+  for (let i = 0; i < amount; i++) {
+    const particle = new THREE.Mesh(particleGeometry, particleMaterials[colorIndex % particleMaterials.length]);
+    particle.position.set(block.x + (Math.random() - 0.5) * 0.8, block.y + (Math.random() - 0.5) * 0.8, block.z + (Math.random() - 0.5) * 0.8);
+    particle.userData.velocity = new THREE.Vector3((Math.random() - 0.5) * 3.2, 1.2 + Math.random() * 2.2, (Math.random() - 0.5) * 3.2);
+    particle.userData.life = 0.42 + Math.random() * 0.3; scene.add(particle); particles.push(particle);
+  }
+}
+renderer.domElement.addEventListener("mousedown", event => {
+  if (!playing || inventoryOpen || (!isTouchDevice() && document.pointerLockElement !== renderer.domElement)) return;
+  const target = findTargetBlock(); if (!target) return;
+  const block = target.block;
+  if (event.button === 0) {
+    if (block.y <= 0) { say("The bottom layer cannot be mined."); return; }
+    const palette = block.type === "grass" || block.type === "leaves" ? 0 : block.type === "dirt" || block.type === "wood" || block.type === "sand" ? 1 : 2;
+    if (mpRequestWorldAction("remove", block.x, block.y, block.z)) return;
+    spawnBlockParticles(block, palette);
+    if (removeBlock(block.x, block.y, block.z, true)) mpBroadcastHostAction("remove", block.x, block.y, block.z);
+  } else if (event.button === 2) {
+    const normal = target.hit.face.normal.clone().transformDirection(target.hit.object.matrixWorld);
+    const x = block.x + Math.round(normal.x), y = block.y + Math.round(normal.y), z = block.z + Math.round(normal.z);
+    const type = blockTypes[selected];
+    if ((inventory[type] || 0) < 1) { say("You don't have that block."); return; }
+    if (Math.abs(x - player.x) < 0.85 && Math.abs(z - player.z) < 0.85 && Math.abs(y - player.y) < 1.8) return;
+    if (mpRequestWorldAction("place", x, y, z, type)) return;
+    if (addBlock(x, y, z, type, true, true)) {
+      inventory[type]--; updateInventory();
+      spawnBlockParticles({ x, y, z }, 3);
+      mpBroadcastHostAction("place", x, y, z, type);
+    }
+  }
+});
+
+function groundHeight(x, z) { return heightAt(Math.round(x), Math.round(z)) + 1.75; }
+function updatePlayer(dt) {
+  if (!playing || inventoryOpen) return;
+  const speed = keys.ShiftLeft || keys.ShiftRight ? 9 : 5;
+  const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
+  const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
+  const movement = new THREE.Vector3();
+  if (keys.KeyW || keys.ArrowUp) movement.add(forward);
+  if (keys.KeyS || keys.ArrowDown) movement.sub(forward);
+  if (keys.KeyD || keys.ArrowRight) movement.add(right);
+  if (keys.KeyA || keys.ArrowLeft) movement.sub(right);
+  if (movement.lengthSq()) movement.normalize().multiplyScalar(speed * dt);
+  const nextX = player.x + movement.x, nextZ = player.z + movement.z;
+  if (nextX > -19 && nextX < 19) player.x = nextX;
+  if (nextZ > -19 && nextZ < 19) player.z = nextZ;
+  if (keys.Space && onGround) { velocityY = 7; onGround = false; }
+  velocityY -= 19 * dt; player.y += velocityY * dt;
+  const ground = groundHeight(player.x, player.z);
+  if (player.y < ground) { player.y = ground; velocityY = 0; onGround = true; }
+  camera.position.set(player.x, player.y, player.z);
+}
+function updateParticles(dt) {
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const particle = particles[i];
+    particle.userData.life -= dt;
+    particle.userData.velocity.y -= 6.5 * dt;
+    particle.position.addScaledVector(particle.userData.velocity, dt);
+    particle.rotation.x += dt * 4; particle.rotation.y += dt * 5;
+    const scale = Math.max(0, particle.userData.life * 1.5); particle.scale.setScalar(scale);
+    if (particle.userData.life <= 0) { scene.remove(particle); particles.splice(i, 1); }
+  }
+}
+function updateWater(dt) {
+  if (!waterMesh || !waterRecords.length) return;
+  waterClock += dt;
+  if (waterClock < 0.075) return;
+  waterClock = 0;
+  for (let i = 0; i < waterRecords.length; i++) {
+    const w = waterRecords[i];
+    const wave = Math.sin(performance.now() * 0.0015 + w.phase) * 0.045;
+    dummy.position.set(w.x, w.y + wave, w.z); dummy.updateMatrix(); waterMesh.setMatrixAt(i, dummy.matrix);
+  }
+  waterMesh.instanceMatrix.needsUpdate = true;
+}
+function smoothstep(a, b, x) { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function updateDayNight(dt) {
+  // Guests advance smoothly between periodic host clock corrections.
+  worldTime += dt / 240;
+  if (worldTime >= 1) { worldTime = 0; dayNumber++; }
+  const angle = worldTime * Math.PI * 2;
+  const sunY = Math.sin(angle);
+  const daylight = smoothstep(-0.12, 0.26, sunY);
+  const duskGlow = Math.max(0, 1 - Math.abs(sunY) * 3.2) * (sunY < 0.28 ? 1 : 0.55);
+  const sunDirection = new THREE.Vector3(Math.cos(angle), sunY, 0.34).normalize();
+  sunLight.position.copy(sunDirection).multiplyScalar(75);
+  sunLight.intensity = 0.08 + daylight * 2.05;
+  hemi.intensity = 0.22 + daylight * 1.15;
+  sunOrb.position.copy(sunDirection).multiplyScalar(85);
+  const moonDirection = sunDirection.clone().negate(); moonOrb.position.copy(moonDirection).multiplyScalar(82);
+  sunOrb.visible = sunY > -0.16; moonOrb.visible = sunY < 0.12;
+  stars.material.opacity = 0.92 * (1 - daylight);
+  stars.visible = stars.material.opacity > 0.04;
+  skyMaterial.uniforms.sunDirection.value.copy(sunDirection);
+  skyMaterial.uniforms.sunGlow.value = 0.35 + daylight * 0.8 + duskGlow * 0.6;
+  const zenithDay = new THREE.Color(0x287fc0), zenithNight = new THREE.Color(0x081629);
+  const horizonDay = new THREE.Color(0xc8edff), horizonNight = new THREE.Color(0x24394f);
+  const lowerDay = new THREE.Color(0x708b9c), lowerNight = new THREE.Color(0x111c2a);
+  const sunset = new THREE.Color(0xe18e69);
+  skyMaterial.uniforms.zenith.value.copy(zenithNight).lerp(zenithDay, daylight);
+  skyMaterial.uniforms.horizon.value.copy(horizonNight).lerp(horizonDay, daylight).lerp(sunset, duskGlow * 0.48);
+  skyMaterial.uniforms.lower.value.copy(lowerNight).lerp(lowerDay, daylight);
+  scene.fog.color.copy(skyMaterial.uniforms.horizon.value);
+  scene.fog.near = 42; scene.fog.far = 112 + daylight * 12;
+  renderer.toneMappingExposure = 0.82 + daylight * 0.32;
+  cloudGroup.position.x += dt * 0.8;
+  if (cloudGroup.position.x > 28) cloudGroup.position.x = -28;
+  sky.position.copy(camera.position);
+  $("day").textContent = dayNumber;
+  $("clock").textContent = sunY > 0.28 ? "Day" : sunY > -0.12 ? "Sunrise / Sunset" : "Night";
+}
+
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min((now - last) / 1000, 0.045); last = now;
+  updatePlayer(dt); updateDayNight(dt); updateWater(dt); updateParticles(dt); mpTick(dt);
+  if (playing && !inventoryOpen) findTargetBlock(); else if (targetOutline) targetOutline.visible = false;
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.65));
+});
+addEventListener("beforeunload", () => { if (playing) saveWorld(); });
+updateHotbar(); updateInventory();
+if (!window.Peer) mpLobbyStatus("Multiplayer library could not be reached. Check your internet connection and refresh.");
+</script>
+</body>
 </html>
